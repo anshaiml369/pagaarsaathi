@@ -281,8 +281,10 @@ def save_sealed(session, source):
     if session.get("choice") == "escalate" and not session["case"].get("escalation_draft"):
         session["case"]["escalation_draft"] = drafts.complaint(session["case"], session.get("language", "hi"),
                                                               session["case_hash"], saved=True)
+    c = session["case"]
+    label = "demo" if session.get("scripted") or (c.get("rate") == 833 and c.get("advance") == 3000) else "test"
     session["case_id"] = database.save_case(session["id"], session["case"], case_json, case_hash,
-                                            session.get("language", "hi"))
+                                            session.get("language", "hi"), source=label)
     session["reference_id"] = database.claim_case(session["id"], session.get("owner") or g.owner)
     database.set_dates(session["id"], session.get("reminder_date"), session.get("promise_date"))
     database.delete_draft(session["id"])
@@ -555,7 +557,9 @@ def index():
     return render_template("index.html", languages=OFFERED, version=VERSION, whats_new=WHATS_NEW, chooser=chooser,
                            count_line=count_line(len(chooser)),
                            ui_more={c: lang5.T[c]["ui"] for c in lang5.CODES if c in OFFERED_CODES},
-                           flow_ui=flow_words.all_words())
+                           flow_ui=flow_words.all_words(),
+                           **__import__("guide").context(request.args.get("lang"), request.headers.get("Accept-Language"),
+                                                         g.owner))
 
 
 @app.route("/voice-check/<code>")
@@ -763,6 +767,8 @@ def run_turn(data):
         g.input_source = data["input_source"]
     scripted = data.get("mode", "") == "scripted"
     session = get_session(data.get("session_id"))
+    if session is not None and scripted:
+        session["scripted"] = True                     # a case saved from it is labelled 'demo'
     if session is None:
         session = conversation.new_session()
         session["touched"] = time.time()
@@ -1382,9 +1388,16 @@ def cases_page():
         want = 0
     want = want if want in (1, 2, 3) else 0
     counts = {n: sum(1 for c in cases if c["stage"] >= n) for n in (1, 2, 3)}
-    shown = [c for c in cases if c["stage"] >= want] if want else cases
+    # ?source=field_test|demo|test: where the case came from; it combines with ?stage=
+    src = request.args.get("source")
+    src = src if src in database.SOURCES else None
+    for c in cases:
+        c["source"] = c.get("source") if c.get("source") in database.SOURCES else "test"
+    scounts = {k: sum(1 for c in cases if c["source"] == k) for k in database.SOURCES}
+    shown = [c for c in cases if (not want or c["stage"] >= want) and (not src or c["source"] == src)]
     return render_template("cases.html", cases=shown, w=drafts.page_words(lang), lang=lang, unfinished=database.list_drafts(g.owner),
-                           sw=drafts.stage_words(lang), want=want, counts=counts, total=len(cases))
+                           sw=drafts.stage_words(lang), want=want, counts=counts, total=len(cases),
+                           src=src, scounts=scounts, srcw=drafts.source_words(lang), sources=database.SOURCES)
 
 
 @app.route("/case/<reference_id>")
@@ -1408,6 +1421,8 @@ def case_page(reference_id):
                            w=drafts.page_words(lang), helpline=drafts.HELPLINE.get(lang, drafts.HELPLINE["hi"]),
                            lang=lang, draft_ready=not drafts.draft_gate(row), claim=drafts.claim(case, lang),
                            stage=drafts.case_stage(row), sw=drafts.stage_words(lang),
+                           source=row.get("source") if row.get("source") in database.SOURCES else "test",
+                           srcw=drafts.source_words(lang),
                            verify_url=_verify_url(row), verify_qr=_verify_qr(row),
                            verify_label=__import__("verify").button(lang))
 

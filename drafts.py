@@ -362,6 +362,20 @@ STAGE_WORDS = {
 }
 
 
+# Where a saved case came from (wage_cases.source): a small grey label on /cases and the case page, and a filter.
+SOURCE_WORDS = {
+    "hi": {"filter": "स्रोत", "all": "सब", "field_test": "फ़ील्ड टेस्ट", "demo": "डेमो", "test": "टेस्ट"},
+    "en-mix": {"filter": "Source", "all": "All", "field_test": "Field test", "demo": "Demo", "test": "Test"},
+    "mr": {"filter": "स्रोत", "all": "सर्व", "field_test": "फील्ड टेस्ट", "demo": "डेमो", "test": "टेस्ट"},
+    "gu": {"filter": "સ્રોત", "all": "બધા", "field_test": "ફીલ્ડ ટેસ્ટ", "demo": "ડેમો", "test": "ટેસ્ટ"},
+}
+
+
+def source_words(lang):
+    """The source labels in a session language; the beta five get Hindi."""
+    return SOURCE_WORDS.get(lang if lang in SOURCE_WORDS else _lang(lang)) or SOURCE_WORDS["hi"]
+
+
 def stage_words(lang):
     """The stage words in a session language; the beta five get Hindi (not reviewed by a native speaker)."""
     return STAGE_WORDS.get(lang if lang in STAGE_WORDS else _lang(lang)) or STAGE_WORDS["hi"]

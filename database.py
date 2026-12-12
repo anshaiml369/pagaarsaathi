@@ -2,7 +2,7 @@
 import json
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VOLUME_DIR = "/data"      # the Railway persistent volume (mounted at /data); cases survive a redeploy there
@@ -96,9 +96,32 @@ def init_db():
         for name, kind in EXTRA_COLUMNS.items():
             if name not in have:                      # the guard: a column that already exists is skipped
                 conn.execute(f"ALTER TABLE wage_cases ADD COLUMN {name} {kind}")
+        if "source" not in have:                      # the column is new: label every existing case once, never delete
+            conn.execute("ALTER TABLE wage_cases ADD COLUMN source TEXT DEFAULT 'test'")
+            for row in conn.execute("SELECT id, created_at, days, rate, advance, outstanding FROM wage_cases").fetchall():
+                conn.execute("UPDATE wage_cases SET source = ? WHERE id = ?", (classify(dict(row)), row["id"]))
 
 
-def save_case(session_id, case, case_json=None, case_hash=None, language=None):
+# Where a saved case came from. 'field_test': saved on a field-test day (docs/FIELD_TEST_LOG.md: 5 and 8 December
+# 2026, India time); 'demo': the scripted demo or the compound case (6 days × ₹833, ₹3,000 advance); 'test': the rest.
+SOURCES = ("field_test", "demo", "test")
+FIELD_TEST_DAYS = ("2026-12-05", "2026-12-08")
+
+
+def classify(row):
+    """The source label for an existing row. Anything that fits no rule is 'test'."""
+    if row.get("rate") == 833 and row.get("advance") == 3000 and row.get("outstanding") in (5498, 5500):
+        return "demo"
+    try:
+        at = datetime.fromisoformat(row.get("created_at") or "")
+        at = at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+        day = (at.astimezone(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat()
+    except ValueError:
+        return "test"
+    return "field_test" if day in FIELD_TEST_DAYS else "test"
+
+
+def save_case(session_id, case, case_json=None, case_hash=None, language=None, source="test"):
     """Insert the case, or update it (e.g. when the payment request is added). The hash and the
     canonical JSON are written once and never overwritten. Returns the row id."""
     with connect() as conn:
@@ -107,8 +130,8 @@ def save_case(session_id, case, case_json=None, case_hash=None, language=None):
                                        outstanding, payment_request, created_at, case_json, case_hash,
                                        language, escalation_draft, wage_unit, wage_amount, dispute_scope,
                                        dispute_month, intent, requested_amount, emergency_reason, manager_name,
-                                       agreed_days, days_worked)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                       agreed_days, days_worked, source)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(session_id) DO UPDATE SET
                    payment_request = excluded.payment_request,
                    wage_unit = excluded.wage_unit, wage_amount = excluded.wage_amount,
@@ -121,7 +144,8 @@ def save_case(session_id, case, case_json=None, case_hash=None, language=None):
              case_hash, language, case.get("escalation_draft"), case.get("wage_unit") or "day",
              case.get("wage_amount", case["rate"]), case.get("dispute_scope") or "day", case.get("dispute_month"),
              case.get("intent") or "wage_dispute", case.get("requested_amount"), case.get("emergency_reason"),
-             case.get("manager_name"), case.get("agreed_days"), case.get("days_worked")),
+             case.get("manager_name"), case.get("agreed_days"), case.get("days_worked"),
+             source if source in SOURCES else "test"),
         )
         return conn.execute("SELECT id FROM wage_cases WHERE session_id = ?", (session_id,)).fetchone()["id"]
 

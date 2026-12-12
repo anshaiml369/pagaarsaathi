@@ -23,23 +23,33 @@
     </div>
     <p class="meta stage-note">{{ sw.note }}</p>
   </section>
+  {% macro qs(stage, source) %}{% set q = [('stage=' ~ stage) if stage else '', ('source=' ~ source) if source else '', ('lang=' ~ lang) if request.args.get('lang') else '']|select|join('&') %}/cases{{ '?' ~ q if q else '' }}{% endmacro %}
   {% if total %}
+  <div class="filters">
   <nav class="stage-filter" aria-label="{{ sw.filter }}">
     <span class="meta">{{ sw.filter }}:</span>
-    <a href="/cases{{ '?lang=' ~ lang if request.args.get('lang') else '' }}" class="stage-chip{{ ' on' if not want else '' }}"{% if not want %} aria-current="page"{% endif %}>{{ sw.all }} ({{ total }})</a>
+    <a href="{{ qs(0, src) }}" class="stage-chip{{ ' on' if not want else '' }}"{% if not want %} aria-current="page"{% endif %}>{{ sw.all }} ({{ total }})</a>
     {% for n in (1, 2, 3) %}
-    <a href="/cases?stage={{ n }}{{ '&lang=' ~ lang if request.args.get('lang') else '' }}" class="stage-chip stage-chip-{{ n }}{{ ' on' if want == n else '' }}"{% if want == n %} aria-current="page"{% endif %} data-stage-filter="{{ n }}">{{ sw.badge.format(n=n) }} ({{ counts[n] }})</a>
+    <a href="{{ qs(n, src) }}" class="stage-chip stage-chip-{{ n }}{{ ' on' if want == n else '' }}"{% if want == n %} aria-current="page"{% endif %} data-stage-filter="{{ n }}">{{ sw.badge.format(n=n) }} ({{ counts[n] }})</a>
     {% endfor %}
   </nav>
+  <nav class="stage-filter source-filter" aria-label="{{ srcw.filter }}">
+    <span class="meta">{{ srcw.filter }}:</span>
+    <a href="{{ qs(want, None) }}" class="stage-chip{{ ' on' if not src else '' }}"{% if not src %} aria-current="page"{% endif %}>{{ srcw.all }}</a>
+    {% for k in sources %}
+    <a href="{{ qs(want, k) }}" class="stage-chip{{ ' on' if src == k else '' }}"{% if src == k %} aria-current="page"{% endif %} data-source-filter="{{ k }}">{{ srcw[k] }} ({{ scounts[k] }})</a>
+    {% endfor %}
+  </nav>
+  </div>
   {% endif %}
   {% if not cases %}
   <p class="case-row" id="no-cases">{{ w.none }}</p>
   {% endif %}
   {% for c in cases %}
-  <article class="case-row case-has-stage" data-ref="{{ c.reference_id }}" data-stage="{{ c.stage }}">
+  <article class="case-row case-has-stage" data-ref="{{ c.reference_id }}" data-stage="{{ c.stage }}" data-source="{{ c.source }}">
     <a class="stage-badge stage-{{ c.stage }} stage-corner" href="#stage-explain-{{ c.stage }}" title="{{ sw.what }}" aria-label="{{ sw.badge.format(n=c.stage) }} · {{ sw.what }}">{{ sw.badge.format(n=c.stage) }}</a>
     <h2><a href="/case/{{ c.reference_id }}">{{ c.reference_id }}</a></h2>
-    <p class="meta">{{ c.created_at[:10] }} · {{ c.created_at[11:16] }}</p>
+    <p class="meta">{{ c.created_at[:10] }} · {{ c.created_at[11:16] }} <span class="source-label" data-source="{{ c.source }}">{{ srcw[c.source] }}</span></p>
     <dl class="nums">
       <dt>{{ w.earned }}</dt><dd>₹{{ "{:,}".format(c.expected) }}</dd>
       <dt>{{ w.received }}</dt><dd>₹{{ "{:,}".format(c.received) }}</dd>
