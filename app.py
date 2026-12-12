@@ -282,7 +282,7 @@ def save_sealed(session, source):
         session["case"]["escalation_draft"] = drafts.complaint(session["case"], session.get("language", "hi"),
                                                               session["case_hash"], saved=True)
     c = session["case"]
-    label = "demo" if session.get("scripted") or (c.get("rate") == 833 and c.get("advance") == 3000) else "test"
+    label = "demo" if session.get("scripted") or (c.get("rate") in (833, 5000) and c.get("advance") == 3000) else "test"
     session["case_id"] = database.save_case(session["id"], session["case"], case_json, case_hash,
                                             session.get("language", "hi"), source=label)
     session["reference_id"] = database.claim_case(session["id"], session.get("owner") or g.owner)

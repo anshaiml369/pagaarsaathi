@@ -17,8 +17,8 @@ import conversation as c  # noqa: E402
 import sarvam_tts  # noqa: E402
 
 # Keep in sync with SCRIPT in static/app.js.
-WORKER_LINES = ["This week I worked 6 days", "They pay me ₹5,000 a week", "6 days a week normally",
-                "I also did 7 hours of overtime at ₹500 per hour", "I took ₹3,000 advance, I got nothing else", "Yes"]
+WORKER_LINES = ["I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour",
+                "I took ₹3,000 advance, I got nothing else", "Yes"]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "demo")
 
 

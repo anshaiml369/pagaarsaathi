@@ -2,7 +2,7 @@
 
 **Open:** https://pagarsaathi.up.railway.app
 **Backup:** http://localhost:5050/?mode=scripted (start it first: `docker compose up`, or `python3 app.py` in WISPR_HACK)
-The backup runs the built-in Hindi demo by itself and ends at ₹700 (the A1 regression case), not ₹5,498.
+The backup plays the same compound case by itself on the built-in rules and ends at ₹5,500.
 
 ## The flow (compound case, English). Every answer goes in with Wispr Flow on the Mac: double-tap Fn, speak, press Continue.
 The phone-mic button ("Or speak on the phone") is the fallback for a phone without Wispr Flow. Do not use it on camera.
@@ -11,31 +11,27 @@ The phone-mic button ("Or speak on the phone") is the fallback for a phone witho
 1. Open the live URL and click **English**. **Screen:** "Hello, I am PagarSaathi. Tell me, what is the problem with your pay?"
    and, below it, the board **"Speak here — Wispr Flow"** with its caption "Mac: double-tap Fn · iPhone: Wispr Flow keyboard
    mic. Your speech becomes text here." The cursor is already in the board.
-2. **Double-tap Fn** and say: **"This week I worked 6 days."** **Screen:** the words appear in the board as Wispr Flow types them.
-3. Press **Continue**. **Screen:** your line in the conversation with the badge **"via Wispr Flow"**, and the next question.
+2. **Double-tap Fn** and say: **"I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour."** **Screen:** the words appear in the board as Wispr Flow types them.
+3. Press **Continue**. **Screen:** your line in the conversation with the badge **"via Wispr Flow"**, and the one question still missing: "Did you get any advance before?"
 
 **The rest of the case (each line: double-tap Fn, speak, Continue):**
-4. Say: **"They pay me ₹5,000 a week."** **Screen:** "₹5000 a week … about 833 rupees a day. Is that correct?" Say: **"Yes."**
-5. Say: **"I also did 7 hours of overtime at ₹500 per hour."**
-6. Say: **"I took ₹3,000 advance. I got nothing else."**
+4. Say: **"I took ₹3,000 advance. I got nothing else."**
    If the agent asks anything else before the read-back, answer only: **"No, nothing else."**
-7. **Screen:** the read-back (live run PS-2026-0005): "₹5000 a week over 6 working days: ₹833 a day. … 6 days, 833 rupees a day,
-   3000 rupees advance, nothing received so far, 7 hours overtime at 500 rupees an hour. Is that correct?"
-   Say: **"Yes."** with Wispr Flow (If it says "a separate ₹3000 paid", do not say yes: stop and use the backup URL.)
-8. **Screen:** "This case was recorded via Wispr Flow. The product received text either way.", then the result card,
-   **Owed ₹5,498** (earned ₹8,498, received ₹3,000), and three checkboxes.
-9. Double-tap Fn and say: **"Do three of them."** Press Continue. **Screen:** "Ticked: message, complaint, save. Press Do it." and all three boxes
+5. **Screen:** the read-back: "Your weekly wage was ₹5,000. Overtime 7 hours at ₹500 an hour. ₹3,000 received as advance.
+   Outstanding ₹5,500. Is that correct?" Say: **"Yes."** with Wispr Flow (If it says "a separate ₹3000 paid", do not say yes: stop and use the backup URL.)
+6. **Screen:** the result card, **Owed ₹5,500** (earned ₹8,500, received ₹3,000), and three checkboxes.
+7. Double-tap Fn and say: **"Do three of them."** Press Continue. **Screen:** "Ticked: message, complaint, save. Press Do it." and all three boxes
    ticked. No "which ones?" question. (If a box is not ticked, tick it by hand; do not say it again.)
-10. Click **Do it**. **Screen:** a toast "Message copied — you can paste it in WhatsApp if needed.", and WhatsApp
+8. Click **Do it**. **Screen:** a toast "Message copied — you can paste it in WhatsApp if needed.", and WhatsApp
     opens in a new tab with the message (ends "Case ID (sha256): …"). Pick a chat and send it there.
     WhatsApp then goes back to its chat list, not the chat: that is WhatsApp's behaviour. Switch back to PagarSaathi.
-11. **Screen:** the bar "Did you send the message on WhatsApp?" with **Yes, sent** / **No, copy it again**.
+9. **Screen:** the bar "Did you send the message on WhatsApp?" with **Yes, sent** / **No, copy it again**.
     Tap **Yes, sent**. **Screen:** "Marked as sent at [time]. Case ID: PS-2026-…".
     Status lines: "Case saved: PS-2026-…", "WhatsApp opened", "Complaint draft ready — … India Labourline 1800-833-9020",
     "Thank you. All three actions are done."
-12. Click **See my cases** → /cases lists the PS- reference. Click it → /case/PS-2026-…: numbers, transcript,
+10. Click **See my cases** → /cases lists the PS- reference. Click it → /case/PS-2026-…: numbers, transcript,
     the complaint draft; its "Case hash" equals the hash in the WhatsApp message.
-13. Say the closing line (below). Stop recording.
+11. Say the closing line (below). Stop recording.
 
 If any screen does not show what the step says: stop and switch to the backup URL.
 

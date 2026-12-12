@@ -103,14 +103,15 @@ def init_db():
 
 
 # Where a saved case came from. 'field_test': saved on a field-test day (docs/FIELD_TEST_LOG.md: 5 and 8 December
-# 2026, India time); 'demo': the scripted demo or the compound case (6 days × ₹833, ₹3,000 advance); 'test': the rest.
+# 2026, India time); 'demo': the scripted demo or the compound case (one week × ₹5,000, or the older 6 × ₹833, with
+# overtime and a ₹3,000 advance); 'test': the rest.
 SOURCES = ("field_test", "demo", "test")
 FIELD_TEST_DAYS = ("2026-12-05", "2026-12-08")
 
 
 def classify(row):
     """The source label for an existing row. Anything that fits no rule is 'test'."""
-    if row.get("rate") == 833 and row.get("advance") == 3000 and row.get("outstanding") in (5498, 5500):
+    if row.get("advance") == 3000 and (row.get("rate"), row.get("outstanding")) in ((833, 5498), (833, 5500), (5000, 5500)):
         return "demo"
     try:
         at = datetime.fromisoformat(row.get("created_at") or "")

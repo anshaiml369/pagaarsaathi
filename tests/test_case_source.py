@@ -6,6 +6,7 @@ import database
 
 def test_classify_rules():
     assert database.classify({"rate": 833, "advance": 3000, "outstanding": 5498, "created_at": "2026-12-01T10:00:00+00:00"}) == "demo"
+    assert database.classify({"rate": 5000, "advance": 3000, "outstanding": 5500, "created_at": "2026-12-13T10:00:00+00:00"}) == "demo"
     assert database.classify({"rate": 700, "advance": 0, "outstanding": 4200, "created_at": "2026-12-05T06:00:00+00:00"}) == "field_test"
     # 4 Dec 20:00 UTC is 5 Dec 01:30 in India: a field-test day
     assert database.classify({"rate": 700, "advance": 0, "outstanding": 4200, "created_at": "2026-12-04T20:00:00+00:00"}) == "field_test"

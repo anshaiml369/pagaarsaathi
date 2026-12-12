@@ -494,10 +494,10 @@ Played on https://pagarsaathi.up.railway.app with `scripts/smoke_actions.py` (Pl
 | English overtime (4 days, ₹5,000/week, 7 h × ₹500, ₹3,000 advance + ₹3,000 received) | a commit between `v1.7-submission` and `v1.9-submission` | FAIL ×2: stuck at ASK_DAYS; language-lock re-prompts used up the agent's steps | `evidence/v1.9_live_overtime_attempt2.json` |
 | same | a commit between `v1.7-submission` and `v1.9-submission` (lock re-prompt gets one bonus step) | ₹832, PS-2026-0003, all turns on the agent path | `evidence/v1.9_live_overtime_c761f7d.json` |
 | On-camera compound (6 days, ₹5,000/week, 7 h × ₹500, ₹3,000 advance only) | a commit between `v1.7-submission` and `v1.9-submission` | FAIL: ₹2,498 (one ₹3,000 stored as advance and payment) | `evidence/night/n4_live_compound_attempt1_766fb11.json` |
-| same, words "I took ₹3,000 advance. I got nothing else." | a commit between `v1.7-submission` and `v1.9-submission` (advance/payment guard in agent.py) | ₹5,498, PS-2026-0005, all three actions, WhatsApp popup opened, case hash d670c86aea05ecee on message and case page | `evidence/night/n4_live_compound.json` |
+| same, words "I took ₹3,000 advance. I got nothing else." | a commit between `v1.7-submission` and `v1.9-submission` (advance/payment guard in agent.py) | the compound case (old six-day script), PS-2026-0005, all three actions, WhatsApp popup opened, case hash d670c86aea05ecee on message and case page | `evidence/night/n4_live_compound.json` |
 | A1 English, rules path, no save | a commit between `v1.7-submission` and `v1.9-submission` | ₹700; draft carries `Case hash: bbf62a6dc99ecc27` and the "Unsaved draft" line | `evidence/night/n4_unsaved_draft_live.txt` |
 
-- The worker's words also changed between the two compound runs, so the ₹5,498 run does not isolate the guard; `tests/test_advance_only.py` does.
+- The worker's words also changed between the two compound runs, so that compound run does not isolate the guard; `tests/test_advance_only.py` does.
 - The WhatsApp popup opened under Playwright `expect_popup()` on every run above that reached the checklist (`popup_blocked_by_automation=false`); only headless Chromium was tested.
 
 ## Appendix: night report, phases 27–32 (merged from NIGHT_REPORT.md)

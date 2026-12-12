@@ -20,9 +20,8 @@ LINES = {
                     "In overtime I worked 7 hours in all.", "Yes, I took about 3,000 rupees from them in between.",
                     "That money was cut from my wages.", "I told you, I received ₹3,000.",
                     "They give me about ₹5,000 a week."],
-    # the on-camera case (docs/RECORD.md): 6 × ₹833 + 7 × ₹500 − ₹3,000 = ₹5,498
-    "en-compound": ["This week I worked 6 days.", "They pay me ₹5,000 a week.",
-                    "I also did 7 hours of overtime at ₹500 per hour.",
+    # the on-camera case (docs/RECORD.md): ₹5,000 + 7 × ₹500 − ₹3,000 = ₹5,500
+    "en-compound": ["I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour.",
                     "I took ₹3,000 advance. I got nothing else."],
     "en": ["I worked 5-6 months, 5 days a week.", "700 per day.", "No advance.", "90,300 received.", "Yes."],
 }

@@ -1,6 +1,6 @@
 """Run against a deployed PagarSaathi (default: the live site).
 
-    python3 scripts/agentic_live.py --scripted        # the on-camera ₹5,498 case, ?mode=scripted: rules only, no LLM
+    python3 scripts/agentic_live.py --scripted        # the on-camera ₹5,500 case, ?mode=scripted: rules only, no LLM
     python3 scripts/agentic_live.py                   # the ten external cases, one turn each, through the real model
 
 The second form spends LLM credit (about ten short calls, plus the agent for the three wage lines)."""
@@ -20,7 +20,7 @@ CONV = ["I want medical leave for 5 days", "I want to contact the government",
         "Thekedar bhaag gaya", "Kya overtime ka double milta hai", "I need ₹2,000 emergency advance",
         "Maine 6 din kaam kiya, 700 roz, advance nahi, 3,500 mila"]
 HINDI = ("Maine", "Thekedar", "Kya")
-J2 = ["This week I worked 6 days.", "They pay me ₹5,000 a week.", "I also did 7 hours of overtime at ₹500 per hour.",
+J2 = ["I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour.",
       "I took ₹3,000 advance. I got nothing else.", "Yes."]
 
 

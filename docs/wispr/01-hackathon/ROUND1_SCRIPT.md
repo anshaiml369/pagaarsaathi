@@ -23,7 +23,7 @@ If they say "try it", go to Part 4. If they say "show me", go to Part 2, or Part
 
 ## Part 2 · The guided demo, 10 steps
 
-This is the compound case on the rules path: 6 days this week, ₹5,000 a week, a 6-day week, 7 hours of overtime at ₹500, ₹3,000 advance, nothing else received. Python's answer is 6 × ₹833 + 7 × ₹500 − ₹3,000 = **₹5,498**.
+This is the compound case on the rules path: one full week at ₹5,000 a week, 7 hours of overtime at ₹500, ₹3,000 advance, nothing else received. Python's answer is ₹5,000 + 7 × ₹500 − ₹3,000 = **₹5,500**.
 
 **1. The voice input**
 - **DO:** Open the app, choose English, and point at the box labelled "Speak here — Wispr Flow".
@@ -31,24 +31,24 @@ This is the compound case on the rules path: 6 days this week, ₹5,000 a week, 
 - **THE MENTOR SHOULD SEE:** The Wispr Flow board with the Fn hint, and "Or speak on the phone" under it.
 
 **2. The opening line**
-- **DO:** Dictate with Fn, or type, "This week I worked 6 days".
+- **DO:** Dictate with Fn, or type, "I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour".
 - **SAY:** "He starts the way a worker talks: a story, not a form."
-- **THE MENTOR SHOULD SEE:** The app asks whether the wage was fixed per month, per week or per day.
+- **THE MENTOR SHOULD SEE:** The line in the conversation, marked "via Wispr Flow".
 
 **3. The question that proves it's not a form**
-- **DO:** Say "They pay me ₹5,000 a week".
-- **SAY:** "Now Python asks how many days make his week. It needs the divisor, and it never guesses one."
-- **THE MENTOR SHOULD SEE:** "In a normal week, how many days do you work?"
+- **DO:** Point at the question.
+- **SAY:** "It took the week, the wage and the overtime from one sentence. It asks only what's missing: the advance."
+- **THE MENTOR SHOULD SEE:** "Did you get any advance before?"
 
-**4. The rest of the facts**
-- **DO:** Say "6", then "7 hours overtime at ₹500 per hour", then "I took ₹3,000 advance, I got nothing else".
+**4. The read-back**
+- **DO:** Say "I took ₹3,000 advance, I got nothing else".
 - **SAY:** "Every number is read back to him before any sum. Nothing is calculated until he says yes."
-- **THE MENTOR SHOULD SEE:** The read-back: weekly wage, overtime, advance, and "Is that correct?"
+- **THE MENTOR SHOULD SEE:** The read-back: weekly wage ₹5,000, overtime 7 hours at ₹500, ₹3,000 advance, and "Is that correct?"
 
-**5. The ₹5,498 card**
+**5. The ₹5,500 card**
 - **DO:** Say "Yes".
-- **SAY:** "₹5,498 outstanding. Python did that arithmetic, not the model."
-- **THE MENTOR SHOULD SEE:** The result card with "Outstanding ₹5,498" and the three actions: message, complaint, save.
+- **SAY:** "₹5,500 outstanding. Python did that arithmetic, not the model."
+- **THE MENTOR SHOULD SEE:** The result card with "Outstanding ₹5,500" and the three actions: message, complaint, save.
 
 **6. The law**
 - **DO:** Tap the grey citation chip under the line, and open the India Code page.
@@ -58,7 +58,7 @@ This is the compound case on the rules path: 6 days this week, ₹5,000 a week, 
 **7. The breakdown**
 - **DO:** Point at the calculation lines on the card.
 - **SAY:** "A model can mistake an advance for a payment. Python can't. Each line is a rule you can read."
-- **THE MENTOR SHOULD SEE:** ₹5,000 ÷ 6 = ₹833 a day × 6, plus 7 × ₹500, minus ₹3,000.
+- **THE MENTOR SHOULD SEE:** ₹5,000 for the week, plus 7 × ₹500, minus ₹3,000.
 
 **8. The cases and their stages**
 - **DO:** Tick Save, press "Do it", then open My cases (`/cases`).
@@ -87,13 +87,13 @@ Use this when the mentor says "I have two minutes."
 - **THE MENTOR SHOULD SEE:** The board, with the mic button under it.
 
 **2. All the facts in one go**
-- **DO:** Type the compound case in one message, then answer "6" when the app asks the days in a week.
-- **SAY:** "It asks only what's missing: here, the days in his week."
+- **DO:** Type the compound case in one message, then answer "I took ₹3,000 advance, I got nothing else" when the app asks.
+- **SAY:** "It asks only what's missing: here, the advance."
 - **THE MENTOR SHOULD SEE:** One question, then the read-back.
 
 **3. The result**
 - **DO:** Say "Yes".
-- **SAY:** "₹5,498 outstanding. Python's arithmetic, read back and confirmed first."
+- **SAY:** "₹5,500 outstanding. Python's arithmetic, read back and confirmed first."
 - **THE MENTOR SHOULD SEE:** The result card with the three actions.
 
 **4. The law**
@@ -138,7 +138,7 @@ The model only tags what was said, with the quote. Python stores a number only i
 **3. How did you test it?**
 - The rules path passes 100 of 100 test conversations and 1,000 of 1,000 in the larger set, with no model or key.
 - More than 1,280 automated tests. [Check the gate count before the event.]
-- Seven anchor cases that must never move: ₹5,498, ₹18,000, ₹5,000, ₹700, ₹2,100, ₹5,294, ₹1,900.
+- Seven anchor cases that must never move: ₹5,500, ₹18,000, ₹5,000, ₹700, ₹2,100, ₹5,294, ₹1,900.
 - On 38 phrasings that were new to the rules, 19 finished the first time. I publish that too.
 
 **4. Who actually used it?**
@@ -188,7 +188,7 @@ The chat is the easy part. The hard part is the guarantee: a rules engine that f
 
 | Number | Source |
 |---|---|
-| ₹5,498 compound case: 6 × ₹833 + 7 × ₹500 − ₹3,000 | rules path anchor; `tests/test_50_judge_cases.py` |
+| ₹5,500 compound case: ₹5,000 + 7 × ₹500 − ₹3,000 | rules path anchor; `static/app.js` SCRIPT; `tests/test_scripted_demo_page.py` |
 | ₹18,000 · ₹5,000 · ₹700 · ₹2,100 · ₹5,294 · ₹1,900 | the anchors in `tests/test_50_judge_cases.py` |
 | 100/100 and 1,000/1,000 | `test_runner_100.py`, `eval_runner.py` |
 | Automated test count | `pytest`, on the day: say the number from the latest gate run |

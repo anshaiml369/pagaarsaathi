@@ -2,6 +2,8 @@
 
 Checked on 8 December 2026. No product code or tests were changed for this check, and no OpenAI calls were made.
 
+**Update, 12 December 2026:** the compound demo case is now one full week at ₹5,000 a week, 7 hours of overtime at ₹500 and a ₹3,000 advance: ₹5,000 + ₹3,500 − ₹3,000 = ₹5,500. Rows 4a and 4d and transcript F below were re-run on the built-in rules with that script. The older six-day script (₹5,000 ÷ 6 a day) is retired.
+
 ## 1. What was verified
 
 The commit "Exact calendar dates instead of 4.33 weeks and 26 days" (8 December 2026; `git log --oneline --grep "Exact calendar dates"` prints its hash) replaced the hidden 4.33-weeks-a-month and 26-days-a-month rules with calendar arithmetic (`calendar_utils.py`). The claim under test:
@@ -28,10 +30,10 @@ Every live conversation below ran against https://pagarsaathi.up.railway.app wit
 | 3b | `calendar_utils.py` standard library only | yes | `import calendar`, `from datetime import date, timedelta` | PASS | §5, command 4 |
 | 3c | Every 4.33 in README, ARCHITECTURE, EVALUATION, LIMITATIONS, JUDGE_QA labelled as a fallback | 0 unlabelled | 5 not inside a labelling sentence: ARCHITECTURE.md:75 (labelled by the next paragraph); EVALUATION.md:38, 65, 110, 953 (past-run transcripts, covered only by the note at the top of the file) | PARTIAL | §5, command 5 |
 | 3d | Five-language gap documented | yes | LIMITATIONS.md:21 says "The five beta languages are not asked for dates yet" but does not name them. docs/CHANGELOG.md:12 names them (Bengali, Kannada, Punjabi, Tamil, Telugu). LIMITATIONS.md:33 lists an older beta set (Bengali, Tamil, Telugu, Bhojpuri, English mix) | PARTIAL | §5, command 6 |
-| 4a | Compound: 6 days, ₹5,000 a week, 7 h at ₹500, ₹3,000 advance | ₹5,498 | ₹5,498 (earned ₹8,498) | PASS | Transcript F |
+| 4a | Compound: one full week, ₹5,000 a week, 7 h at ₹500, ₹3,000 advance | ₹5,500 | ₹5,500 (earned ₹8,500), re-run 12 December | PASS | Transcript F |
 | 4b | Monthly ₹20,000, full month, ₹2,000 advance | ₹18,000 | ₹18,000 | PASS | Transcript G |
 | 4c | Weekly ₹5,000, no advance, nothing received | ₹5,000 | ₹5,000 | PASS | Transcript H |
-| 4d | `?mode=scripted` | ₹5,498 | The compound lines sent to `/turn` with `mode: scripted` (`scripts/agentic_live.py --scripted`) give ₹5,498. The browser demo page `/?mode=scripted` plays its own fixed 6-day script and ends at **₹700** (6 × ₹700 = ₹4,200, minus ₹500 advance and ₹3,000 received); it involves no dates | PASS (two different scripted runs; see gaps) | §5, command 8; built-in browser |
+| 4d | `?mode=scripted` | ₹5,500 | The browser demo page `/?mode=scripted` plays the three compound lines and ends at ₹5,500 in all nine languages (re-run 12 December; `tests/test_scripted_demo_page.py`) | PASS | `static/app.js` SCRIPT |
 | 5a | `pytest -q` | all pass | 1078 passed | PASS | §5, command 9 |
 | 5b | 100-case corpus, rules | 100/100 | 100/100 | PASS | §5, command 10 |
 | 5c | 1,000-case corpus, rules | 1000/1000 | 1000/1000 | PASS | §5, command 11 |
@@ -87,13 +89,10 @@ Agent lines are as shown on screen (Hindi in Devanagari). "haan" answers a propo
 - Worker: haan
 - App: कुल कमाई 91000 रुपये। … बाकी 700 रुपये। …
 
-**F (4a), English**
-- This week I worked 6 days. → What was the agreed pay per day?
-- They pay me ₹5,000 a week. → 5000 a week — that is about 833 rupees a day (a 6-day week). Is that correct?
-- Yes. → All right, 833 rupees a day. Did you get any advance before?
-- I took ₹3,000 advance. I got nothing else. → Let me confirm: 6 days, 833 rupees a day, 3000 rupees advance, nothing received so far. Is that correct? If there was overtime or a deduction, say that too.
-- I also did 7 hours of overtime at ₹500 per hour. → Let me confirm: …, 7 hours overtime at 500 rupees an hour. Is that correct?
-- Yes. → Total earned 8498 rupees. … Outstanding 5498 rupees.
+**F (4a), English, re-run 12 December**
+- I worked one full week. They pay me ₹5,000 a week. I also did 7 hours of overtime at ₹500 per hour. → Did you get any advance before?
+- I took ₹3,000 advance, I got nothing else. → All right, Advance 3000. 0 received. Your weekly wage was ₹5,000. Overtime 7 hours at ₹500 an hour. ₹3,000 received as advance. Outstanding ₹5,500. Is that correct?
+- Yes. → Total earned 8500 rupees. … Outstanding 5500 rupees.
 
 **G (4b), English**
 - My monthly wage is ₹20,000. I worked the full month. → Did you get any advance before?
@@ -109,7 +108,7 @@ Agent lines are as shown on screen (Hindi in Devanagari). "haan" answers a propo
 - The Bengali, Kannada, Punjabi, Tamil and Telugu UI lines are unreviewed by native speakers.
 - **Five languages get no date questions.** Bengali, Kannada, Punjabi, Tamil and Telugu go straight to the old estimate read-back. For "months plus days a week" that read-back does not name the 4.33 assumption.
 - **The 4.3-weeks overtime fallback is said aloud but not flagged.** For a month with no name, weekly overtime uses 4.3 weeks a month ("3 hours of overtime a week × 4.3 weeks = about 13 hours"). That changes the amount, it is not marked `assumption_used`, and no month or date question comes first.
-- **The weekly wage is still divided by 6.** ₹5,000 a week becomes ₹833 a day on an assumed 6-day week. This is said aloud and needs a yes, but it is never asked. The compound case (₹5,498) depends on it.
+- **The weekly wage is still divided by 6.** ₹5,000 a week becomes ₹833 a day on an assumed 6-day week. This is said aloud and needs a yes, but it is never asked. The retired six-day compound script depended on it; the current one uses a full week.
 - **A monthly rate is still divided by 26.** A monthly rate turned into a daily one, and a part month with no agreed days, both use 26 days. Both are said aloud and need a yes, and neither is preceded by a question.
 - **The weeks read-back says "क़रीब" / "kareeb" (about)** for an exact product (3 × 5 = 15).
 - **"Hafte mein 5 din" with dates is taken as Monday to Friday.** 6 days is taken as Monday to Saturday. The read-back names the days, but the worker is not asked which days unless the count is 4 or another non-standard number.
@@ -121,7 +120,7 @@ Agent lines are as shown on screen (Hindi in Devanagari). "haan" answers a propo
 - **Two older 4.33 mentions in the docs are labelled only nearby.** ARCHITECTURE.md:75 is labelled by the next paragraph, and four past-run transcript rows in EVALUATION.md only by the note at the top of the file.
 - **LIMITATIONS.md does not name the five languages,** and its Languages section lists an older beta set.
 - **One pitch line still describes the old behaviour.** The finale decision guide (line 23) says the app "says 130 days aloud" for "five or six months, five days a week". It now asks for the dates first and says 130 only after two "pata nahi".
-- **"`?mode=scripted`" means two different things.** The browser demo page ends at ₹700 on its own 6-day script; the ₹5,498 figure is the compound case sent to `/turn` in scripted mode. Someone expecting ₹5,498 from the demo page will see ₹700. (Resolved on 8 December 2026: the demo page now plays the compound case and ends at ₹5,498.)
+- **"`?mode=scripted`" meant two different things on 8 December.** The browser demo page then ended at ₹700 on its own 6-day script, while the compound case sent to `/turn` in scripted mode gave a different figure. Resolved: the demo page now plays the compound case, which ends at ₹5,500.
 - **No real worker has heard the date questions.** The field test (5 and 8 December) came before this change.
 
 ## 4. The pitch material (not edited)
