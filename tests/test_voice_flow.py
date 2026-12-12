@@ -70,7 +70,7 @@ def test_c_the_picker_shows_exactly_the_verified_languages(cl):
     """Nine voices speak and nine languages have every line translated and a recorded full conversation
     (language_status.json: a live LLM run for four, the built-in rules for the other five). The picker follows the evidence."""
     page = cl.get("/").get_data(as_text=True)
-    shown = re.findall(r'class="lang-pick" data-lang="([^"]+)">([^<]+)<', page)
+    shown = re.findall(r'class="lang-pick[^"]*" data-lang="([^"]+)"[^>]*><span class="lang-native">([^<]+)<', page)
     verified = {v["app_code"]: v["native_name"] for v in providers.LANGUAGE_MAP.values() if v["verified"]}
     assert dict(shown) == verified == {"hi": "हिन्दी", "en-mix": "English", "mr": "मराठी", "gu": "ગુજરાતી", "bn": "বাংলা",
                                        "kn": "ಕನ್ನಡ", "pa": "ਪੰਜਾਬੀ", "ta": "தமிழ்", "te": "తెలుగు"}

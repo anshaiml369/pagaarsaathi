@@ -150,7 +150,7 @@ def test_the_pdf_has_a_font_for_each_script(code, font):
 def test_the_picker_offers_nine_with_native_names(cl):
     import app as A
     page = cl.get("/").get_data(as_text=True)
-    names = re.findall(r'class="lang-pick" data-lang="[^"]+">([^<]+)<', page)
+    names = re.findall(r'class="lang-pick[^"]*" data-lang="[^"]+"[^>]*><span class="lang-native">([^<]+)<', page)
     assert names == ["हिन्दी", "English", "मराठी", "ગુજરાતી", "বাংলা", "ಕನ್ನಡ", "ਪੰਜਾਬੀ", "தமிழ்", "తెలుగు"]
     assert "9 भाषाएँ" in page and "9 languages" in page and "9 மொழிகள்" in page
     h = cl.get("/health").get_json()

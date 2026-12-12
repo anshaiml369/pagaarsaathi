@@ -1,7 +1,8 @@
 {# The first-visit guide: one inline SVG film, ~12 s, CSS keyframes only (static/style.css, "guide").
    Hidden by default: static/guide.js shows it. No JavaScript, no guide; the app is there at once. #}
-<div id="guide" class="guide" role="dialog" aria-modal="true" aria-label="{{ g.label }}" lang="{{ 'en' if g_lang == 'en' else g_lang }}" hidden>
-  <button type="button" class="guide-skip" id="guide-skip">{{ g.skip }}</button>
+<div id="guide" class="guide" role="dialog" aria-modal="true" aria-label="{{ g.label }}" lang="hi" hidden>
+  <script type="application/json" id="guide-words">{{ g_all|tojson }}</script>
+  <button type="button" class="guide-skip" id="guide-skip" data-w="skip">{{ g.skip }}</button>
   <svg class="guide-film" viewBox="0 0 390 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <!-- 0.0–1.5 s: the worker, phone in hand -->
     <g class="gx" style="--d:0s">
@@ -31,12 +32,12 @@
       <path d="M128 244q14 18 0 36" fill="none" stroke="#ffa946" stroke-width="4" stroke-linecap="round"/>
       <path d="M138 236q20 26 0 52" fill="none" stroke="#ffa946" stroke-width="4" stroke-linecap="round"/>
     </g>
-    <text class="g-said" x="20" y="100" font-size="17" font-weight="700" fill="#1a1a1a">{% for ch, d in g_letters %}<tspan class="g-ch" style="--d:{{ d }}s">{{ ch }}</tspan>{% endfor %}</text>
+    <text class="g-said" id="guide-said" x="20" y="100" font-size="17" font-weight="700" fill="#1a1a1a"></text>
 
     <!-- 5.0–7.0 s: the phone screen fills with the voice board -->
     <g class="gx" style="--d:5s">
       <rect x="186" y="164" width="160" height="58" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
-      <text x="196" y="198" font-size="11" fill="#555">{{ g.said[:16] }}…</text>
+      <text x="196" y="198" font-size="11" fill="#555" id="guide-board"></text>
       <rect x="186" y="230" width="76" height="26" rx="8" fill="#f0d7ff" stroke="#1a1a1a" stroke-width="2"/>
       <rect x="270" y="230" width="76" height="26" rx="8" fill="#034f46" stroke="#1a1a1a" stroke-width="2"/>
     </g>
@@ -58,14 +59,14 @@
     <g class="gx" style="--d:9.5s">
       <circle cx="266" cy="402" r="22" fill="#e3f4e8" stroke="#1f8a4c" stroke-width="3"/>
       <path d="M255 402l8 8l14-16" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="266" y="545" font-size="20" font-weight="800" fill="#1f8a4c" text-anchor="middle">{{ g.sealed }}</text>
+      <text x="266" y="545" font-size="20" font-weight="800" fill="#1f8a4c" text-anchor="middle" data-w="sealed">{{ g.sealed }}</text>
     </g>
 
     <!-- 10.5–11.5 s: a real QR (this browser's last case on /verify, or /how) -->
     <g class="gx" style="--d:10.5s">
       <image id="guide-qr" href="{{ g_qr }}" x="145" y="560" width="100" height="100" data-url="{{ g_qr_url }}"/>
-      <text x="195" y="684" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">{{ g.scan }}</text>
+      <text x="195" y="684" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle" data-w="scan">{{ g.scan }}</text>
     </g>
   </svg>
-  <button type="button" class="btn btn-primary guide-start" id="guide-start">{{ g.start }}</button>
+  <button type="button" class="btn btn-primary guide-start" id="guide-start" data-w="start">{{ g.start }}</button>
 </div>

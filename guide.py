@@ -37,11 +37,8 @@ def qr_target(owner):
 
 
 def context(query_lang, accept_language, owner):
-    lang = pick_lang(query_lang, accept_language)
-    w = WORDS[lang]
+    """Every language's words go to the page; guide.js uses the one the worker picks on the chooser.
+    The server fills Hindi in first, so the markup is complete even before the script runs."""
     target = qr_target(owner)
-    said = w["said"]
-    step = 2.0 / max(len(said), 1)                   # the phrase is typed out over 3.0–5.0 s
-    letters = [(ch, round(3.0 + i * step, 3)) for i, ch in enumerate(said)]
-    return {"g_lang": lang, "g": w, "g_cite": CITE, "g_qr": verify.qr_data_uri(target), "g_qr_url": target,
-            "g_letters": letters}
+    return {"g_lang": "hi", "g": WORDS["hi"], "g_all": WORDS, "g_cite": CITE, "g_qr": verify.qr_data_uri(target),
+            "g_qr_url": target}

@@ -1158,12 +1158,23 @@
   });
 
   // ---------- the language chooser: the first screen, and the header's Language link ----------
+  // First visit: chooser, then the guide in the chosen language (static/guide.js), then the app. The guide is never
+  // a blocker: if it is missing or throws, the app starts at once.
+  function guideThen(next) {
+    let ran = false;
+    const once = () => { if (!ran) { ran = true; next(); } };
+    try {
+      if (window.PSGuide && window.PSGuide.shouldPlay()) { window.PSGuide.play(lang, once); return; }
+    } catch (e) { dlog('guide', String(e)); }
+    once();
+  }
   document.querySelectorAll('.lang-pick').forEach((b) => b.addEventListener('click', async () => {
     lang = b.dataset.lang;
     langChosen = true;
+    try { sessionStorage.setItem('ps_lang', lang); } catch { /* storage blocked */ }
     document.body.classList.remove('choosing');
     applyLang();
-    if (!started) { start(); return; }            // the greeting is spoken only now, in this language
+    if (!started) { guideThen(start); return; }  // the greeting is spoken only now, after the guide, in this language
     const d = await postJSON('/language', { session_id: sessionId, language: lang });
     if (d.error) showError(d.error);
   }));
@@ -1441,6 +1452,17 @@
   }
 
   applyLang();
+  // A language chosen earlier in this browser session: skip the chooser. ?lang= only preselects a button;
+  // the worker still taps it.
+  (() => {
+    let stored = null;
+    try { stored = sessionStorage.getItem('ps_lang'); } catch { /* storage blocked */ }
+    const btn = (code) => code && document.querySelector('.lang-pick[data-lang="' + code + '"]');
+    if (btn(stored)) { btn(stored).click(); return; }
+    const want = params.get('lang');
+    const pre = btn(want === 'en' ? 'en-mix' : want);
+    if (pre) { pre.classList.add('preselected'); pre.focus({ preventScroll: true }); }
+  })();
   if (scripted) show(el.chip, true);
   if (textMode) { el.chip.textContent = 'Text mode'; show(el.chip, true); }
 

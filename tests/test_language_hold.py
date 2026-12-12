@@ -76,7 +76,9 @@ def test_no_language_chosen_the_chooser_is_the_first_screen(cl):
     assert "Jis bhasha mein baat karni hai, wo chuniye / Choose the language you want to talk in." in html
     assert re.findall(r'data-lang="([^"]+)"', html) == ["hi", "en-mix", "mr", "gu"]
     js = open("static/app.js", encoding="utf-8").read()
-    # the greeting comes from start(), and start() is only called from a tap: the chooser or Bolo
+    # the greeting comes from start(), and start() is only called from a tap: Bolo, or the chooser (after the guide)
     calls = [m.start() for m in re.finditer(r"\bstart\(\)", js) if not js[m.start() - 9:m.start()].endswith("function ")]
     callers = [js[max(0, i - 400):i] for i in calls]
-    assert len(calls) == 2 and "lang-pick" in callers[0] + callers[1] and "el.bolo" in callers[0] + callers[1]
+    assert len(calls) == 1 and "el.bolo" in callers[0]
+    picked = js.index("guideThen(start)")
+    assert js.count("guideThen(start)") == 1 and "lang-pick" in js[picked - 600:picked]

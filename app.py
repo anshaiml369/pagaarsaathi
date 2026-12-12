@@ -543,6 +543,9 @@ def count_line(n):
     return " · ".join((COUNT.get(c) or lang5.T[c]["count"]).format(n=n) for c in codes)
 
 
+# the small grey English name under each chooser button, so a mentor knows which is which
+ENGLISH_NAMES = {"hi": "Hindi", "en-mix": "English", "mr": "Marathi", "gu": "Gujarati", "bn": "Bengali", "kn": "Kannada",
+                 "pa": "Punjabi", "ta": "Tamil", "te": "Telugu"}
 CHOOSER = (("hi", "हिन्दी"), ("en-mix", "English"), ("mr", "मराठी"), ("gu", "ગુજરાતી"), ("bn", "বাংলা"), ("kn", "ಕನ್ನಡ"),
            ("pa", "ਪੰਜਾਬੀ"), ("ta", "தமிழ்"), ("te", "తెలుగు"))
 
@@ -555,7 +558,7 @@ def index():
     chooser = [(code, label) for code, label in CHOOSER if code in OFFERED_CODES] \
         + [(code, label) for code, label in OFFERED if code not in dict(CHOOSER)]
     return render_template("index.html", languages=OFFERED, version=VERSION, whats_new=WHATS_NEW, chooser=chooser,
-                           count_line=count_line(len(chooser)),
+                           count_line=count_line(len(chooser)), english_names=ENGLISH_NAMES,
                            ui_more={c: lang5.T[c]["ui"] for c in lang5.CODES if c in OFFERED_CODES},
                            flow_ui=flow_words.all_words(),
                            **__import__("guide").context(request.args.get("lang"), request.headers.get("Accept-Language"),

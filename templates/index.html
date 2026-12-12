@@ -33,7 +33,7 @@
   <section id="chooser" class="chooser" aria-labelledby="chooser-title">
     <h1 id="chooser-title" class="chooser-title">Jis bhasha mein baat karni hai, wo chuniye / Choose the language you want to talk in.</h1>
     <div class="chooser-grid">
-      {% for code, label in chooser %}<button type="button" class="lang-pick" data-lang="{{ code }}">{{ label }}</button>
+      {% for code, label in chooser %}<button type="button" class="lang-pick{{ ' lang-main' if loop.index <= 4 else '' }}" data-lang="{{ code }}" lang="{{ 'en' if code == 'en-mix' else code }}"><span class="lang-native">{{ label }}</span><small class="lang-en" lang="en">{{ english_names.get(code, '') }}</small></button>
       {% endfor %}
     </div>
     <p class="chooser-more" id="lang-count">{{ count_line }}</p>
