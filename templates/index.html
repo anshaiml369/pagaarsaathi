@@ -260,6 +260,7 @@
 <!-- Motion (motion.dev), vanilla build. If it fails to load, the page works without animation. -->
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.min.js"></script>
 <script>window.UI_MORE = {{ ui_more|tojson }}; window.FLOW_UI = {{ flow_ui|tojson }};</script>
+<script src="{{ url_for('static', filename='onboard.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

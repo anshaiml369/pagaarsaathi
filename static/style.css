@@ -196,11 +196,16 @@ textarea#answer:focus { outline: 3px solid var(--teal); outline-offset: 2px; }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .status { min-height: 24px; font-size: 16px; color: var(--muted); }
-.err {
-  display: flex; gap: 10px; align-items: stretch;
-  font-size: 16px; font-weight: 600; color: var(--ember-ink);
+.err {                                 /* a soft card, not an alarm: cream, amber edge, a mic asking again */
+  display: flex; gap: 12px; align-items: center; width: 100%; box-sizing: border-box;
+  padding: 12px 14px; border: 2px solid #d99a1e; border-radius: var(--r-btn);
+  background: #fff8e1; color: #4a3500; font-size: 16px; font-weight: 600; line-height: 1.4;
 }
-.err::before { content: ''; width: 6px; border-radius: 3px; background: var(--ember); flex: none; }
+.err.hidden { display: none; }
+.err::before {                          /* microphone with a curved "again" arrow */
+  content: ''; flex: none; width: 30px; height: 30px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23b07a10' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='4' width='8' height='14' rx='4'/%3E%3Cpath d='M5 15a8 8 0 0 0 16 0M13 23v5M9 28h8'/%3E%3Cpath d='M24 8a6 6 0 1 1-1 9'/%3E%3Cpath d='M24 4v4h4'/%3E%3C/svg%3E");
+}
 .assist { border: 2px dashed var(--ink); border-radius: var(--r-btn); padding: 10px 14px; font-size: 16px; }
 
 /* ---------- facts and context notes ---------- */
@@ -438,7 +443,10 @@ body.voice .bolo-caption { font-size: 14px; font-weight: 500; }
   box-shadow: 0 0 8px rgba(3, 79, 70, 0.3);
   animation: status-glow 2s ease-in-out infinite alternate;
 }
-.q .q-status.err { color: var(--ember-ink); display: flex; }
+.q .q-status.err {                 /* the soft card: steady, cream, amber edge, no glow */
+  display: flex; padding: 12px 14px; font-size: 16px; color: #4a3500; background: #fff8e1;
+  border: 2px solid #d99a1e; box-shadow: none; animation: none; opacity: 1;
+}
 .q .q-status.hidden { display: none; }
 @keyframes status-glow { from { opacity: 0.6; } to { opacity: 1; } }
 
@@ -538,3 +546,50 @@ a.stage-badge:focus-visible { outline: 3px solid var(--ink, #1a1a1a); outline-of
 .what-card summary { cursor: pointer; font-weight: 600; }
 .what-card p { margin: 4px 0; }
 #spoken-note { margin: 2px 0 0; font-size: .85rem; }
+
+/* ---------- first-visit card: four frames, 2 s each, played once (static/onboard.js) ---------- */
+body.onb-open { overflow: hidden; }
+.onb {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(26, 26, 26, 0.45);
+}
+.onb-card {
+  position: relative; width: 100%; max-width: 390px; box-sizing: border-box; padding: 40px 20px 20px;
+  background: var(--canvas); border: var(--line); border-radius: 18px; box-shadow: 0 6px 0 var(--ink);
+  display: grid; gap: 16px; font-family: var(--sans); color: var(--ink);
+}
+.onb-skip {
+  position: absolute; top: 10px; right: 12px; min-height: 36px; padding: 4px 10px;
+  border: 0; background: none; color: var(--teal); font: 600 15px var(--sans); text-decoration: underline; cursor: pointer;
+}
+.onb-stage { position: relative; height: 230px; }
+.onb-frame { position: absolute; inset: 0; margin: 0; display: grid; justify-items: center; align-content: center; gap: 10px; opacity: 0;
+  animation: onb-frame 2s ease both; }
+.onb-frame svg { width: 160px; height: 160px; }
+.onb-frame figcaption { font-size: 20px; font-weight: 700; text-align: center; }
+.onb-frame.f1 { animation-delay: 0s; }
+.onb-frame.f2 { animation-delay: 2s; }
+.onb-frame.f3 { animation-delay: 4s; }
+.onb-frame.f4 { animation-delay: 6s; animation-name: onb-last; }   /* the check stays */
+@keyframes onb-frame { 0% { opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes onb-last  { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: 1; } }
+.onb-hand { animation: onb-tap 0.8s ease-in-out 2 both; transform-origin: 80px 100px; }
+@keyframes onb-tap { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-8px, -14px); } }
+.onb-bar { transform-box: fill-box; transform-origin: center; animation: onb-pulse 0.6s ease-in-out 3 2s; }
+.onb-bar.b2 { animation-delay: 2.15s; } .onb-bar.b3 { animation-delay: 2.3s; }
+@keyframes onb-pulse { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.4); } }
+.onb-sum { animation: onb-rise 0.8s ease-out 4.2s both; }
+@keyframes onb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.onb-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: onb-draw 0.7s ease-out 6.3s forwards; }
+@keyframes onb-draw { to { stroke-dashoffset: 0; } }
+.onb-start { width: 100%; min-height: var(--tap, 52px); justify-content: center; font-size: 18px; }
+
+/* reduced motion: the four frames side by side as still pictures, in order */
+@media (prefers-reduced-motion: reduce) {
+  .onb-stage { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .onb-frame, .onb-hand, .onb-bar, .onb-sum, .onb-check { animation: none !important; }
+  .onb-frame { position: static; opacity: 1; }
+  .onb-frame svg { width: 96px; height: 96px; }
+  .onb-frame figcaption { font-size: 15px; }
+  .onb-check { stroke-dashoffset: 0; }
+}

@@ -29,8 +29,8 @@
   // UI strings per language. Agent lines come from the server; these are the page's own labels.
   const UI = {
     hi: {
-      err_heard: 'सुन नहीं पाया, फिर से बोलिए।', err_empty: 'पहले Wispr Flow से बोलिए या लिखिए, फिर आगे दबाइए।',
-      err_server: 'सर्वर से कनेक्शन नहीं हुआ।', err_draft: 'मसौदा नहीं बना। सर्वर से कनेक्शन नहीं हुआ।',
+      err_heard: 'आवाज़ नहीं आई। फिर से बोलिए, मैं सुन रहा हूँ।', err_empty: 'पहले Wispr Flow से बोलिए या लिखिए, फिर आगे दबाइए।',
+      err_server: 'आवाज़ नहीं आई। फिर से बोलिए, मैं सुन रहा हूँ।', err_draft: 'मसौदा अभी नहीं बना। फिर से दबाइए।',
       keyless: 'डेमो मोड: नियम + रिकॉर्ड की हुई आवाज़ (की नहीं हैं)',
       edit_btn: 'नंबर बदलना है?', recalc: 'दोबारा हिसाब',
       speaking: 'बोल रहा है', bolo_word: 'बोलो', idle: 'नमस्ते। शुरू करने के लिए नीचे के बॉक्स में Wispr Flow से बोलिए।', replay: 'फिर से सुनिए',
@@ -49,8 +49,8 @@
       followup_demo: '24 घंटे बाद का फ़ॉलो-अप चलाइए (डेमो)',
       reminder: 'ठेकेदार का वादा', followup: 'पिछला केस', beta: '' },
     mr: {
-      err_heard: 'ऐकू आलं नाही, पुन्हा बोला.', err_empty: 'आधी Wispr Flow ने बोला किंवा लिहा, मग पुढे दाबा.',
-      err_server: 'सर्व्हरशी कनेक्शन झालं नाही.', err_draft: 'मसुदा बनला नाही. सर्व्हरशी कनेक्शन झालं नाही.',
+      err_heard: 'आवाज आला नाही. पुन्हा बोला, मी ऐकतोय.', err_empty: 'आधी Wispr Flow ने बोला किंवा लिहा, मग पुढे दाबा.',
+      err_server: 'आवाज आला नाही. पुन्हा बोला, मी ऐकतोय.', err_draft: 'मसुदा अजून बनला नाही. पुन्हा दाबा.',
       keyless: 'डेमो मोड: नियम + रेकॉर्ड केलेला आवाज (की नाहीत)',
       edit_btn: 'आकडे बदला', recalc: 'पुन्हा हिशोब',
       speaking: 'बोलतोय', bolo_word: 'बोला', idle: 'नमस्कार. सुरू करण्यासाठी खालच्या बॉक्समध्ये Wispr Flow ने बोला.', replay: 'पुन्हा ऐका',
@@ -69,8 +69,8 @@
       followup_demo: '24 तासांनंतरचा फॉलो-अप चालवा (डेमो)',
       reminder: 'ठेकेदाराचे वचन', followup: 'मागची केस', beta: '' },
     gu: {
-      err_heard: 'સંભળાયું નહીં, ફરી બોલો.', err_empty: 'પહેલાં Wispr Flow થી બોલો કે લખો, પછી આગળ દબાવો.',
-      err_server: 'સર્વર સાથે કનેક્શન થયું નહીં.', err_draft: 'મુસદ્દો બન્યો નહીં. સર્વર સાથે કનેક્શન થયું નહીં.',
+      err_heard: 'અવાજ આવ્યો નહીં. ફરી બોલો, હું સાંભળું છું.', err_empty: 'પહેલાં Wispr Flow થી બોલો કે લખો, પછી આગળ દબાવો.',
+      err_server: 'અવાજ આવ્યો નહીં. ફરી બોલો, હું સાંભળું છું.', err_draft: 'મુસદ્દો હજી બન્યો નહીં. ફરી દબાવો.',
       keyless: 'ડેમો મોડ: નિયમો + રેકોર્ડ કરેલો અવાજ (કી નથી)',
       edit_btn: 'આંકડા બદલો', recalc: 'ફરી હિસાબ',
       speaking: 'બોલી રહ્યો છું', bolo_word: 'બોલો', idle: 'નમસ્તે. શરૂ કરવા માટે નીચેના બૉક્સમાં Wispr Flow થી બોલો.', replay: 'ફરી સાંભળો',
@@ -89,8 +89,8 @@
       followup_demo: '24 કલાક પછીનો ફોલો-અપ ચલાવો (ડેમો)',
       reminder: 'ઠેકેદારનું વચન', followup: 'ગયો કેસ', beta: '' },
     en: {
-      err_heard: 'I could not hear that, please say it again.', err_empty: 'First speak or type with Wispr Flow, then press Continue.',
-      err_server: 'Could not connect to the server.', err_draft: 'The draft was not made. Could not connect to the server.',
+      err_heard: 'I did not hear that. Please say it again, I am listening.', err_empty: 'First speak or type with Wispr Flow, then press Continue.',
+      err_server: 'I did not hear that. Please say it again, I am listening.', err_draft: 'The draft is not ready yet. Please tap again.',
       keyless: 'Demo mode: rules + recorded voice (no API keys)',
       edit_btn: 'Edit numbers', recalc: 'Recalculate',
       speaking: 'speaking', bolo_word: 'Speak', idle: 'Hello. To start, speak into the box below with Wispr Flow.', replay: 'Play again',
