@@ -47,3 +47,19 @@ Eight real workers, no students: four in Dadar West and two in Kalyan on 5 Decem
 
 **What did real use change that you didn't have?**
 I have no verbatim request on record, so this is what their speech broke. Real Hinglish read ₹2,000 a month as a day rate, giving ₹24,000 instead of ₹1,200. Now monthly rates are never converted silently, and the app asks how many days he actually worked.
+
+## The numbers, and where each comes from
+
+**5.73 crore**: construction workers registered with state BoCW welfare boards. [SOURCED: PIB, Ministry of Labour & Employment, January 2025]
+
+**8 testers, 3 sites**: contract workers and domestic staff at Kabutar Khana Dadar West, Shivaji Park Kalyan, and near Universal University Karjat, 5 and 8 December 2026, on video with consent. [FIELD TEST]
+
+**1,330 tests**: pytest, all passing; 100 of 100 on the scripted corpus and 1,000 of 1,000 on the generated corpus. [REPO]
+
+**20,000 consented rows**: the training set the plan prices, double-annotated, with a held-out test written by a different person; about ₹1.3–3.8 lakh to annotate. [TARGET: docs/TRAINING_PLAN.md]
+
+**No neural model trained yet**: the plan is in the repo and no fine-tuning has run; the only model trained is a small classifier on synthetic sentences, which scored 0.378 on its own test. [REPO]
+
+**20 workers, 4 weeks**: the pilot proposed with one union or legal-aid helpline, judged on four metrics: amounts matching a hand calculation, cases ending in a sent message or draft, rupees recovered, and cost per case against ₹5. [TARGET]
+
+Training needs tens of thousands of consented worker sentences in nine languages, labelled twice, with a test set written by someone else. Annotating 20,000 rows costs about ₹1.3–3.8 lakh; the plan doesn't yet say how many weeks collection takes. Once the data exists, a training run is a few GPU-hours on a rented machine. Evaluation needs that held-out set and a four-week pilot with one union. No neural model has been trained yet, and a score without a held-out set means nothing.
