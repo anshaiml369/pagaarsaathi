@@ -1274,10 +1274,21 @@ ONCE_MORE = {"hi": [("Ek baar phir:", "एक बार फिर:"), ("Jaisa ma
              "gu": [("ફરી એક વાર:", "ફરી એક વાર:"), ("મેં કહ્યું તેમ:", "મેં કહ્યું તેમ:")]}
 
 
+# the days worked, just said after the period question: acknowledged, never "Once more:" (live, 13 Dec)
+DAYS_NOTED = {"hi": "ठीक है, {n} दिन।", "en-mix": "Got it, {n} days.", "mr": "ठीक आहे, {n} दिवस.", "gu": "બરાબર, {n} દિવસ."}
+
+
 def never_verbatim(session, reply):
     norm = lambda t: " ".join((t or "").split())  # noqa: E731
     shown = session.setdefault("_shown", [])
     lang = session.get("language", "hi")
+    days = (session.get("facts") or {}).get("days")
+    if session.pop("_days_after_period", False) and days and lang in DAYS_NOTED \
+            and norm(reply.get("agent_text")) in shown[-2:]:
+        lead = DAYS_NOTED[lang].format(n=days)
+        reply["agent_text"] = lead + " " + reply["agent_text"]
+        reply["speak_text"] = lead + " " + (reply.get("speak_text") or "")
+        session["last_agent_text"] = reply["agent_text"]
     if norm(reply.get("agent_text")) in shown[-2:] and lang in ONCE_MORE:
         deva = lang == "hi" and any("\u0900" <= ch <= "\u097f" for ch in reply["agent_text"])
         for lead in ONCE_MORE[lang]:

@@ -2356,8 +2356,8 @@ def _yes_no_again(session, pend, prefix=None):
 # heard earlier (or later) and the bare amount are read together as one rate, the same as "10,000 per month".
 _UNIT_WORDS = (
     ("month", re.compile(r"\b(monthly|per\s+month|a\s+month|every\s+month|month(ly)?\s+(wage|salary|pay)|mahin[ae]\s*(ka|ki|ke)?|"
-                         r"mahine\s+(ki|ka)\s+(pagar|tankhwah|salary|mazdoori)|pagar|salary|tankhwah)\b|महीन|मासिक|पगार|तनख्वाह", re.I)),
-    ("week", re.compile(r"\b(weekly|per\s+week|a\s+week|every\s+week|week(ly)?\s+(wage|pay)|hafte\s*(ka|ki|ke)|hafta)\b|हफ्त|हफ़्त|साप्ताहिक", re.I)),
+                         r"mahine\s+(ki|ka)\s+(pagar|tankhwah|salary|mazdoori)|pagar|salary|tankhwah)\b|महीन|मासिक|पगार|तनख्वाह|महिन्या|મહિન|પગાર", re.I)),
+    ("week", re.compile(r"\b(weekly|per\s+week|a\s+week|every\s+week|week(ly)?\s+(wage|pay)|hafte\s*(ka|ki|ke)|hafta)\b|हफ्त|हफ़्त|साप्ताहिक|आठवड्या|અઠવાડિ", re.I)),
     ("day", re.compile(r"\b(daily|per\s+day|a\s+day|every\s+day|roz|rozana|dihadi|din\s*ka)\b|रोज़|रोज|दिहाड़ी", re.I)),
 )
 _BARE_AMOUNT = re.compile(r"^\s*(?:rs\.?|inr|₹)?\s*(\d{1,3}(?:,\d{2,3})+|\d{3,6})\s*(?:rs\.?|rupees?|rupaye|/-)?\s*\.?\s*$", re.I)
@@ -2390,11 +2390,47 @@ def _split_rate(session, text, asking, rules_obs):
     return rules_obs
 
 
+# "per month" said again while the advance is being asked: the worker is still on the wage, not the advance.
+# Asking the advance again in other words loops (live, 13 Dec); ask the work period once instead.
+UNIT_NOTED = {"month": {"hi": "ठीक है, महीने की पगार। ", "en-mix": "Got it, a monthly wage. ",
+                        "mr": "ठीक आहे, महिन्याचा पगार. ", "gu": "બરાબર, મહિનાનો પગાર. "},
+              "week": {"hi": "ठीक है, हफ़्ते की पगार। ", "en-mix": "Got it, a weekly wage. ",
+                       "mr": "ठीक आहे, आठवड्याचा पगार. ", "gu": "બરાબર, અઠવાડિયાનો પગાર. "}}
+
+
+def _unit_restated(session, text, asking):
+    """The reply for a bare "per month" / "weekly" at the advance question when that wage is already known, or None."""
+    lang = session.get("language", "hi")
+    unit = _unit_in(text)
+    if asking != "advance" or lang not in ("hi", "en-mix", "mr", "gu") or unit not in UNIT_NOTED \
+            or re.search(r"\d|[०-९]", text or "") or session.get("_period_asked"):
+        return None
+    if not any(o.get("type") == "rate" and o.get("per") == unit for o in session.get("observations") or []):
+        return None
+    import dates_talk
+    q = dates_talk.Q["dates"][lang]
+    q = q[1] if isinstance(q, tuple) else q
+    session["_period_asked"] = True
+    line = UNIT_NOTED[unit][lang] + q
+    return _reply(session, (line, line), line_lang=lang, action="ask_period")
+
+
 def derive_turn(session, text, llm_observations=None):
     """The DERIVE node. Returns a reply when derivation has something to say this turn (a number to
     confirm, one clarification, a contradiction), else None and the core handles the turn as before."""
     state = session["state"]
     asking = SLOT_OF.get(state)
+    restated = _unit_restated(session, text, asking)
+    if restated:
+        return restated
+    if asking == "advance" and session.get("_period_asked") is True:
+        said = observe.extract(text, {"asking": "days"})
+        if said and all(o["type"] == "explicit_days" for o in said):
+            # "20 days" after the period question: the days worked in it, not an answer about the advance
+            session["_period_asked"] = "done"
+            session["state"] = state = ASK_DAYS
+            asking = SLOT_OF.get(state)
+            session["_days_after_period"] = True
     rules_obs = observe.extract(text, {"asking": asking})
     if not llm_observations and not any(o["type"] == "rate" for o in rules_obs):
         rules_obs = _split_rate(session, text, asking, rules_obs)
