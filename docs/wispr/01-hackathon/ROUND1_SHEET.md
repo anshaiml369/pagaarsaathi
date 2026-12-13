@@ -1,26 +1,49 @@
-# Round 1: the one-minute sheet
+# Round 1: the mentor's table
 
 ## Opener
 
-Eight contract workers and domestic staff used this at three sites in December. A short-paid worker talks, and leaves with the exact sum owed. Would you like to try it?
+Eight contract workers and domestic staff used this in December. A short-paid worker talks, and leaves with the exact sum owed and a sealed record. Will you try it as a worker?
 
-## The five questions
+## Build depth (50%)
 
-**1. What does this do that a calculator does not?**
-A calculator needs four clean numbers. A worker says "kuch chhe din, roz aath sau, teen hazaar advance." The app pulls the numbers out, asks only what's missing, reads them back, and calculates after he says yes. Then it gives him a message, a complaint draft, labour contacts, and a sealed record.
+**What did you build beyond the APIs?**
+The rules path: plain Python that reads Hinglish, asks one missing number at a time, and finishes 100 of 100 conversations with no model. A calendar that counts real working days. 200 law sections cut from India Code. Fifteen checked labour contacts. A SHA-256 seal with a verify page. A three-stage escalation ladder. And 1,330 tests.
 
-**2. What happens when the model is wrong?**
-On the live site no model runs; it's plain Python. When a model is on, it only tags what was said, never the sum. Either way the worker hears every number back and must say yes, so a misread number is caught there.
+**What is deterministic and what is not?**
+Only reading is not. A model can tag what the worker said: days, rate, advance, payments, dates. Everything after that is Python: the arithmetic, the calendar count, which law section is cited, the hash. The rules path runs that same arithmetic with no model and no key, and that is what runs live today.
 
-**3. Who used it?**
-Eight real workers, no students: four in Dadar West and two in Kalyan on 5 December, two near Karjat on 8 December. All on video, with consent. Their words aren't transcribed yet, so I claim no success rate. They found two bugs, both fixed.
+**What happens when the model misreads a fact?**
+Python won't calculate until every fact is filled. The worker hears every number read back and has to say haan before any sum. Nothing is sealed without that yes. If the model fails outright, the rules path still produces the number. A worker who says yes to a wrong read-back still gets a wrong figure.
 
-**4. What is the hash for?**
-When he confirms, the case is sealed with SHA-256. The short hash goes on his card and his message. A labour officer scans the QR and the server recomputes it. Green means nobody changed it afterwards. It doesn't prove his numbers are true.
+## Live reliability (20%)
 
-**5. What is not built yet?**
-No trained model. Rules-first routing isn't built, and neither is a corroborated attendance log. Nine languages are verified, not twenty-two. Nothing is filed for him; the complaint is a draft and the last WhatsApp click is his.
+**What happens if I type something you didn't script?**
+The rules path answers it or asks plainly for what it needs; a "Hello" gets an offer to talk about pay, not a wage question. If it can't place a sentence, it asks again in other words. The model-based chat can loop on off-script lines, so it sits behind a flag and isn't live.
 
-## The technical-depth line
+**What happens if the network drops?**
+The phone still has to reach our server. Past that, the rules path needs no outside call and no key: the arithmetic, the calendar and the law citation all run on our server. Only the voice needs Sarvam, and without it the line stays on screen and the browser's own voice can speak.
 
-Python does every rupee, from real calendar dates, and the worker confirms each number first. The law is retrieved from India Code, never generated. With no model and no key, the rules path still finishes 100 of 100 conversations.
+**Show me a failure and how it looks to the worker.**
+If his voice isn't heard, he gets a soft cream card in his own language: "I did not hear that. Please say it again, I am listening." It never says server, connection or error. A test checks for those words in all nine languages. The mic is ready again at once.
+
+## Voice-first flow (15%)
+
+**How much of the task runs on voice?**
+All of it. He speaks the problem, answers each question by voice, hears every reply spoken back in his language, and confirms with "haan". The input is Wispr Flow on the device, or the phone mic for a phone without it. The only tap he has to make is the last WhatsApp send.
+
+**Why voice and not a form?**
+Many of these workers don't read forms, and none of them think in fields. He tells a story: dates, an advance, a Saturday part-payment, in Hindi, Marathi or a mix. At the site he already says all of this out loud. The voice is the interface, and the app does the sorting.
+
+**What is the worker's first screen?**
+Four big language buttons in their own scripts, Hindi, English, Marathi and Gujarati, and five more below. After his tap, a twelve-second guide plays in that language and stops on a real QR until he taps Start. Then the voice board.
+
+## User fit for voice (15%)
+
+**Who is the user, and what is the pain?**
+Contract workers and domestic staff, paid by word of mouth, in cash, with advances in between. When they're short-paid there's no record and no proof, and they don't know where to go. The contractor's number wins because it is the only number.
+
+**Who actually used it?**
+Eight real workers, no students: four in Dadar West and two in Kalyan on 5 December, two near Karjat on 8 December. All on video with verbal consent. Names and amounts were not recorded; the log is an index to the videos, so I claim no success rate from them.
+
+**What did real use change that you didn't have?**
+I have no verbatim request on record, so this is what their speech broke. Real Hinglish read ₹2,000 a month as a day rate, giving ₹24,000 instead of ₹1,200. Now monthly rates are never converted silently, and the app asks how many days he actually worked.

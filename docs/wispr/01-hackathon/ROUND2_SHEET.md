@@ -1,42 +1,49 @@
-# Round 2: the two-minute sheet
-
-**[TARGET]** is a plan, not a result. **[FOUNDER]** is my own fact.
+# Round 2: the jury
 
 ## Opener
 
-I'm Ansh, nineteen [FOUNDER]. PagarSaathi turns a short-paid worker's words into an exact, sealed claim.
-Eight real workers used it in December, and the worker never pays.
-I'll show the record, market, edge and risks.
-Python does every rupee, the law is retrieved from India Code, never generated, and the rules path finishes 100 of 100 with no model.
+I'm Ansh, nineteen [FOUNDER]. PagarSaathi turns a short-paid worker's words into an exact, sealed claim, and the worker never pays. I'll show you the record, the market, the edge, and the risks.
 
-## Problem and market
+## Problem and market opportunity (25%)
 
-**1. Who is the user, and how many are there?**
-A contract or domestic worker paid in cash on a verbal rate. When he's short-paid there's no written sum, so the contractor's word wins. 5.73 crore construction workers alone are registered with welfare boards, per the Ministry of Labour in January 2025, and India Labourline handled 3,600+ wage cases, about ₹8 crore, in one year.
+**Who is the user, and how many are there?**
+Construction and daily-wage workers paid in cash on a verbal rate. When they're short-paid there's no written sum. To size it with one hard number: 5.73 crore construction workers are registered with state welfare boards, per the Ministry of Labour in January 2025. That's registered construction workers only, not every daily-wage worker. India Labourline alone handled 3,600+ wage cases in a year.
 
-**2. What does it cost you, and what do you charge?**
-On the rules path no model runs, so the cost is voice, about ₹1.80 a conversation. A union pays about ₹5 a case [TARGET], leaving about ₹3.20 [TARGET]. With a model on every turn, one conversation measured ₹13.08. Routing rules first, model only where the rules can't place a sentence, fixes that, and it is not built yet.
+**Who pays, and how much?**
+Never the worker. A union or labour NGO pays about ₹5 a case [TARGET]. A chartered accountant checking wage records pays for a verification seat [TARGET]. An ethical contractor pays for compliance protection, because the OSH Code makes the principal employer liable [TARGET]. None of this is agreed with anyone yet; the twenty-worker union pilot sets the price [TARGET].
 
-## Competitive edge and adoption
+**Why now?**
+The Code on Wages and the OSH Code came into force on 21 November 2025, so older tools cite repealed law. The OSH Code makes the principal employer liable when a contractor doesn't pay. Crores of construction workers are already registered with welfare boards. And a cheap smartphone in the worker's hand now understands Hindi and Marathi speech.
 
-**3. Why won't WorkerSaathi or PagarBook build this?**
-They could build the chat in a week; the chat isn't the moat. The moat is 200 sections cut from India Code, with only the laws in force cited, and the guarantee: Python does every rupee, and the rules finish 1,000 of 1,000 conversations with no model. PagarBook is the employer's ledger; it can't become evidence against its own customer.
+## Competitive edge and adoption potential (25%)
 
-**4. How do you use Wispr Flow?**
-Two ways. I built the product with Wispr Flow, and in the demo it's the input path: Flow on the device types into our board, and the app receives text. A Dadar worker doesn't have Flow on his phone, so the runtime speech-to-text is Sarvam. A Wispr API wasn't required; the Wispr team confirmed that by email [FOUNDER].
+**Who else does this?**
+PagarBook, ten million plus downloads, is the employer's attendance and salary ledger. WorkerSaathi is a voice-first legal-aid navigator from a hackathon; I haven't run it. HakDaar I saw named in the cohort, with no product page to inspect. Awaaz I haven't verified. What they leave is the step before legal help: a confirmed rupee figure from messy memory.
 
-## Technical depth
+**Why won't WorkerSaathi or PagarBook build this?**
+The chat isn't the moat; copying it is a weekend. The moat is the corpus, 200 sections cut from India Code with only laws in force cited, and the guarantee: Python does every rupee and the rules finish 1,000 of 1,000 conversations with no model. That's months of work. PagarBook also can't become evidence against its own paying customer.
 
-**5. How is the arithmetic guaranteed?**
-Python does every rupee; no model ever calculates. Days come from calendar dates when he gives them, and he confirms every number first. 1,330 automated tests, 100 of 100 and 1,000 of 1,000 conversations, and seven anchor cases that may never move, from ₹5,500 to ₹1,900.
+**How do the first thousand workers arrive?**
+Through a union or a legal-aid helpline, not the contractor and not an ad. A volunteer who already meets workers holds the phone and the worker just talks. The first step is one pilot, twenty workers for four weeks [TARGET]. Every case leaves a QR, so the officer or CA who receives it sees it work.
 
-**6. What does the model do?**
-One job: tag what the worker said, the days, rate, advance, payments and dates. It never calculates, never cites law, never decides the amount. On the live site it's switched off, because the model chat can loop on off-script input.
+## Technical depth and relevance (25%)
 
-## Risks
+**How is the arithmetic guaranteed?**
+Python does every rupee; no model ever calculates. Days come from a real calendar count when he gives dates or a month, and he confirms every number before any sum. The rules path finishes 100 of 100 and 1,000 of 1,000 conversations with no model and no key, and seven anchor cases may never move.
 
-**7. How do you know the worker isn't lying?**
-Today, nothing stops it; it's a self-reported record, sealed so it can't change. In a dispute it's corroborated by the union or the contractor's own books, and under Section 59 of the Code on Wages, once a claim is filed, the employer must prove payment. A corroborated attendance log is next, not built [TARGET].
+**How is the law cited?**
+It's retrieved, never generated. 200 sections are cut from India Code and indexed on our own server, and a question is matched in memory with no network call. Only the Code on Wages and the OSH Code, the laws in force, are cited, and each citation carries its official India Code link.
 
-**8. What is not built, and what breaks at scale?**
-No trained model. Nine languages are verified, not twenty-two. The last WhatsApp click is the worker's. At scale the deployment breaks first: one process, one SQLite file; a shared store is not built. Then real speech: on 38 new phrasings the rules finished 19.
+**How do you use Wispr Flow?**
+Two ways. I built the product with Wispr Flow, and in the demo it's the input path: Flow on the device types into our board and the app receives text. A Dadar worker doesn't have Flow on his phone, so the runtime speech-to-text is Sarvam. A Wispr API wasn't required; the Wispr team confirmed that by email [FOUNDER].
+
+## Risks and challenges (25%)
+
+**How do you know the worker isn't lying?**
+Today, nothing stops it. It's a self-reported record, sealed so it can't change afterwards. In a dispute it's corroborated by the union or the contractor's own books, and under Section 59 of the Code on Wages, once a claim is filed, the employer must prove the wages were paid. A corroborated attendance log is next, and not built [TARGET].
+
+**What is not built?**
+No trained model. The model-based chat can loop on off-script input, so it's behind a flag and the live site runs the rules path only. Nine languages are verified, not twenty-two. Nothing is filed for the worker; the complaint is a draft, and the last WhatsApp click is his.
+
+**What breaks at scale?**
+The deployment first: one process and one SQLite file; a shared store isn't built. Then model cost: one conversation with a model on every turn measured ₹13.08. The rules path is the scale story, at about ₹1.80 of voice. Routing rules first, model only where the rules can't place a sentence, fixes the cost, and it isn't built.
