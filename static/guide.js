@@ -56,13 +56,9 @@
     document.body.classList.add('guide-open');
     el.hidden = false;                                          // the CSS animations start now
     document.getElementById('guide-skip').focus({ preventScroll: true });
-    if (still) {
-      timers.push(setTimeout(close, 2000));                    // one still frame, then the app
-    } else {
-      // the film ends at 12 s: Start shows over the last frame (QR still scannable) for 3 s, then the app
-      timers.push(setTimeout(() => { el.classList.add('guide-end'); markSeen(); }, 12000));
-      timers.push(setTimeout(close, 15000));
-    }
+    // the film ends at 12 s and holds on its last frame (QR, "Scan karke dekho", Start) until the worker taps
+    // Start or Skip; nothing closes on its own. Reduced motion shows that last frame at once.
+    timers.push(setTimeout(() => { el.classList.add('guide-end'); markSeen(); }, still ? 0 : 12000));
   }
 
   window.PSGuide = {

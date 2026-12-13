@@ -29,3 +29,10 @@ def test_every_language_is_sent_and_the_chooser_names_it_in_english():
     assert words["hi"]["said"] == "छह दिन काम किया, रोज़ 700" and words["mr"]["scan"] == "स्कॅन करून बघा"
     for name in ("Hindi", "English", "Marathi", "Gujarati"):
         assert f'<small class="lang-en" lang="en">{name}</small>' in page
+
+
+def test_the_guide_holds_on_its_last_frame_until_a_tap():
+    js = open("static/guide.js").read()
+    assert "setTimeout(close" not in js                     # nothing closes the guide on a timer
+    assert "getElementById('guide-start').onclick = close" in js
+    assert "getElementById('guide-skip').onclick = close" in js
