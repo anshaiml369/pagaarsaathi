@@ -31,3 +31,18 @@ def test_hours_in_the_leftover_days_are_added():
     out, _ = talk(LINES + ["2 ghante", "haan"])
     assert "आख़िरी 3 दिन: 2 घंटे। कुल 17 घंटे" in out[9]["agent_text"]
     assert out[-1]["case_data"]["outstanding"] == 7900
+
+
+MULTI = ["3 mahine ki pagar nahi mili, mahine ke 10000", "har hafte 3 ghante overtime, 100 rupaye ghanta",
+         "advance nahi", "kuch nahi mila"]
+
+
+def test_several_months_ask_which_months_and_count_whole_weeks():
+    for span, said in (("July se September", False), ("July", True)):
+        out, sid = talk(MULTI + [span, "nahi", "haan"])
+        assert "किस महीने से किस महीने तक" in out[4]["agent_text"]
+        assert "13 पूरे हफ़्ते हैं, और 1 दिन बचे हैं" in out[5]["agent_text"]
+        assert "13 हफ़्ते, हफ़्ते में 3 घंटे — 39 घंटे" in out[6]["agent_text"]
+        assert ("जुलाई 2026 से सितंबर 2026 मान रहा हूँ" in out[6]["agent_text"]) is said
+        assert out[-1]["case_data"]["outstanding"] == 33900
+        assert not any(n in o["agent_text"] for o in out for n in ("4.43", "4.3", "4.33"))
