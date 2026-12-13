@@ -1311,7 +1311,7 @@ DAYS_NOTED = {"hi": "ठीक है, {n} दिन।", "en-mix": "Got it, {n}
 
 # The name on screen is "PagarSaathi"; spoken, it is two words in the session's script, so no voice reads it as one
 # run-on word ("Pagar Pagar", "Agar"). Only the spoken text changes.
-SPOKEN_NAME = {"hi": "पगार साथी", "mr": "पगार साथी", "en-mix": "Pagar Saathi", "en": "Pagar Saathi", "gu": "પગાર સાથી",
+SPOKEN_NAME = {"hi": "पगार साथी", "mr": "पगार साथी", "en-mix": "Pagaar Saathi", "en": "Pagaar Saathi", "gu": "પગાર સાથી",
                "bn": "পগার সাথী", "kn": "ಪಗಾರ್ ಸಾಥಿ", "pa": "ਪਗਾਰ ਸਾਥੀ", "ta": "பகார் சாத்தி", "te": "పగార్ సాథీ"}
 
 
