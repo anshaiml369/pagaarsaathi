@@ -1,0 +1,17 @@
+"""On screen "PagarSaathi" (or the script's own spelling); spoken, always two words, so no voice says "Pagar Pagar"."""
+import pytest
+
+import app as A
+
+
+@pytest.mark.parametrize("lang,spoken", [("hi", "पगार साथी"), ("en-mix", "Pagar Saathi"), ("mr", "पगार साथी"),
+                                         ("gu", "પગાર સાથી"), ("bn", "পগার সাথী")])
+def test_the_greeting_speaks_the_name_as_two_words(lang, spoken):
+    r = A.app.test_client().post("/turn", json={"language": lang, "mode": "scripted"}).get_json()
+    assert spoken in r["speak_text"] and "PagarSaathi" not in r["speak_text"]
+
+
+def test_the_screen_keeps_the_brand_spelling():
+    r = A.app.test_client().post("/turn", json={"language": "en-mix", "mode": "scripted"}).get_json()
+    assert "PagarSaathi" in r["agent_text"]
+    assert "PagarSaathi" in A.app.test_client().get("/").get_data(as_text=True)

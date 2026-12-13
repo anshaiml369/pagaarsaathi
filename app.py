@@ -420,6 +420,7 @@ def respond(session, reply, scripted, heard=None, text_source="rules"):
         if line:
             reply["lock_readback"] = True
     never_verbatim(session, reply)
+    reply["speak_text"] = spoken_name(reply.get("speak_text") or "", lang)
     citations = cite(session, reply, confirmed)
     # evaluation runs carry X-PagarSaathi-Eval: <EVAL_TOKEN>: no voice, so a regression run spends no Sarvam credits
     audio_url, audio_source = agent_audio(reply["agent_text"], reply["speak_text"], scripted or is_eval_request(), lang,
@@ -1276,6 +1277,16 @@ ONCE_MORE = {"hi": [("Ek baar phir:", "एक बार फिर:"), ("Jaisa ma
 
 # the days worked, just said after the period question: acknowledged, never "Once more:" (live, 13 Dec)
 DAYS_NOTED = {"hi": "ठीक है, {n} दिन।", "en-mix": "Got it, {n} days.", "mr": "ठीक आहे, {n} दिवस.", "gu": "બરાબર, {n} દિવસ."}
+
+
+# The name on screen is "PagarSaathi"; spoken, it is two words in the session's script, so no voice reads it as one
+# run-on word ("Pagar Pagar", "Agar"). Only the spoken text changes.
+SPOKEN_NAME = {"hi": "पगार साथी", "mr": "पगार साथी", "en-mix": "Pagar Saathi", "en": "Pagar Saathi", "gu": "પગાર સાથી",
+               "bn": "পগার সাথী", "kn": "ಪಗಾರ್ ಸಾಥಿ", "pa": "ਪਗਾਰ ਸਾਥੀ", "ta": "பகார் சாத்தி", "te": "పగార్ సాథీ"}
+
+
+def spoken_name(text, lang):
+    return re.sub(r"Pagar\s?Saathi", SPOKEN_NAME.get(lang, "पगार साथी"), text, flags=re.I) if text else text
 
 
 def never_verbatim(session, reply):
