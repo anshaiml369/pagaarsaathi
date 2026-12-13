@@ -1405,30 +1405,160 @@ def followup_opening(session, prior, demo=False):
     return _reply(session, _demo_line(session, "q") if demo else FOLLOWUP_Q, followup_case=prior["session_id"])
 
 
+_NEW_CALC = re.compile(r"\bnaya\s+(?:hisaab|hisab|hisaabh|case|kes)\b|\bnew\s+(?:calculation|case)\b|नया\s+(?:हिसाब|केस)|"
+                       r"नवीन\s+(?:हिशोब|केस)|નવો\s+(?:હિસાબ|કેસ)", re.I)
+_FU_ACTION = re.compile(r"\b(?:draft|draught|shikayat|shikaayat|complaint|complain|escalat\w*|whats\s?app|message|msg|"
+                        r"save|madad|bhejo|bhejna|bhejiye)\b|शिकायत|ड्राफ़्ट|ड्राफ्ट|मसौदा|व्हाट्सऐप|व्हाट्सएप|मैसेज|सेव|मदद|"
+                        r"भेजो|तक्रार|मसुदा|मेसेज|ફરિયાદ|મુસદ્દો|મેસેજ|સેવ|મદદ", re.I)
+_PARTIAL = re.compile(r"\b(?:aadh\w*|adh\w*|half|thoda|thode|kuch|partial|kam)\b|आध|थोड़|कुछ|कम|अर्ध|अर्धे|थोडे|અડધ|થોડ", re.I)
+_PAID = re.compile(r"\b(?:de\s+diye|de\s+diya|diye|diya|paid|mil\s+gaye|mil\s+gaya|mila|mile|gave)\b|दे दिए|दे दिया|दिए|"
+                   r"मिल गए|मिला|मिले|दिले|मिळाले|આપ્યા|મળ્યા", re.I)
+
+FU_LINES = {
+    # what the worker asked for, said back once: "Theek hai, isi case ke liye draft taiyaar karta hoon."
+    "act": {"hi": ("Theek hai, isi case ke liye {r} taiyaar karta hoon.", "ठीक है, इसी केस के लिए {d} तैयार करता हूँ।"),
+            "en-mix": "Okay, I will prepare the {r} for this same case.",
+            "mr": "ठीक आहे, याच केससाठी {d} तयार करतो.", "gu": "ઠીક છે, આ જ કેસ માટે {d} તૈયાર કરું છું."},
+    "next": {"hi": ("Aage kya karein — WhatsApp, shikayat, ya case save?", "आगे क्या करें — व्हाट्सऐप, शिकायत, या केस सेव?"),
+             "en-mix": "What next — WhatsApp, complaint, or save the case?",
+             "mr": "पुढे काय करायचं — व्हॉट्सॲप, तक्रार, की केस सेव्ह?", "gu": "આગળ શું કરીએ — વોટ્સએપ, ફરિયાદ, કે કેસ સેવ?"},
+    "noted": {"hi": ("Note kar liya. Contractor ne {r} kiya.", "नोट कर लिया। ठेकेदार ने {d} किया।"),
+              "en-mix": "Noted. The contractor made {r}.", "mr": "नोंद केली. ठेकेदाराने {d} केलं.",
+              "gu": "નોંધ કરી. ઠેકેદારે {d} કર્યું."},
+    "ready": {"hi": ("Yeh raha {r}, isi case ke number aur hash ke saath.", "यह रहा {d}, इसी केस के नंबर और हैश के साथ।"),
+              "en-mix": "Here is the {r}, with this case's number and hash.",
+              "mr": "हा {d}, याच केसच्या नंबर आणि हॅशसह.", "gu": "આ રહ્યો {d}, આ જ કેસના નંબર અને હેશ સાથે."},
+    "fresh": {"hi": ("Theek hai, naya hisaab shuru karte hain. Bataiye, aapke paise ka kya maamla hai?",
+                     "ठीक है, नया हिसाब शुरू करते हैं। बताइए, आपके पैसे का क्या मामला है?"),
+              "en-mix": "Okay, a new calculation. Tell me, what is the problem with your pay?",
+              "mr": "ठीक आहे, नवीन हिशोब सुरू करूया. सांगा, तुमच्या पगाराचं काय झालं?",
+              "gu": "ઠીક છે, નવો હિસાબ શરૂ કરીએ. કહો, તમારા પગારનું શું થયું?"},
+}
+FU_WORDS = {  # {r}: the Roman Hinglish word, {d}: the session script's word
+    "what": {"complaint": {"hi": ("draft", "ड्राफ़्ट"), "en-mix": "complaint draft", "mr": "मसुदा", "gu": "મુસદ્દો"},
+             "message": {"hi": ("message", "मैसेज"), "en-mix": "WhatsApp message", "mr": "मेसेज", "gu": "મેસેજ"},
+             "save": {"hi": ("case save", "केस सेव"), "en-mix": "saved case", "mr": "केस सेव्ह", "gu": "કેસ સેવ"},
+             "all": {"hi": ("sab", "सब"), "en-mix": "message, draft and save", "mr": "सगळं", "gu": "બધું"}},
+    "paid": {"partial": {"hi": ("partial payment", "आधा-अधूरा भुगतान"), "en-mix": "a partial payment",
+                         "mr": "अर्धवट भुगतान", "gu": "અધૂરું ચુકવણું"},
+             "full": {"hi": ("poora payment", "पूरा भुगतान"), "en-mix": "a full payment", "mr": "पूर्ण भुगतान",
+                      "gu": "પૂરું ચુકવણું"},
+             "none": {"hi": ("abhi koi payment nahi", "अभी कोई भुगतान नहीं"), "en-mix": "no payment yet",
+                      "mr": "अजून भुगतान नाही", "gu": "હજી ચુકવણું નહીં"}},
+}
+
+
+def _fu_line(session, key, word=None):
+    """One follow-up line in the session language: (shown, spoken) for Hindi, the language's own line otherwise."""
+    lang = session.get("language", "hi")
+    lang = lang if lang in FU_LINES[key] else "en-mix"
+    line, w = FU_LINES[key][lang], word.get(lang, word["en-mix"]) if word else None
+    if lang == "hi":
+        return (line[0].format(r=w[0] if w else ""), line[1].format(d=w[1] if w else "")), lang
+    t = line.format(r=w or "", d=w or "")
+    return (t, t), lang                                 # one line, shown and spoken alike (as actions_line does)
+
+
+def _fu_join(a, b):
+    return (a[0] + " " + b[0], a[1] + " " + b[1])
+
+
+def _fu_picked(text):
+    """Which actions a follow-up line asks for, in ACTIONS order; "madad" / "sab" asks for all three."""
+    picked = parse_actions(text)
+    low = (text or "").lower()
+    if not picked and re.search(r"\bmadad\b|मदद|મદદ", low):
+        picked = list(ACTIONS)
+    if not picked and re.search(r"draft|draught|complain|escalat|ड्राफ|मसौदा|मसुदा|મુસદ્દો", low):
+        picked = ["complaint"]
+    if not picked and re.search(r"whats\s?app|message|msg|bhej|व्हाट्स|मैसेज|मेसेज|भेज|વોટ્સ|મેસેજ", low):
+        picked = ["message"]
+    return picked
+
+
+def _adopt_case(session, row):
+    """The follow-up works on the saved case itself: its sealed numbers, hash and reference, never new questions.
+    The session already carries the case's own id (app.run_turn), so save / message / draft act on that one row."""
+    if session.get("case") or not row:
+        return
+    case = audit.case_from_row(row)
+    session["case"] = case
+    session["facts"] = {k: row.get(k) for k in ("days", "rate", "advance", "payments")}
+    session["case_hash"] = row.get("case_hash")
+    session["seal"] = (row.get("case_json"), row.get("case_hash")) if row.get("case_json") else None
+    session["case_id"], session["reference_id"] = row.get("id"), row.get("reference_id")
+
+
+def _contractor_said(text, when):
+    """What the worker reported, kept on the case as context for the union. Never a new number: the outstanding stays
+    the confirmed calculation. An amount is kept only when the worker said one in digits."""
+    refused = bool(_REFUSED.search(text or ""))
+    partial = bool(_PARTIAL.search(text or "")) and not refused
+    paid = partial or (bool(_PAID.search(text or "")) and not refused)
+    digits = re.findall(r"\d[\d,]*", text or "")
+    amount = int(digits[0].replace(",", "")) if digits and not when else None
+    return {"at": _now(), "date": _now()[:10], "text": text, "contractor_said": text, "paid_partial": partial,
+            "paid": paid, "unpaid": not paid, "amount_if_stated": amount}
+
+
 def followup_reply(session, text):
+    """The 24-hour follow-up stays on the saved case until the worker asks for a new calculation in words. An action
+    word opens that case's own action menu; a report of what the contractor did is kept on the case; nothing here
+    ever asks for days, rate, advance or payments again."""
+    import database
+    import drafts
+    lang = session.get("language", "hi")
+    if _NEW_CALC.search(text or ""):                    # the one phrase that starts fresh
+        line, ll = _fu_line(session, "fresh")
+        keep = session.get("language"), session.get("language_locked"), session.get("hi_script"), session.get("owner")
+        fresh = new_session()
+        session.clear()
+        session.update(fresh)
+        session["language"], session["language_locked"], session["hi_script"], session["owner"] = keep
+        session["_rekey"] = True                       # app.run_turn files it under its new id
+        return _reply(session, line, line_lang=ll)
+    row = database.get_case(session.get("followup_of") or "")
+    _adopt_case(session, row)
+    menu = {"state": ASK_SEND} if session.get("case") else {}
+    picked = _fu_picked(text)
+    if picked:
+        session["_fu_ticked"] = picked
+        word = FU_WORDS["what"]["all" if len(picked) == len(ACTIONS) else picked[0]]
+        line, ll = _fu_line(session, "act", word)
+        return _reply(session, line, line_lang=ll, actions_checked=picked, **menu)
+    if parse_yes_no(text) is True and len(tokens(text)) <= 3:
+        ticked = session.get("_fu_ticked") or []
+        if ticked and row:                             # "haan" at the menu: the ticked items, from this case
+            extra = {}
+            if "complaint" in ticked:
+                extra["followup_draft"] = drafts.complaint(session["case"], lang, row.get("case_hash"), saved=True,
+                                                           ref=row.get("reference_id"))
+            if "message" in ticked:
+                extra["message_draft"] = drafts.whatsapp_message(session["case"], lang, row.get("case_hash"),
+                                                                 ref=row.get("reference_id"))
+            word = FU_WORDS["what"]["all" if len(ticked) == len(ACTIONS) else ticked[0]]
+            line, ll = _fu_line(session, "ready", word)
+            return _reply(session, line, line_lang=ll, actions_checked=ticked, **menu, **extra)
+        line, ll = _fu_line(session, "next")           # a bare "haan": what next, never the days
+        return _reply(session, line, line_lang=ll, **menu)
     when = audit.commitment_from(text)
+    entry = _contractor_said(text, when)
+    kind = "partial" if entry["paid_partial"] else "full" if entry["paid"] else "none"
     if not when and _REFUSED.search(text or ""):
         # still unpaid: log it and give the escalation draft now, with the helpline and the case hash
-        import database
-        import drafts
-        row = database.get_case(session.get("followup_of") or "")
-        draft = drafts.complaint(audit.case_from_row(row), session.get("language", "hi"), row.get("case_hash"),
-                                 saved=True) if row else None
-        session["state"] = START
-        return _reply(session, _demo_line(session, "refused"), followup={"at": _now(), "text": text, "unpaid": True},
-                      followup_draft=draft)
-    ack = ("Note kar liya. ", "नोट कर लिया। ")
+        draft = drafts.complaint(audit.case_from_row(row), lang, row.get("case_hash"), saved=True,
+                                 ref=row.get("reference_id")) if row else None
+        return _reply(session, _demo_line(session, "refused"), followup=entry, followup_draft=draft, **menu)
+    noted, ll = _fu_line(session, "noted", FU_WORDS["paid"][kind])
     if when:
         d = datetime.fromisoformat(when)
         months = ("January February March April May June July August September October November December").split()
         hi_months = "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split()
-        ack = _join(ack, (f"Unhone {d.day} {months[d.month - 1]} tak dene ko kaha hai. Card par yaad dila dunga. ",
-                          f"उन्होंने {d.day} {hi_months[d.month - 1]} तक देने को कहा है। कार्ड पर याद दिला दूँगा। "))
-    ack = _join(ack, ("Na de to Escalate button se shikayat ka draft bana sakte hain. "
-                      "Naya hisaab karna ho to bataiye, kya pareshani hai?",
-                      "न दे तो एस्केलेट बटन से शिकायत का ड्राफ़्ट बना सकते हैं। नया हिसाब करना हो तो बताइए, क्या परेशानी है?"))
-    session["state"] = START
-    return _reply(session, ack, followup={"at": _now(), "text": text}, commitment_date=when)
+        if ll == "hi":
+            noted = _fu_join(noted, (f"Unhone {d.day} {months[d.month - 1]} tak dene ko kaha hai. Card par yaad dila dunga.",
+                                     f"उन्होंने {d.day} {hi_months[d.month - 1]} तक देने को कहा है। कार्ड पर याद दिला दूँगा।"))
+    nxt, _ = _fu_line(session, "next")
+    return _reply(session, _fu_join(noted, nxt), line_lang=ll, followup=entry, commitment_date=when, **menu)
 
 
 # ---------- privacy: "mera case delete karo" (any time, after a spoken yes) ----------

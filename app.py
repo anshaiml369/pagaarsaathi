@@ -803,6 +803,12 @@ def run_turn(data):
         demo = bool(data.get("demo_followup"))
         prior = due_followup(data.get("prior_session"), demo=demo)
         if prior:
+            # the follow-up works on the saved case itself: this session takes the case's id, so a save, a message or
+            # a draft from its action menu acts on that one row (never a second case with the same numbers)
+            with SESSIONS_LOCK:
+                SESSIONS.pop(session["id"], None)
+                session["id"] = prior["session_id"]
+                SESSIONS[session["id"]] = session
             return respond(session, conversation.followup_opening(session, prior, demo=demo), scripted)
         return respond(session, conversation.opening(session), scripted)
 
@@ -817,6 +823,20 @@ def run_turn(data):
         return respond(session, conversation.empty_turn(session), scripted, heard="", text_source="rules")
 
     hold_language(session, text)
+    if session["state"] == conversation.FOLLOWUP:
+        import danger as _d
+        if not _d.detect(text):
+            # the 24-hour follow-up answers from the saved case, before any wage-flow routing: an action word opens that
+            # case's actions, "naya hisaab" alone starts fresh; no follow-up turn reaches the days question
+            conversation.record_turn(session, text, conversation.FOLLOWUP)
+            reply = conversation.followup_reply(session, text)
+            if session.pop("_rekey", False):
+                with SESSIONS_LOCK:
+                    for k in [k for k, v in SESSIONS.items() if v is session]:
+                        del SESSIONS[k]
+                    session["touched"] = time.time()
+                    SESSIONS[session["id"]] = session
+            return respond(session, reply, scripted, heard=text, text_source="rules")
     conversation.attach_citations(session, text)
     import agent_loop
     import danger as _danger
@@ -1463,6 +1483,24 @@ def cases_page():
                            src=src, scounts=scounts, srcw=drafts.source_words(lang), sources=database.SOURCES)
 
 
+CONTRACTOR_SAID = {"hi": ("ठेकेदार ने {date} को कहा: “{words}”। अधूरा भुगतान: {yn}।", "हाँ", "नहीं"),
+                   "mr": ("ठेकेदार {date} रोजी म्हणाला: “{words}”. अर्धवट भुगतान: {yn}.", "हो", "नाही"),
+                   "gu": ("ઠેકેદારે {date} ના રોજ કહ્યું: “{words}”. અધૂરું ચુકવણું: {yn}.", "હા", "ના"),
+                   "en": ("On {date} the contractor said: “{words}”. Partial payment: {yn}.", "yes", "no")}
+
+
+def contractor_line(row, lang):
+    """The last thing the worker reported at a follow-up, under the calculation: context for the union, never a new
+    number (the outstanding stays the confirmed calculation)."""
+    said = [f for f in (row.get("followup_log") or []) if f.get("contractor_said")]
+    if not said:
+        return None
+    f = said[-1]
+    line, yes, no = CONTRACTOR_SAID.get(lang, CONTRACTOR_SAID["en"])
+    return line.format(date=f.get("date") or str(f.get("at", ""))[:10], words=f["contractor_said"],
+                       yn=yes if f.get("paid_partial") else no)
+
+
 @app.route("/case/<reference_id>")
 def case_page(reference_id):
     row = database.get_by_reference(reference_id[:20], g.owner)
@@ -1480,6 +1518,7 @@ def case_page(reference_id):
     return render_template("case.html", row=row, record=record, transcript=record.get("transcript", []),
                            basis_line=basis_line, calc_line=calc_line, date_lines=date_lines,
                            followup_line=bill_dates.followup_line(row, _log(row), lang),
+                           contractor_line=contractor_line(row, lang),
                            whatsapp=whatsapp_link(msg), message=msg, draft=draft, labourline=audit.LABOURLINE,
                            w=drafts.page_words(lang), helpline=drafts.HELPLINE.get(lang, drafts.HELPLINE["hi"]),
                            lang=lang, draft_ready=not drafts.draft_gate(row), claim=drafts.claim(case, lang),

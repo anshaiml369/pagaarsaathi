@@ -22,6 +22,7 @@
     <h2>{{ w.calc }}</h2>
     <p class="basis" id="case-basis">{{ basis_line }}</p>
     {% if calc_line %}<p class="calc" id="case-calc">{{ calc_line }}</p>{% endif %}
+    {% if contractor_line %}<p class="meta" id="case-contractor-said">{{ contractor_line }}</p>{% endif %}
     {% if date_lines %}<ul class="calc" id="case-dates">{% for x in date_lines %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
     {% if followup_line %}<p class="meta" id="case-followup">{{ followup_line }}</p>{% endif %}
     {% if claim %}<div class="claim-bar" id="case-claim" role="note"><p class="claim-label">{{ claim.label }}</p><p class="claim-line">{{ claim.before }}<b class="claim-amount">{{ claim.amount }}</b>{{ claim.after }}</p></div>{% endif %}
