@@ -1,0 +1,8 @@
+{
+  "note": "No Maharashtra minimum-wage schedule is in this repository's law corpus, and none was verified from a government source for this build. This single conservative floor stands in until the state schedule is added. It is not the state schedule.",
+  "entries": [
+    {"trade": "general", "zone": null, "daily_min": 350, "monthly_min": 9000, "source_url": null,
+     "as_of_date": null, "status": "UNVERIFIED",
+     "note": "conservative floor pending the state schedule; see Code on Wages 2019 §5"}
+  ]
+}

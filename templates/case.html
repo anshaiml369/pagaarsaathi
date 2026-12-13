@@ -11,6 +11,10 @@
     <img id="verify-qr" src="{{ verify_qr }}" alt="{{ verify_url }}" width="120" height="120"></p>{% endif %}
   <h1>{{ row.reference_id }}</h1>
   <p class="meta"><span class="source-label" id="case-source" data-source="{{ source }}">{{ srcw[source] }}</span></p>
+  {% if audit %}<div class="audit-band" id="audit-band"><span class="pill-audit">Audit</span> {{ audit_band }}
+    <p id="audit-compare">{{ audit_compare }}</p>
+    <p id="audit-no-message">{{ audit_no_message }}</p>
+    <a href="/case/{{ row.reference_id }}/audit-pack.pdf" id="audit-pack">{{ audit_pack_label }}</a></div>{% endif %}
   <p class="meta">{{ w.saved }} {{ row.created_at[:10] }} · {{ w.case_hash }} <span id="case-hash">{{ (row.case_hash or '-')[:16] }}</span></p>
   <p class="case-stage"><a class="stage-badge stage-{{ stage }}" id="case-stage" data-stage="{{ stage }}" href="/cases#stage-explain-{{ stage }}" title="{{ sw.what }}" aria-label="{{ sw.badge.format(n=stage) }} · {{ sw.what }}">{{ sw.badge.format(n=stage) }}</a>
     <span class="meta" id="case-stage-line">{{ sw.line[stage] }}</span></p>

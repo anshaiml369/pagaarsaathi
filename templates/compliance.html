@@ -30,11 +30,12 @@
   </form>
   {% elif not view %}
   <p class="meta">{{ statement }}</p>
+  <p class="stage-filter" id="status-filter">{% for k in ("all", "claimed", "audit") %}{% if not loop.first %} · {% endif %}{% if want == k %}<strong>{{ fw[k] }}</strong>{% else %}<a href="/compliance{% if k != 'all' %}?status={{ k }}{% endif %}">{{ fw[k] }}</a>{% endif %}{% endfor %}</p>
   <div class="scroll"><table class="cases" id="case-list">
-    <thead><tr><th>Case</th><th>Worker</th><th>Wage</th><th>Outstanding</th><th>Hash</th><th>Citations</th><th>Actions</th><th>Stage</th><th>Created</th></tr></thead>
+    <thead><tr><th>Status</th><th>Case</th><th>Worker</th><th>Wage</th><th>Outstanding</th><th>Hash</th><th>Citations</th><th>Actions</th><th>Stage</th><th>Created</th></tr></thead>
     <tbody>
     {% for c in rows %}
-      <tr><td><a href="/compliance/case/{{ c.ref }}">{{ c.ref }}</a>{% if c.sample %} <span class="tag">Sample</span>{% endif %}</td>
+      <tr><td>{% if c.status == "audit" %}<span class="pill-audit">Audit</span>{% else %}Claimed{% endif %}</td><td><a href="/compliance/case/{{ c.ref }}">{{ c.ref }}</a>{% if c.sample %} <span class="tag">Sample</span>{% endif %}</td>
         <td>Name not collected</td><td class="num">{{ c.wage }}</td><td class="num">{{ c.owed }}</td><td class="mono">{{ c.hash }}</td>
         <td class="num">{{ c.citations }}</td><td>{{ c.actions }}</td><td class="num">{{ c.stage }}</td><td class="num">{{ c.created }}</td></tr>
     {% endfor %}

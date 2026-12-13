@@ -265,6 +265,16 @@ def wage_basis(session):
     return {"wage_unit": unit, "wage_amount": amount, "dispute_scope": scope, "dispute_month": month}
 
 
+def claim_status(session):
+    """bound.status for the case in this session ('audit' or 'claimed'), from its own numbers; None with no case."""
+    import bound
+    c = session.get("case")
+    if not c:
+        return None
+    return bound.status({**c, **{k: v for k, v in wage_basis(session).items() if v is not None},
+                         "intent": c.get("intent") or session.get("intent")})
+
+
 def save_sealed(session, source):
     """Save the case. The first save seals it: canonical JSON + sha256, never overwritten."""
     case_json = case_hash = None
@@ -419,6 +429,12 @@ def respond(session, reply, scripted, heard=None, text_source="rules"):
         reply["agent_text"] = reply["speak_text"] = line or lock.template_line(held)
         if line:
             reply["lock_readback"] = True
+    if reply.get("state") == conversation.ASK_SEND and not session.get("_audit_said") and claim_status(session) == "audit":
+        import bound                               # above the band: say once that the claim goes to a CA audit
+        session["_audit_said"] = True
+        line = bound.word("no_message", session.get("language", "hi"))
+        reply["agent_text"] = (reply.get("agent_text") or "") + " " + line
+        reply["speak_text"] = (reply.get("speak_text") or "") + " " + line
     never_verbatim(session, reply)
     reply["speak_text"] = spoken_name(reply.get("speak_text") or "", lang)
     citations = cite(session, reply, confirmed)
@@ -478,6 +494,9 @@ def respond(session, reply, scripted, heard=None, text_source="rules"):
         "policy_source": policy_source,
         "action": reply.get("action"),
         "edit_open": bool(reply.get("edit_open")),  # a "no" at the read-back: show the edit panel
+        "case_status": claim_status(session),       # 'audit': above the band, no WhatsApp to the contractor
+        "audit_line": __import__("bound").word("no_message", session.get("language", "hi"))
+        if claim_status(session) == "audit" else None,
         "edits": reply.get("edits") or [],
         "llm_error": session.get("llm_error"),     # why a turn fell back, e.g. "HTTPStatusError 429 @ api.openai.com"
         "node_path": list(session.get("node_path", [])),
@@ -1130,6 +1149,10 @@ def actions_route():
                 case_hash = out["case_hash_used"] = session["case_hash"]
                 out["reference_id"] = ref
                 line = words["save"].format(ref=ref)
+            elif action == "message" and claim_status(session) == "audit":
+                import bound                      # above the band: the claim goes to a CA, never to the contractor
+                results.append({"action": action, "ok": False, "status": bound.word("no_message", lang)})
+                continue
             elif action == "message":
                 text = data.get("message")
                 if text is None:
@@ -1464,7 +1487,16 @@ def case_page(reference_id):
                            source=row.get("source") if row.get("source") in database.SOURCES else "test",
                            srcw=drafts.source_words(lang),
                            verify_url=_verify_url(row), verify_qr=_verify_qr(row),
-                           verify_label=__import__("verify").button(lang))
+                           verify_label=__import__("verify").button(lang), **_audit_context(row, lang))
+
+
+def _audit_context(row, lang):
+    import bound
+    audit = bound.status(row) == "audit"
+    return {"audit": audit, "audit_band": bound.word("band", lang) if audit else None,
+            "audit_compare": bound.comparison(row, "en" if lang == "en-mix" else lang) if audit else None,
+            "audit_no_message": bound.word("no_message", lang) if audit else None,
+            "audit_pack_label": bound.word("pack", lang)}
 
 
 def _verify_url(row):
@@ -1517,6 +1549,14 @@ def portfolio_pdf(reference_id):
     return _file(case_pdf.case_record(row), "application/pdf", f"{row['reference_id']}-portfolio.pdf") if row else _not_found()
 
 
+@app.route("/case/<reference_id>/audit-pack.pdf")
+def audit_pack_pdf(reference_id):
+    """The audit pack for a case above the band: the claim, the calculation, the band and its source, the transcript."""
+    row = database.get_by_reference(reference_id[:20], g.owner)
+    return _file(case_pdf.case_record(row, audit_copy=True, audit_pack=True), "application/pdf",
+                 f"{row['reference_id']}-audit-pack.pdf") if row else _not_found()
+
+
 @app.route("/case/<reference_id>/complaint-draft.<kind>")
 def complaint_draft_file(reference_id, kind):
     """The draft for the Labour Commissioner's office. Gated (drafts.draft_gate): confirmed, cited and sealed, or 409 with what is missing."""
@@ -1560,14 +1600,20 @@ def compliance_page():
     if not _ca():
         return render_template("compliance.html", signed_in=False, error=None, view=None)
     compliance.make_samples(wage_basis)
+    import bound
+    want = request.args.get("status") if request.args.get("status") in ("claimed", "audit") else None
     rows = []
     for row, sample in compliance.cases(g.owner):
+        st = bound.status(row)
+        if want and st != want:
+            continue
         v = case_pdf.view(row)
         rows.append({"ref": row["reference_id"], "sample": sample, "owed": drafts.format_inr(row["outstanding"]), "hash": v["hash"][:16],
                      "wage": f"{_PER[row['wage_unit']]} {drafts.format_inr(row['wage_amount'] or 0)}" if row.get("intent") != "advance_request" else "Advance request",
                      "citations": len(v["citations"]), "actions": ", ".join(case_pdf.ACTION_WORDS.get(a, a) for a in v["actions"]) or "None",
-                     "created": row["created_at"][:16].replace("T", " "), "stage": int(row.get("escalation_stage") or 0)})
-    return render_template("compliance.html", signed_in=True, view=None, rows=rows, statement=compliance.STATEMENT)
+                     "created": row["created_at"][:16].replace("T", " "), "stage": int(row.get("escalation_stage") or 0), "status": st})
+    return render_template("compliance.html", signed_in=True, view=None, rows=rows, statement=compliance.STATEMENT,
+                           want=want or "all", fw=bound.WORDS["filter"])
 
 
 @app.route("/compliance/login", methods=["POST"])

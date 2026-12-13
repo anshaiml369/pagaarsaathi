@@ -590,3 +590,9 @@ body.guide-open { overflow: hidden; }
   background: #ececec; color: #555; font-size: 12px; font-weight: 600; vertical-align: middle; }
 .filters { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .filters .stage-filter { margin: 6px 0; }
+
+/* ---------- a claim above the band: routed to a CA audit (bound.py) ---------- */
+.audit-band { margin: 10px 0 14px; padding: 12px 14px; border: 3px solid #c81e1e; border-radius: 10px; background: #fff6f6; }
+.audit-band p { margin: 6px 0 0; }
+.pill-audit { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #c81e1e; color: #fff;
+  font-weight: 700; font-size: 13px; }

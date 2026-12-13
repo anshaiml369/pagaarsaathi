@@ -183,12 +183,21 @@ def _build(title, parts, footer):
     return out.getvalue()
 
 
-def case_record(row, audit_copy=False):
-    """The portfolio (audit_copy=False) or the audit copy: the same facts, plus how to check the hash."""
+def case_record(row, audit_copy=False, audit_pack=False):
+    """The portfolio (audit_copy=False) or the audit copy: the same facts, plus how to check the hash. audit_pack: the
+    pack for a case above the band, which opens with the band comparison and the reviewer's lines."""
     v, inr = view(row), drafts.format_inr
     ref = row["reference_id"]
     import verify
-    parts = ([("qr", verify.url(row))] if row.get("case_hash") else []) + [("p", f"Case ID: {ref}"), ("p", f"Case hash (SHA-256): {v['hash'] or 'none'}"),
+    pack = []
+    if audit_pack:
+        import bound
+        pack = [("b", bound.PACK_LINE), ("p", bound.NO_FINDING), ("h", "Statutory band"),
+                ("p", bound.comparison(row, "en")),
+                ("p", f"Band entry: {bound.band()['trade']}, daily minimum {inr(bound.band()['daily_min'])}, "
+                      f"monthly minimum {inr(bound.band()['monthly_min'])}. Source: {bound.source_label('en')}"),
+                ("h", "The worker's claim"), ("p", f"Outstanding claimed: {inr(row['outstanding'])}")]
+    parts = pack + ([("qr", verify.url(row))] if row.get("case_hash") else []) + [("p", f"Case ID: {ref}"), ("p", f"Case hash (SHA-256): {v['hash'] or 'none'}"),
              ("p", "This is what the worker said and confirmed. It is not a decision by any authority, and the hash shows "
                    "changes to the record, not that the facts are true."),
              ("h", "Calculation"), ("p", v["basis"])]
@@ -231,7 +240,8 @@ def case_record(row, audit_copy=False):
         parts += [("h", "Integrity check"),
                   ("p", ("The stored record matches its hash." if v["verified"] else "WARNING: the stored record does NOT match its hash.") +
                    " It was checked when this file was made. The hash is computed over the sealed record, not over this PDF.")]
-    return _build("PagarSaathi audit copy" if audit_copy else "PagarSaathi case record", parts, f"{ref}  ·  {v['hash'][:16]}")
+    title = "PagarSaathi audit pack" if audit_pack else "PagarSaathi audit copy" if audit_copy else "PagarSaathi case record"
+    return _build(title, parts, f"{ref}  ·  {v['hash'][:16]}")
 
 
 def complaint_draft(row):

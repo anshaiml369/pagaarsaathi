@@ -1193,8 +1193,12 @@
       $('act-status').textContent = '';
       show(box, true);
     }
-    if (data.message_draft) { $('act-text').value = data.message_draft; renderPreview($('act-preview'), data.message_draft); }
-    for (const a of data.actions_checked || []) if (acts[a]) acts[a].checked = true;   // ticked by voice
+    // a claim above the band goes to a CA audit: no WhatsApp message to the contractor, and the page says why
+    const audited = data.case_status === 'audit';
+    acts.message.closest('label').classList.toggle('hidden', audited);
+    if (audited) { acts.message.checked = false; $('act-status').textContent = data.audit_line || ''; }
+    if (data.message_draft && !audited) { $('act-text').value = data.message_draft; renderPreview($('act-preview'), data.message_draft); }
+    for (const a of data.actions_checked || []) if (acts[a] && !(audited && a === 'message')) acts[a].checked = true;   // ticked by voice
     show($('send'), false); show(el.previewWrap, false);
   }
   function statusLine(text, ok, link) {
