@@ -8,6 +8,7 @@
   const KEY = 'guide_seen';
   const params = new URLSearchParams(location.search);
   const forced = params.get('guide') === '1';
+  const off = params.get('guide') === '0';                     // the fallback below reloads with this: never replay
   const demoMode = ['scripted', 'text'].includes(params.get('mode'));
   const WORDS = JSON.parse(document.getElementById('guide-words').textContent);
 
@@ -39,18 +40,31 @@
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timers = [];
     let closed = false;
-    function close() {
+    function close(e) {
+      if (e && e.preventDefault) e.preventDefault();
       if (closed) return;
       closed = true;
-      timers.forEach(clearTimeout);
-      markSeen();
-      el.classList.add('guide-out');
-      setTimeout(() => { el.remove(); document.body.classList.remove('guide-open'); }, still ? 0 : 450);
-      done();
+      try {
+        timers.forEach(clearTimeout);
+        el.classList.add('guide-out');
+        done();                                                  // the app starts under the fading overlay
+        setTimeout(() => {
+          try {
+            el.remove();
+            document.body.classList.remove('guide-open');
+            if (!document.getElementById('guide')) markSeen();  // seen only once the app is really in view
+          } catch (err) { location.replace('/?guide=0'); }
+        }, still ? 0 : 450);
+      } catch (err) {
+        location.replace('/?guide=0');                           // never leave the worker on the guide
+      }
     }
     fill(lang);
     document.getElementById('guide-skip').onclick = close;
     document.getElementById('guide-start').onclick = close;
+    // a finger as well as a mouse: pointerup too (the first one wins; close() runs once)
+    document.getElementById('guide-skip').addEventListener('pointerup', close);
+    document.getElementById('guide-start').addEventListener('pointerup', close);
     el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     if (still) el.classList.add('guide-still');
     document.body.classList.add('guide-open');
@@ -58,11 +72,11 @@
     document.getElementById('guide-skip').focus({ preventScroll: true });
     // the film ends at 12 s and holds on its last frame (QR, "Scan karke dekho", Start) until the worker taps
     // Start or Skip; nothing closes on its own. Reduced motion shows that last frame at once.
-    timers.push(setTimeout(() => { el.classList.add('guide-end'); markSeen(); }, still ? 0 : 12000));
+    timers.push(setTimeout(() => { el.classList.add('guide-end'); }, still ? 0 : 12000));
   }
 
   window.PSGuide = {
-    shouldPlay: () => forced || (!seen() && !demoMode),
+    shouldPlay: () => !off && (forced || (!seen() && !demoMode)),
     play,
   };
 })();
