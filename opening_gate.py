@@ -28,10 +28,12 @@ OFFER = {"hi": "मैं मज़दूरी, एडवांस और म�
          "en-mix": "I help with wages, advances and labour rights. Shall we talk about the money?",
          "mr": "मी मजुरी, ॲडव्हान्स आणि कामगारांच्या हक्कांमध्ये मदत करतो. पैशांबद्दल बोलूया का?",
          "gu": "હું મજૂરી, એડવાન્સ અને મજૂરોના અધિકારોમાં મદદ કરું છું. પૈસાની વાત કરીએ?"}
-ASK = {"hi": "बताइए, आपको क्या जानना है?",
-       "en-mix": "Tell me, what would you like to know?",
-       "mr": "सांगा, तुम्हाला काय जाणून घ्यायचं आहे?",
-       "gu": "કહો, તમારે શું જાણવું છે?"}
+ASK = {"hi": "मैं मज़दूरी के हिसाब में मदद करता हूँ। बताइए, आपका कितना पैसा बाकी है?",
+       "en-mix": "I help work out unpaid wages. Tell me, how much money are you still owed?",
+       "mr": "मी मजुरीच्या हिशोबात मदत करतो. सांगा, तुमचे किती पैसे बाकी आहेत?",
+       "gu": "હું મજૂરીના હિસાબમાં મદદ કરું છું. કહો, તમારા કેટલા પૈસા બાકી છે?"}
+# "ji na hi", "nahi ji": a no is never a yes to "shall we talk about the money?" (live, 13 Dec)
+NO = re.compile(r"\b(na|nahi|nahin|nai|no|nope|nako|nathi)\b|नहीं|नही|नको|નથી|\bना\b|\bના\b", re.I)
 HELPLINE = {"hi": "मदद के लिए इंडिया लेबरलाइन पर फ़ोन कीजिए: 1800-833-9020, टोल-फ़्री। जब पैसों की बात करनी हो, बताइए।",
             "en-mix": "For help, call India Labourline on 1800-833-9020, toll-free. Tell me whenever you want to talk about your pay.",
             "mr": "मदतीसाठी इंडिया लेबरलाइनला फोन करा: 1800-833-9020, टोल-फ्री. पैशांबद्दल बोलायचं असेल तेव्हा सांगा.",
@@ -40,7 +42,7 @@ HERE = {"hi": "मैं यहीं हूँ।", "en-mix": "I'm here.", "mr"
 
 
 def is_wage(text):
-    return bool(SIGNAL.search(text or "")) or bool(YES.search(text or ""))
+    return bool(SIGNAL.search(text or "")) or (bool(YES.search(text or "")) and not NO.search(text or ""))
 
 
 def check(session, text):

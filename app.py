@@ -859,6 +859,10 @@ def run_turn(data):
         gate = opening_gate.check(session, text)
         if gate:
             return respond(session, gate, scripted, heard=text, text_source="rules")
+        import sanity_guard                     # a number no wage can have, an unread overtime line, an advance check
+        guard = sanity_guard.before(session, text) if (scripted or rules_only() or session.get("_excess_pending")) else None
+        if guard:
+            return respond(session, guard, scripted, heard=text, text_source="rules")
 
     reply, source, started, agentic_out = None, "rules", time.time(), None
     python_only = session["state"] in (conversation.FOLLOWUP, conversation.ASK_EXTRAS)
@@ -910,6 +914,9 @@ def run_turn(data):
     limit = 1 if session.get("agentic_turn") in ("ask", "ask_slot", "acknowledge_context") else escalate.REASK_LIMIT
     if escalate.count(session, state_before, snap, reply) > limit:
         reply = path_menu(session, reply)       # two re-asks already: not the same question a third time
+    import sanity_guard
+    if source == "rules":
+        reply = sanity_guard.after(session, reply)  # advance far above what was earned: ask once before the read-back
     guarded = session["turns"][-1].get("guarded", "-") if session["turns"] else "-"
     app.logger.info("turn %s state=%s text=%s action=%s guarded=%s in %.2fs", session["id"][:8], reply["state"],
                     source, reply.get("action", "-"), guarded, time.time() - started)
