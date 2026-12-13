@@ -70,7 +70,7 @@ def test_a_past_advance_for_treatment_stays_a_wage_dispute():
 def test_weekly_overtime_in_february_is_12_hours_not_3(cl):
     assert derive.monthly_overtime_hours(3, 2) == (12, 4.0)
     sid, r, said = run(cl, "en-mix", MONTH_OT)
-    assert any("3 hours of overtime a week × 4 weeks = about 12 hours." in s for s in said)
+    assert any("4 weeks, 3 hours a week — 12 hours." in s for s in said)
     case = r["case_data"]
     assert case["overtime_hours"] == 12 and case["overtime"] == 1200 and case["outstanding"] == 9200
 

@@ -193,8 +193,65 @@ OT_WEEK_NOTE = {
 }
 
 
+# overtime per week over the worker's dates or a named month: whole weeks from the calendar, never 4.29 weeks;
+# the days left over are asked, and the read-back says what was counted for them
+OT_WHOLE = {
+    "en-mix": "{w} weeks, {p} hours a week — {f} hours. ",
+    "hi-roman": "{w} hafte, hafte mein {p} ghante — {f} ghante. ",
+    "hi": "{w} हफ़्ते, हफ़्ते में {p} घंटे — {f} घंटे। ",
+    "mr": "{w} आठवडे, आठवड्यात {p} तास — {f} तास. ",
+    "gu": "{w} અઠવાડિયા, અઠવાડિયે {p} કલાક — {f} કલાક. ",
+}
+OT_EXTRA_ADDED = {
+    "en-mix": "Last {d} days: {e} hours. Total {t} hours. ",
+    "hi-roman": "Aakhri {d} din: {e} ghante. Kul {t} ghante. ",
+    "hi": "आख़िरी {d} दिन: {e} घंटे। कुल {t} घंटे। ",
+    "mr": "शेवटचे {d} दिवस: {e} तास. एकूण {t} तास. ",
+    "gu": "છેલ્લા {d} દિવસ: {e} કલાક. કુલ {t} કલાક. ",
+}
+OT_EXTRA_SKIPPED = {
+    "en-mix": "Overtime for the last {d} days is not added. ",
+    "hi-roman": "Aakhri {d} din ka overtime nahi joda. ",
+    "hi": "आख़िरी {d} दिन का ओवरटाइम नहीं जोड़ा। ",
+    "mr": "शेवटच्या {d} दिवसांचा ओव्हरटाइम जोडला नाही. ",
+    "gu": "છેલ્લા {d} દિવસનો ઓવરટાઇમ ઉમેર્યો નથી. ",
+}
+OT_EXTRA_Q = {
+    "en-mix": ("There are {w} full weeks and {d} days left over. How many hours of overtime did you do in those {d} days?",) * 2,
+    "hi": ("{w} poore hafte hain, aur {d} din bache hain. Un {d} din mein kitne ghante overtime kiya?",
+           "{w} पूरे हफ़्ते हैं, और {d} दिन बचे हैं। उन {d} दिन में कितने घंटे ओवरटाइम किया?"),
+    "mr": ("{w} पूर्ण आठवडे आहेत, आणि {d} दिवस उरले आहेत. त्या {d} दिवसांत किती तास ओव्हरटाइम केला?",) * 2,
+    "gu": ("{w} પૂરા અઠવાડિયા છે, અને {d} દિવસ બાકી છે. એ {d} દિવસમાં કેટલા કલાક ઓવરટાઇમ કર્યો?",) * 2,
+}
+
+
+def _ot_whole_note(x, lang):
+    """(roman, native) read-back lines for overtime counted in whole weeks, or None."""
+    if x.get("ot_full_weeks") is None or not x.get("ot_per_week"):
+        return None
+    v = {"w": x["ot_full_weeks"], "p": x["ot_per_week"], "f": x["ot_per_week"] * x["ot_full_weeks"],
+         "d": x.get("ot_extra_days") or 0, "e": x.get("ot_extra_hours") or 0, "t": x.get("overtime_hours") or 0}
+    out = []
+    for key in (("hi-roman", "hi") if lang == "hi" else (lang, lang)):
+        k = key if key in OT_WHOLE else "en-mix"
+        line = OT_WHOLE[k].format(**v)
+        if v["d"] and x.get("ot_extra_hours"):
+            line += OT_EXTRA_ADDED[k].format(**v)
+        elif v["d"] and x.get("ot_extra_asked"):
+            line += OT_EXTRA_SKIPPED[k].format(**v)
+        out.append(line)
+    return out[0], out[1]
+
+
 def readback(f, lang="hi", offer_extras=False, extras=None, plan=None):
     x = extras or {}
+    whole = _ot_whole_note(x, lang)
+    if whole:
+        rest = _readback(f, lang, offer_extras, extras, plan)
+        if lang == "en-mix":
+            import i18n
+            return i18n._made(whole[0] + rest[0])
+        return whole[0] + rest[0], whole[1] + rest[1]
     if x.get("ot_per_week") and x.get("ot_weeks"):      # 3b: the weekly overtime assumption, said aloud
         v = {"p": x["ot_per_week"], "w": f"{x['ot_weeks']:g}", "t": x["overtime_hours"]}
         rest = _readback(f, lang, offer_extras, extras, plan)
@@ -349,7 +406,13 @@ def pre_readback_question(session):
         return "advance_exceeds"
     x = session.get("extras") or {}
     scope = _month_scope(session)
-    if x.get("ot_per_week") and scope and not scope[1] and not x.get("ot_weeks_said"):
+    if x.get("ot_per_week") and scope:
+        weekly_overtime(session)
+    if x.get("ot_per_week") and x.get("ot_extra_days") and x.get("ot_full_weeks") is not None \
+            and "ot_extra" not in done:
+        done.append("ot_extra")
+        return "ot_extra"
+    if x.get("ot_per_week") and scope and not scope[1] and not x.get("ot_weeks_said") and not _ot_range(session):
         if "ot_month" not in done:
             done.append("ot_month")
             return "ot_month"
@@ -370,6 +433,10 @@ def _ask(session, state, prefix=None):
                 plan = current_plan(session) if session.get("facts") else session.get("wage_plan")
                 line = dates_talk.advance_exceeds_q(session.get("language"), session["facts"].get("advance") or 0,
                                                     _plan_earnings(session, plan))
+            elif kind == "ot_extra":
+                x = session["extras"]
+                q = OT_EXTRA_Q.get(session.get("language"), OT_EXTRA_Q["hi"])
+                line = tuple(t.format(w=x["ot_full_weeks"], d=x["ot_extra_days"]) for t in q)
             else:
                 line = dates_talk.question(session.get("language"), kind)
             return _join(prefix, line) if prefix else line
@@ -1801,6 +1868,25 @@ def _month_scope(session):
     return None
 
 
+def _ot_range(session):
+    """The worker's date range (an observation, or one held by the dates questions), or None."""
+    return _latest(session.get("observations") or [], "date_range") or \
+        next((o for o in reversed((session.get("dates") or {}).get("obs") or []) if o.get("type") == "date_range"), None)
+
+
+def _whole_weeks(rng, scope, year):
+    """(full weeks, days left over), both integers: from the worker's dates, else from one named month; else None."""
+    if rng and rng.get("start") and rng.get("end"):
+        n = calendar_utils.days_in_range(calendar_utils.date.fromisoformat(str(rng["start"])),
+                                         calendar_utils.date.fromisoformat(str(rng["end"])))
+        return n // 7, n % 7
+    if scope and scope[1] and (scope[0] or 1) == 1:
+        y, m = calendar_utils.most_recent(year, scope[1])
+        n = calendar_utils.days_in_month(y, m)
+        return n // 7, n % 7
+    return None
+
+
 def weekly_overtime(session):
     """3b: overtime said per week ("3 ghante har hafte") in a month dispute is per week × weeks in that month
     (a named month from the calendar: February 2026 is 4.0; the weeks the worker said; with neither, the fallback
@@ -1823,6 +1909,14 @@ def weekly_overtime(session):
     rng = _latest(session.get("observations") or [], "date_range") or \
         next((o for o in reversed((session.get("dates") or {}).get("obs") or []) if o.get("type") == "date_range"), None)
     dates = (rng["start"], rng["end"]) if rng else None     # the worker's dates: their weeks, never 4.3
+    whole = _whole_weeks(rng, scope, year)
+    if whole:                                               # integers from the calendar; the leftover days are asked
+        x["ot_full_weeks"], x["ot_extra_days"] = whole
+        x["ot_weeks"] = whole[0]
+        x["overtime_hours"] = pw * whole[0] + (x.get("ot_extra_hours") or 0)
+        return
+    x.pop("ot_full_weeks", None)
+    x.pop("ot_extra_days", None)
     x["overtime_hours"], x["ot_weeks"] = derive.monthly_overtime_hours(pw, scope[1], scope[0], year, dates)
     if not scope[1] and not dates:
         x["ot_weeks_assumed"] = True
@@ -2237,6 +2331,13 @@ def _pyq_answer(session, kind, text, facts_new, prefix):
     """The month ("February 2026"), the month's working days ("25"), or the overtime weeks ("4 hafte"), then the
     read-back; anything else ("pata nahi") and the read-back says the fallback out loud and waits for a yes. None
     when the worker changed a wage number instead (the usual path takes it)."""
+    if kind == "ot_extra":                   # hours of overtime in the days left over; "pata nahi" / "nahi" = 0
+        x = session.setdefault("extras", {})
+        x["ot_extra_asked"] = True
+        nums = [v for v, *_ in amount_groups(text)]
+        x["ot_extra_hours"] = nums[0] if len(nums) == 1 and 0 <= nums[0] <= 24 * (x.get("ot_extra_days") or 0) else 0
+        weekly_overtime(session)
+        return _reply(session, _ask(session, CONFIRM, prefix), action="python_derived", facts=dict(session["facts"]))
     if kind == "advance_exceeds":            # "the advance is more than the earnings — is that right?"
         if parse_yes_no(text) is False:
             session["state"] = CONFIRM

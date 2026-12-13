@@ -77,7 +77,7 @@ def test_medical_emergency_advance_never_asks_worked_days(cl, lang, lines, confi
 
 def test_weekly_overtime_in_a_month_is_12_hours_on_card_and_case_page(cl):
     sid, r, said = run(cl, "en-mix", MONTH_OT)
-    assert any("3 hours of overtime a week × 4 weeks = about 12 hours." in s for s in said)
+    assert any("4 weeks, 3 hours a week — 12 hours." in s for s in said)
     case = r["case_data"]
     assert case["overtime_hours"] == 12 and case["outstanding"] == 9200
     assert ("Overtime", "12 hrs × ₹100", "+ ₹1,200") in [(b["label"], b["math"], b["amount"]) for b in case["breakdown"]]
