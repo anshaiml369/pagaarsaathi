@@ -850,9 +850,17 @@ def run_turn(data):
     if command:
         return respond(session, command, scripted, heard=text, text_source="rules")
 
+    import worker_help
+    import emergency
+    if not danger.detect(text) and not worker_help.fixed_answer(text) and not emergency.detect(text) \
+            and conversation.routed(session, text) not in ("legal", "offtopic"):
+        import opening_gate                     # "Hello" before any word about pay: no wage question yet
+        gate = opening_gate.check(session, text)
+        if gate:
+            return respond(session, gate, scripted, heard=text, text_source="rules")
+
     reply, source, started, agentic_out = None, "rules", time.time(), None
     python_only = session["state"] in (conversation.FOLLOWUP, conversation.ASK_EXTRAS)
-    import worker_help
     if danger.detect(text):
         python_only = True     # someone is hurt or in danger: 112 / 108 first, never the agent
     # the fixed answers come before any LLM call (the escalation check above runs first): "2+2", "are you government",
