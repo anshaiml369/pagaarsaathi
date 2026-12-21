@@ -1,7 +1,7 @@
 """PagarSaathi: a Hinglish wage-reconciliation agent, spoken both ways.
 
 The worker taps one button and talks: POST /voice turns the audio into text (providers.py) and runs the same
-turn as POST /turn, which takes text from Wispr Flow dictation or typing. Both need no key for the core flow
+turn as POST /turn, which takes text from typing (the mic goes through POST /voice). Both need no key for the core flow
 except /voice, which needs SARVAM_API_KEY. Optional extras, only if keys are set:
 - OPENAI_API_KEY or OPENROUTER_API_KEY: an LLM dialogue policy decides each next move (ask, follow up,
   clarify, respond to context) from the frame and transcript (agent_llm.py). It never calculates.
@@ -374,7 +374,7 @@ def respond(session, reply, scripted, heard=None, text_source="rules"):
         session["turns"][-1]["audio_sha256"] = spoke["sha256"]      # before the seal, so the sealed record has it
     source = getattr(g, "input_source", None) or ("microphone" if spoke else None)
     if source and heard and session["turns"] and session["turns"][-1].get("worker") == heard:
-        session["turns"][-1]["input_source"] = source              # Wispr Flow board or microphone; sealed with the case
+        session["turns"][-1]["input_source"] = source              # typed (internal name wispr_flow) or microphone; sealed with the case
         global LAST_INPUT_SOURCE
         LAST_INPUT_SOURCE = source
     if spoke and reply.get("edit_open"):           # "no" at the read-back: nothing to type into, so ask by voice
@@ -715,14 +715,14 @@ def status_voice():
 @app.route("/turn", methods=["POST"])
 def turn():
     """{session_id, text} -> {agent_text, state, done, case_data}. `text` is what the worker
-    dictated with Wispr Flow. No session_id starts a new conversation (the agent speaks first)."""
+    typed. No session_id starts a new conversation (the agent speaks first)."""
     data = request.get_json(silent=True) or request.form
     if data.get("mode", "") != "scripted" and rate_limited():
         return jsonify({"error": TOO_MANY}), 429
     return run_turn(data)
 
 
-INPUT_SOURCES = ("wispr_flow", "microphone")   # the Wispr Flow board on the page, or the microphone button
+INPUT_SOURCES = ("wispr_flow", "microphone")   # the text box (internal name kept for sealed cases), or the microphone
 LAST_INPUT_SOURCE = None                        # the latest turn's path, for /health
 TOO_MANY = "Bahut zyada koshish ho gayi. Thodi der baad phir try kijiye."
 # why a spoken answer could not be read, in the session language: "off" sends the page to its typing link
@@ -785,7 +785,7 @@ def voice_turn():
 
 
 def run_turn(data):
-    """One turn from text, whoever made the text: Wispr Flow, typing, or /voice."""
+    """One turn from text, whoever made the text: typing or /voice."""
     if data.get("input_source") in INPUT_SOURCES and not getattr(g, "input_source", None):
         g.input_source = data["input_source"]
     scripted = data.get("mode", "") == "scripted"
@@ -1625,7 +1625,7 @@ def reminder_ics(session_id):
 
 # ---------- the CA / union view (compliance.py) ----------
 
-app.jinja_env.globals["src_label"] = flow_words.label       # "via Wispr Flow" / "via microphone" on the case pages
+app.jinja_env.globals["src_label"] = flow_words.label       # "via typed" / "via mic" on the case pages
 app.jinja_env.filters["inr"] = lambda n: drafts.format_inr(n or 0)
 _PER = {"day": "Daily", "week": "Weekly", "month": "Monthly", "job": "Whole job"}
 

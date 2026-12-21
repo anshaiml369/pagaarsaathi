@@ -6,7 +6,7 @@ sentence with its speaker. Pass = HTTP 200 AND more than 2000 bytes of audio AND
 Malayalam and Odia have no documented speaker: they are recorded with that reason and not called.
 
 Writes language_status.json, which decides what the language picker offers (languages.offered()).
-Speech-to-text is not tested here: the app never receives audio (Wispr Flow types the words).
+Speech-to-text is not tested here: this checks text only (the mic transcript or typing).
 
     python3 verify_languages.py [base_url]
 """

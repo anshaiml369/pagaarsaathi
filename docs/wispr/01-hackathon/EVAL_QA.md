@@ -72,8 +72,8 @@ Nobody has signed anything. A union pilot is proposed, not signed: twenty worker
 **7. How does it spread?**
 Through organisations, not app stores. One union volunteer can run many cases [TARGET]. Every case leaves a /verify link and a QR on the record, so the labour officer or CA who receives it sees the product working. The worker's WhatsApp message carries the hash to the contractor. Each case is an advert to the people who decide.
 
-**8. How do you use Wispr Flow?**
-Two ways, exactly. I built the product with Wispr Flow, and in the demo it's the input path: Flow on the device types into our board, and the app receives text. A worker's own phone usually doesn't have Flow, so the product's runtime speech-to-text for the microphone button is Sarvam. I didn't use a Wispr API; it wasn't required, and the Wispr team confirmed that by email [FOUNDER].
+**8. How does voice get in?**
+The worker taps the mic and speaks. The app receives text. Speech-to-text is Sarvam Saaras v4. Text-to-speech is Sarvam Bulbul v4-flash. No external keyboard is required. A text box under the mic takes typing as a fallback.
 
 ### Technical depth and relevance
 
@@ -130,7 +130,7 @@ That's Stage Two, and the worker chooses it. The app gives him the labour office
 | Codes in force 21 Nov 2025; OSH Code principal-employer liability; Code on Wages s.59 | `docs/JUDGE_QA.md`; `CHAPTER.md` |
 | ₹2,000 monthly read as daily; lost last clause | `CHAPTER.md` |
 | PagarBook 10 million+; WorkerSaathi | `CHAPTER.md` |
-| Wispr Flow input path; Sarvam runtime STT; no Wispr API | `README.md`; Wispr email [FOUNDER] |
+| Mic input path; Sarvam runtime STT and TTS | `README.md` |
 | No backup; hash not anchored; no trained model; nine languages; WhatsApp click | `LIMITATIONS.md` |
 | Stages Two and Three; India Labourline 1800-833-9020 | `README.md`; `resources_corpus.json` |
 | Age nineteen | [FOUNDER] |

@@ -1,7 +1,7 @@
 // PagarSaathi front end.
 // Voice IN: one big button. Tap, speak, then tap again or stay quiet for 2 seconds; the recording goes to
-// POST /voice, which turns it into text and answers. Wispr Flow still works: it dictates into a field that is
-// never shown. Typing lives only at /?mode=text, and /?mode=scripted is the demo that types for itself.
+// POST /voice, which turns it into text and answers. Under the button is a text box for typing.
+// Typing also lives at /?mode=text, and /?mode=scripted is the demo that types for itself.
 // Voice OUT is Sarvam Bulbul (natural Hindi) when the server has a key, or a pre-recorded clip;
 // otherwise the browser's own SpeechSynthesis (free). No arithmetic happens here: every number on the
 // card comes from the server (wage_math.py). The count-up only animates the server's final value.
@@ -14,7 +14,7 @@
   const debug = params.get('debug') === '1';
   const dlog = (...a) => { if (debug) console.log('[PagarSaathi]', new Date().toISOString().slice(11, 23), ...a); };
 
-  // The demo conversation: what the worker says (via Wispr Flow) at each turn.
+  // The demo conversation: what the worker says at each turn.
   // Keep in sync with scripts/make_demo_audio.py. The compound case: one full week at a weekly wage, overtime,
   // an advance, a yes: ₹5,000 + 7 × ₹500 − ₹3,000 = ₹5,500.
   const SCRIPT = [
@@ -26,16 +26,16 @@
   // UI strings per language. Agent lines come from the server; these are the page's own labels.
   const UI = {
     hi: {
-      err_heard: 'आवाज़ नहीं आई। फिर से बोलिए, मैं सुन रहा हूँ।', err_empty: 'पहले Wispr Flow से बोलिए या लिखिए, फिर आगे दबाइए।',
+      err_heard: 'आवाज़ नहीं आई। फिर से बोलिए, मैं सुन रहा हूँ।', err_empty: 'पहले माइक से बोलिए या लिखिए, फिर आगे दबाइए।',
       err_server: 'आवाज़ नहीं आई। फिर से बोलिए, मैं सुन रहा हूँ।', err_draft: 'मसौदा अभी नहीं बना। फिर से दबाइए।',
       keyless: 'डेमो मोड: नियम + रिकॉर्ड की हुई आवाज़ (की नहीं हैं)',
       edit_btn: 'नंबर बदलना है?', recalc: 'दोबारा हिसाब',
-      speaking: 'बोल रहा है', bolo_word: 'बोलो', idle: 'नमस्ते। शुरू करने के लिए नीचे के बॉक्स में Wispr Flow से बोलिए।', replay: 'फिर से सुनिए',
-      answer_label: 'आपका जवाब', answer_src: 'Wispr Flow / टाइप किया', placeholder: 'जैसे: छह दिन',
-      caption: '<b>बोलें:</b> Mac पर <b>Fn दो बार</b> दबाएँ · iPhone पर <b>कीबोर्ड का माइक</b>। आपकी आवाज़ लिखावट बन जाती है।',
-      hint: 'जवाब <b>Wispr Flow</b> से बोलिए: Mac पर Fn दो बार दबाइए · iPhone पर Wispr Flow कीबोर्ड',
+      speaking: 'बोल रहा है', bolo_word: 'बोलो', idle: 'नमस्ते। शुरू करने के लिए माइक दबाइए और बोलिए।', replay: 'फिर से सुनिए',
+      answer_label: 'आपका जवाब', answer_src: 'टाइप किया', placeholder: 'जैसे: छह दिन',
+      caption: 'अपना जवाब यहाँ लिखिए, फिर आगे दबाइए।',
+      hint: 'माइक दबाइए और बोलिए',
       assist: 'मदद चाहिए? किसी साथी से पूछकर सिर्फ़ नंबर बोलिए।', empty: 'अभी कोई बात नहीं हुई।',
-      tagline: 'मज़दूरी का हिसाब, आवाज़ से', start: 'शुरू करें', bolo: 'दबाइए, फिर Wispr Flow से बोलिए',
+      tagline: 'मज़दूरी का हिसाब, आवाज़ से', start: 'शुरू करें', bolo: 'माइक दबाइए और बोलिए',
       continue: 'आगे', hisaab: 'हिसाब', baaki: 'बाकी', confirmed: 'पक्का',
       nodue: 'हिसाब के हिसाब से कोई पैसा बाकी नहीं है।', case_id: 'केस आईडी',
       hash_caption: 'यह हैश केस की पहचान है। केस में कोई बदलाव हुआ तो हैश मेल नहीं खाएगा, इससे बदलाव पकड़ा जा सकता है।',
@@ -46,16 +46,16 @@
       followup_demo: '24 घंटे बाद का फ़ॉलो-अप चलाइए (डेमो)',
       reminder: 'ठेकेदार का वादा', followup: 'पिछला केस', beta: '' },
     mr: {
-      err_heard: 'आवाज आला नाही. पुन्हा बोला, मी ऐकतोय.', err_empty: 'आधी Wispr Flow ने बोला किंवा लिहा, मग पुढे दाबा.',
+      err_heard: 'आवाज आला नाही. पुन्हा बोला, मी ऐकतोय.', err_empty: 'आधी माइकने बोला किंवा लिहा, मग पुढे दाबा.',
       err_server: 'आवाज आला नाही. पुन्हा बोला, मी ऐकतोय.', err_draft: 'मसुदा अजून बनला नाही. पुन्हा दाबा.',
       keyless: 'डेमो मोड: नियम + रेकॉर्ड केलेला आवाज (की नाहीत)',
       edit_btn: 'आकडे बदला', recalc: 'पुन्हा हिशोब',
-      speaking: 'बोलतोय', bolo_word: 'बोला', idle: 'नमस्कार. सुरू करण्यासाठी खालच्या बॉक्समध्ये Wispr Flow ने बोला.', replay: 'पुन्हा ऐका',
-      answer_label: 'तुमचे उत्तर', answer_src: 'Wispr Flow / टाइप केलेले', placeholder: 'उदा: सहा दिवस',
-      caption: '<b>बोला:</b> Mac वर <b>Fn दोनदा</b> दाबा · iPhone वर <b>कीबोर्डचा माइक</b>. तुमचा आवाज मजकूर बनतो.',
-      hint: 'उत्तर <b>Wispr Flow</b> ने बोला: Mac वर Fn दोनदा दाबा · iPhone वर Wispr Flow कीबोर्ड',
+      speaking: 'बोलतोय', bolo_word: 'बोला', idle: 'नमस्कार. सुरू करण्यासाठी माइक दाबा आणि बोला.', replay: 'पुन्हा ऐका',
+      answer_label: 'तुमचे उत्तर', answer_src: 'टाइप केलेले', placeholder: 'उदा: सहा दिवस',
+      caption: 'तुमचे उत्तर इथे लिहा, मग पुढे दाबा.',
+      hint: 'माइक दाबा आणि बोला',
       assist: 'मदत हवी? एखाद्या साथीदाराला विचारून फक्त आकडे सांगा.', empty: 'अजून काही बोलणे झाले नाही.',
-      tagline: 'मजुरीचा हिशोब, आवाजाने', start: 'सुरू करा', bolo: 'दाबा, मग Wispr Flow ने बोला',
+      tagline: 'मजुरीचा हिशोब, आवाजाने', start: 'सुरू करा', bolo: 'माइक दाबा आणि बोला',
       continue: 'पुढे', hisaab: 'हिशोब', baaki: 'बाकी', confirmed: 'निश्चित',
       nodue: 'हिशोबानुसार कोणतेही पैसे बाकी नाहीत.', case_id: 'केस आयडी',
       hash_caption: 'हा हॅश केसचा फिंगरप्रिंट आहे. केसमध्ये बदल झाला तर हॅश जुळणार नाही, त्यामुळे बदल पकडता येतो.',
@@ -66,16 +66,16 @@
       followup_demo: '24 तासांनंतरचा फॉलो-अप चालवा (डेमो)',
       reminder: 'ठेकेदाराचे वचन', followup: 'मागची केस', beta: '' },
     gu: {
-      err_heard: 'અવાજ આવ્યો નહીં. ફરી બોલો, હું સાંભળું છું.', err_empty: 'પહેલાં Wispr Flow થી બોલો કે લખો, પછી આગળ દબાવો.',
+      err_heard: 'અવાજ આવ્યો નહીં. ફરી બોલો, હું સાંભળું છું.', err_empty: 'પહેલાં માઇકથી બોલો કે લખો, પછી આગળ દબાવો.',
       err_server: 'અવાજ આવ્યો નહીં. ફરી બોલો, હું સાંભળું છું.', err_draft: 'મુસદ્દો હજી બન્યો નહીં. ફરી દબાવો.',
       keyless: 'ડેમો મોડ: નિયમો + રેકોર્ડ કરેલો અવાજ (કી નથી)',
       edit_btn: 'આંકડા બદલો', recalc: 'ફરી હિસાબ',
-      speaking: 'બોલી રહ્યો છું', bolo_word: 'બોલો', idle: 'નમસ્તે. શરૂ કરવા માટે નીચેના બૉક્સમાં Wispr Flow થી બોલો.', replay: 'ફરી સાંભળો',
-      answer_label: 'તમારો જવાબ', answer_src: 'Wispr Flow / ટાઇપ કરેલું', placeholder: 'જેમ કે: છ દિવસ',
-      caption: '<b>બોલો:</b> Mac પર <b>Fn બે વાર</b> દબાવો · iPhone પર <b>કીબોર્ડનું માઇક</b>. તમારો અવાજ લખાણ બની જાય છે.',
-      hint: 'જવાબ <b>Wispr Flow</b> થી બોલો: Mac પર Fn બે વાર દબાવો · iPhone પર Wispr Flow કીબોર્ડ',
+      speaking: 'બોલી રહ્યો છું', bolo_word: 'બોલો', idle: 'નમસ્તે. શરૂ કરવા માટે માઇક દબાવો અને બોલો.', replay: 'ફરી સાંભળો',
+      answer_label: 'તમારો જવાબ', answer_src: 'ટાઇપ કરેલું', placeholder: 'જેમ કે: છ દિવસ',
+      caption: 'તમારો જવાબ અહીં લખો, પછી આગળ દબાવો.',
+      hint: 'માઇક દબાવો અને બોલો',
       assist: 'મદદ જોઈએ? કોઈ સાથીને પૂછીને ફક્ત આંકડા કહો.', empty: 'હજી કોઈ વાત થઈ નથી.',
-      tagline: 'મજૂરીનો હિસાબ, અવાજથી', start: 'શરૂ કરો', bolo: 'દબાવો, પછી Wispr Flow થી બોલો',
+      tagline: 'મજૂરીનો હિસાબ, અવાજથી', start: 'શરૂ કરો', bolo: 'માઇક દબાવો અને બોલો',
       continue: 'આગળ', hisaab: 'હિસાબ', baaki: 'બાકી', confirmed: 'નક્કી',
       nodue: 'હિસાબ મુજબ કોઈ પૈસા બાકી નથી.', case_id: 'કેસ આઈડી',
       hash_caption: 'આ હેશ કેસની ફિંગરપ્રિન્ટ છે. કેસમાં ફેરફાર થાય તો હેશ મળશે નહીં, તેથી ફેરફાર પકડાઈ જાય છે.',
@@ -86,16 +86,16 @@
       followup_demo: '24 કલાક પછીનો ફોલો-અપ ચલાવો (ડેમો)',
       reminder: 'ઠેકેદારનું વચન', followup: 'ગયો કેસ', beta: '' },
     en: {
-      err_heard: 'I did not hear that. Please say it again, I am listening.', err_empty: 'First speak or type with Wispr Flow, then press Continue.',
+      err_heard: 'I did not hear that. Please say it again, I am listening.', err_empty: 'First speak with the mic or type, then press Continue.',
       err_server: 'I did not hear that. Please say it again, I am listening.', err_draft: 'The draft is not ready yet. Please tap again.',
       keyless: 'Demo mode: rules + recorded voice (no API keys)',
       edit_btn: 'Edit numbers', recalc: 'Recalculate',
-      speaking: 'speaking', bolo_word: 'Speak', idle: 'Hello. To start, speak into the box below with Wispr Flow.', replay: 'Play again',
-      answer_label: 'Your answer', answer_src: 'Wispr Flow / typed', placeholder: 'Like: six days',
-      caption: '<b>Speak:</b> on a Mac press <b>Fn twice</b> · on an iPhone use <b>the keyboard mic</b>. Your voice becomes text.',
-      hint: 'Answer with <b>Wispr Flow</b>: on a Mac press Fn twice · on an iPhone use the Wispr Flow keyboard',
+      speaking: 'speaking', bolo_word: 'Speak', idle: 'Hello. To start, tap the mic and speak.', replay: 'Play again',
+      answer_label: 'Your answer', answer_src: 'Typed', placeholder: 'Like: six days',
+      caption: 'Type your answer here, then press Continue.',
+      hint: 'Tap the mic and speak',
       assist: 'Need help? Ask a friend and just say the number.', empty: 'Nothing has been said yet.',
-      tagline: 'Your wages, worked out by voice', start: 'Start', bolo: 'Tap, then speak with Wispr Flow',
+      tagline: 'Your wages, worked out by voice', start: 'Start', bolo: 'Tap the mic and speak',
       continue: 'Continue', hisaab: 'Calculation', baaki: 'Owed', confirmed: 'Confirmed',
       nodue: 'By this calculation nothing is owed.', case_id: 'Case ID',
       hash_caption: "This hash is the case's fingerprint. If the case is changed, the hash will no longer match, so the change can be detected.",
@@ -118,42 +118,42 @@
       beta: 'Beta: Bhojpuri mein jawab, lekin read-back aur nateeja Hindi mein, Hindi aawaz se.' },
   };
   // the chooser, the header links and the three-action checklist
-  Object.assign(UI.hi, { cal_add: 'कैलेंडर में जोड़िए', whats_new: 'नया क्या है', ptt_tap: 'दबाइए और बोलिए', ptt_rec: 'सुन रहा हूँ… बोलकर रुक जाइए', mic_blocked: 'माइक बंद है। नीचे के लिंक से लिखकर जवाब दे सकते हैं।', voice_off: 'अभी यहाँ आवाज़ से जवाब नहीं लिया जा रहा। नीचे के लिंक से लिखकर जवाब दे सकते हैं।', type_link: 'लिखकर जवाब दें', flow_or: 'या Wispr Flow से बोलें',
+  Object.assign(UI.hi, { cal_add: 'कैलेंडर में जोड़िए', whats_new: 'नया क्या है', ptt_tap: 'दबाइए और बोलिए', ptt_rec: 'सुन रहा हूँ… बोलकर रुक जाइए', mic_blocked: 'माइक बंद है। नीचे के लिंक से लिखकर जवाब दे सकते हैं।', voice_off: 'अभी यहाँ आवाज़ से जवाब नहीं लिया जा रहा। नीचे के लिंक से लिखकर जवाब दे सकते हैं।', type_link: 'लिखकर जवाब दें', flow_or: 'या माइक से बोलें',
     lang_link: 'भाषा', my_cases: 'मेरे केस', act_title: 'अब क्या करना है?',
     act_message: 'WhatsApp मैसेज भेजना है', act_complaint: 'शिकायत का मसौदा बनाना है (श्रम आयुक्त / लेबरलाइन)',
     act_save: 'केस सेव करना है', do_it: 'कर दीजिए', act_hint: 'एक से ज़्यादा चुन सकते हैं।',
     act_none: 'कम से कम एक काम चुनिए।', wa_opened: 'WhatsApp खुल गया', wa_blocked: 'WhatsApp नहीं खुला: ब्राउज़र ने नया टैब रोका। मैसेज कॉपी करके भेजिए।',
-    see_cases: 'मेरे केस देखिए', helpline: 'इंडिया लेबरलाइन (टोल-फ़्री)', samadhan: 'समाधान पोर्टल', built: 'Wispr Flow से बना', demo: 'डेमो',
+    see_cases: 'मेरे केस देखिए', helpline: 'इंडिया लेबरलाइन (टोल-फ़्री)', samadhan: 'समाधान पोर्टल', built: 'Scaler India Runs on Voice हैकाथॉन के लिए बना', demo: 'डेमो',
     wa_copy: 'यह मैसेज कॉपी करके WhatsApp पर भेजिए:',
     wa_copied: 'मैसेज कॉपी हो गया — ज़रूरत हो तो WhatsApp में पेस्ट कर सकते हैं।',
     sent_q: 'क्या आपने WhatsApp पर मैसेज भेज दिया?', sent_yes: 'हाँ, भेज दिया', sent_no: 'नहीं, कॉपी करो',
     sent_marked: 'भेजा गया: {time}. केस नंबर: {ref}.' });
-  Object.assign(UI.mr, { cal_add: 'कॅलेंडरमध्ये जोडा', whats_new: 'नवीन काय आहे', ptt_tap: 'दाबा आणि बोला', ptt_rec: 'ऐकतोय… बोलून झाल्यावर थांबा', mic_blocked: 'माइक बंद आहे. खालच्या लिंकवरून लिहून उत्तर देऊ शकता.', voice_off: 'आत्ता इथे आवाजाने उत्तर घेता येत नाही. खालच्या लिंकवरून लिहून उत्तर देऊ शकता.', type_link: 'लिहून उत्तर द्या', flow_or: 'किंवा Wispr Flow ने बोला',
+  Object.assign(UI.mr, { cal_add: 'कॅलेंडरमध्ये जोडा', whats_new: 'नवीन काय आहे', ptt_tap: 'दाबा आणि बोला', ptt_rec: 'ऐकतोय… बोलून झाल्यावर थांबा', mic_blocked: 'माइक बंद आहे. खालच्या लिंकवरून लिहून उत्तर देऊ शकता.', voice_off: 'आत्ता इथे आवाजाने उत्तर घेता येत नाही. खालच्या लिंकवरून लिहून उत्तर देऊ शकता.', type_link: 'लिहून उत्तर द्या', flow_or: 'किंवा माइकने बोला',
     lang_link: 'भाषा', my_cases: 'माझ्या केस', act_title: 'आता काय करायचं?',
     act_message: 'व्हॉट्सॲप मेसेज पाठवायचा आहे', act_complaint: 'तक्रारीचा मसुदा बनवायचा आहे (कामगार आयुक्त / लेबरलाइन)',
     act_save: 'केस सेव्ह करायची आहे', do_it: 'करून द्या', act_hint: 'एकापेक्षा जास्त निवडू शकता.',
     act_none: 'किमान एक काम निवडा.', wa_opened: 'व्हॉट्सॲप उघडलं', wa_blocked: 'व्हॉट्सॲप उघडलं नाही: ब्राउझरने नवीन टॅब थांबवला. मेसेज कॉपी करून पाठवा.',
-    see_cases: 'माझ्या केस बघा', helpline: 'इंडिया लेबरलाइन (टोल-फ्री)', samadhan: 'समाधान पोर्टल', built: 'Wispr Flow ने बनवले', demo: 'डेमो',
+    see_cases: 'माझ्या केस बघा', helpline: 'इंडिया लेबरलाइन (टोल-फ्री)', samadhan: 'समाधान पोर्टल', built: 'Scaler India Runs on Voice हॅकाथॉनसाठी बनवले', demo: 'डेमो',
     wa_copy: 'हा मेसेज कॉपी करून WhatsApp वर पाठवा:',
     wa_copied: 'मेसेज कॉपी झाला — गरज असेल तर WhatsApp मध्ये पेस्ट करू शकता.',
     sent_q: 'तुम्ही WhatsApp वर मेसेज पाठवला का?', sent_yes: 'हो, पाठवला', sent_no: 'नाही, पुन्हा कॉपी करा',
     sent_marked: 'पाठवला: {time}. केस नंबर: {ref}.' });
-  Object.assign(UI.gu, { cal_add: 'કૅલેન્ડરમાં ઉમેરો', whats_new: 'નવું શું છે', ptt_tap: 'દબાવો અને બોલો', ptt_rec: 'સાંભળું છું… બોલીને અટકો', mic_blocked: 'માઇક બંધ છે. નીચેની લિંકથી લખીને જવાબ આપી શકો.', voice_off: 'હમણાં અહીં અવાજથી જવાબ લઈ શકાતો નથી. નીચેની લિંકથી લખીને જવાબ આપી શકો.', type_link: 'લખીને જવાબ આપો', flow_or: 'અથવા Wispr Flow થી બોલો',
+  Object.assign(UI.gu, { cal_add: 'કૅલેન્ડરમાં ઉમેરો', whats_new: 'નવું શું છે', ptt_tap: 'દબાવો અને બોલો', ptt_rec: 'સાંભળું છું… બોલીને અટકો', mic_blocked: 'માઇક બંધ છે. નીચેની લિંકથી લખીને જવાબ આપી શકો.', voice_off: 'હમણાં અહીં અવાજથી જવાબ લઈ શકાતો નથી. નીચેની લિંકથી લખીને જવાબ આપી શકો.', type_link: 'લખીને જવાબ આપો', flow_or: 'અથવા માઇકથી બોલો',
     lang_link: 'ભાષા', my_cases: 'મારા કેસ', act_title: 'હવે શું કરવું છે?',
     act_message: 'વોટ્સએપ મેસેજ મોકલવો છે', act_complaint: 'ફરિયાદનો મુસદ્દો બનાવવો છે (શ્રમ કમિશનર / લેબરલાઇન)',
     act_save: 'કેસ સેવ કરવો છે', do_it: 'કરી આપો', act_hint: 'એકથી વધુ પસંદ કરી શકો.',
     act_none: 'ઓછામાં ઓછું એક કામ પસંદ કરો.', wa_opened: 'વોટ્સએપ ખૂલ્યું', wa_blocked: 'વોટ્સએપ ન ખૂલ્યું: બ્રાઉઝરે નવું ટેબ રોક્યું. મેસેજ કૉપી કરીને મોકલો.',
-    see_cases: 'મારા કેસ જુઓ', helpline: 'ઇન્ડિયા લેબરલાઇન (ટોલ-ફ્રી)', samadhan: 'સમાધાન પોર્ટલ', built: 'Wispr Flow થી બનેલું', demo: 'ડેમો',
+    see_cases: 'મારા કેસ જુઓ', helpline: 'ઇન્ડિયા લેબરલાઇન (ટોલ-ફ્રી)', samadhan: 'સમાધાન પોર્ટલ', built: 'Scaler India Runs on Voice હેકાથોન માટે બનેલું', demo: 'ડેમો',
     wa_copy: 'આ મેસેજ કૉપી કરીને WhatsApp પર મોકલો:',
     wa_copied: 'મેસેજ કૉપી થઈ ગયો — જરૂર હોય તો WhatsApp માં પેસ્ટ કરી શકો.',
     sent_q: 'તમે WhatsApp પર મેસેજ મોકલ્યો?', sent_yes: 'હા, મોકલ્યો', sent_no: 'ના, ફરી કૉપી કરો',
     sent_marked: 'મોકલ્યો: {time}. કેસ નંબર: {ref}.' });
-  Object.assign(UI.en, { cal_add: 'Add to calendar', whats_new: 'What is new', ptt_tap: 'Tap and speak', ptt_rec: 'Listening… stop when you are done', mic_blocked: 'The microphone is off. You can type your answer with the link below.', voice_off: 'Voice answers are not working here right now. You can type your answer with the link below.', type_link: 'Type your answer', flow_or: 'Or speak with Wispr Flow',
+  Object.assign(UI.en, { cal_add: 'Add to calendar', whats_new: 'What is new', ptt_tap: 'Tap and speak', ptt_rec: 'Listening… stop when you are done', mic_blocked: 'The microphone is off. You can type your answer with the link below.', voice_off: 'Voice answers are not working here right now. You can type your answer with the link below.', type_link: 'Type your answer', flow_or: 'Or speak with the mic',
     lang_link: 'Language', my_cases: 'My cases', act_title: 'What do you want done?',
     act_message: 'Send a WhatsApp message', act_complaint: 'Make a complaint draft (labour commissioner / India Labourline)',
     act_save: 'Save the case', do_it: 'Do it', act_hint: 'You can pick more than one.',
     act_none: 'Pick at least one.', wa_opened: 'WhatsApp opened', wa_blocked: 'WhatsApp did not open: the browser blocked the new tab. Copy the message and send it.',
-    see_cases: 'See my cases', helpline: 'India Labourline (toll-free)', samadhan: 'SAMADHAN portal', built: 'Built with Wispr Flow', demo: 'Demo',
+    see_cases: 'See my cases', helpline: 'India Labourline (toll-free)', samadhan: 'SAMADHAN portal', built: 'Built for the Scaler India Runs on Voice hackathon', demo: 'Demo',
     wa_copy: 'Copy this message and send it on WhatsApp:',
     wa_copied: 'Message copied — you can paste it in WhatsApp if needed.',
     sent_q: 'Did you send the message on WhatsApp?', sent_yes: 'Yes, sent', sent_no: 'No, copy it again',
@@ -161,7 +161,7 @@
   UI['en-mix'] = UI.en;
   // Bengali, Kannada, Punjabi, Tamil, Telugu: every label, from lang5/ on the server (no native review yet)
   Object.entries(window.UI_MORE || {}).forEach(([code, words]) => { UI[code] = { ...(UI[code] || {}), ...words }; });
-  // the Wispr Flow board, the microphone fallback and the input-source badges, in every language (flow_words.py)
+  // the microphone, the text box and the input-source badges, in every language (flow_words.py)
   Object.entries(window.FLOW_UI || {}).forEach(([code, words]) => { const k = code === 'en-mix' ? 'en' : code; UI[k] = Object.assign(UI[k] || {}, words); });
   const BETA = new Set(['bho', ...['bn', 'ta', 'te'].filter((c) => !(window.UI_MORE || {})[c])]);
   const BETA_NOTE = 'Beta: the agent replies in your language, but the read-back and the result are in Hindi.';
@@ -200,7 +200,7 @@
     note.textContent = BETA.has(lang) ? (UI[lang].beta || BETA_NOTE) : '';
     show(note, BETA.has(lang));
     el.caption.textContent = voiceMode ? t(recorder ? 'ptt_rec' : 'ptt_alt_caption') : started ? t('bolo') : t('start');
-    if (voiceMode) document.querySelector('#bolo .bolo-word').textContent = t('ptt_alt');   // the fallback, under the board
+    if (voiceMode) document.querySelector('#bolo .bolo-word').textContent = t('ptt_alt');   // the main input, above the text box
   }
 
   // ---------- motion (motion.dev, vanilla). One guard for reduced motion: opacity only. ----------
@@ -258,10 +258,10 @@
     // once the case is done there is nothing to answer: no greyed-out Bolo that does nothing
     el.bolo.closest('.bolo-wrap').classList.toggle('hidden', state === 'disabled');
   }
-  function listening() {            // Wispr Flow text is arriving in the box
+  function listening() {            // text is arriving in the box
     if (el.bolo.dataset.state === 'processing' || el.bolo.dataset.state === 'disabled') return;
     setBolo('listening');
-    el.cont.dataset.v = 'rec';                      // Wispr Flow is typing into the box: the same red ring on Continue
+    el.cont.dataset.v = 'rec';                      // text is arriving in the box: the same red ring on Continue
     clearTimeout(listenTimer);
     listenTimer = setTimeout(() => {
       if (el.cont.dataset.v === 'rec') el.cont.dataset.v = '';
@@ -441,7 +441,7 @@
 
   const TEXT_LABEL = { agent: 'Text: Agent', agentic: 'Text: Agentic', llm: 'Text: LLM', rules: 'Text: Rules' };
   const VOICE_LABEL = { recorded: 'Voice: Recorded', sarvam: 'Voice: Sarvam', browser: 'Voice: Browser', none: 'Voice: off' };
-  const INPUT_LABEL = { typed: 'Wispr Flow / typed', voice: 'Spoken · Sarvam Saaras', scripted: 'Scripted demo' };
+  const INPUT_LABEL = { typed: 'Typed', voice: 'Spoken · Sarvam Saaras', scripted: 'Scripted demo' };
   const sourceLabel = (s) => (s === 'wispr_flow' ? t('via_flow') : s === 'microphone' ? t('via_mic') : INPUT_LABEL[s] || 'Typed');
 
   // "manager kal dega": one tap puts the promised date in the phone's own calendar (an .ics file from the server)
@@ -794,8 +794,8 @@
     if (finished || preview) { show(el.form, false); setBolo('disabled'); } else setBolo('idle');
     if (finished) show(el.again, true);
     if (data.edit_open) openEdit(data.facts);
-    else if (!finished && !preview && voiceMode) el.answer.focus({ preventScroll: true });   // the Wispr Flow board takes the Fn dictation
-    else if (!finished && !preview && !scripted) el.answer.focus({ preventScroll: true });   // Wispr Flow types into the focused field
+    else if (!finished && !preview && voiceMode) el.answer.focus({ preventScroll: true });   // the text box under the mic
+    else if (!finished && !preview && !scripted) el.answer.focus({ preventScroll: true });   // the focused field takes typing
 
     const spokenNote = $('spoken-note');
     if (spokenNote) spokenNote.classList.add('hidden');
@@ -977,7 +977,7 @@
     await handle(data, data.transcript || '…');
   }
 
-  // ---------- scripted demo: fills the box as Wispr Flow would, presses Continue ----------
+  // ---------- scripted demo: fills the box as a worker would, presses Continue ----------
   async function runScript() {
     for (const line of SCRIPT) {
       await sleep(900);
@@ -1006,7 +1006,6 @@
     if (window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
     show(el.form, true);
     anim(el.form, { opacity: [0, 1], y: [8, 0] }, { duration: 0.2, ease: 'easeOut' });
-    show($('wispr-hint'), false);   // the answer box carries the Wispr Flow label from here on
     setBolo('processing');
     loadStatusVoice();
     setStatus('Shuru ho raha hai…');
@@ -1099,7 +1098,7 @@
     show($('edit-error'), false);
     show(editPanel, true);
     editPanel.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-    editInputs[0].focus({ preventScroll: true });     // Wispr Flow types into the focused field
+    editInputs[0].focus({ preventScroll: true });     // the focused field takes typing
   }
   $('edit-open').addEventListener('click', () => openEdit(last && (last.facts || last.case_data)));
   $('recalc').addEventListener('click', async () => {
@@ -1313,7 +1312,7 @@
     show($('followup-demo'), !!(d.reference_id || d.case_hash_short));   // a saved case: the loop can be shown
   });
 
-  // "This case was recorded via Wispr Flow." above the result card, from the server's count of each path
+  // "This case was recorded via mic." above the result card, from the server's count of each path
   function showSourceSummary(data) {
     const n = data.input_sources || {}, box = $('source-summary');
     if (!data.case_data || !(n.wispr_flow || n.microphone)) { show(box, false); return; }

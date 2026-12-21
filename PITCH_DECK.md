@@ -30,7 +30,7 @@
 | Unskilled pay there | **₹400–500 a day** | [SOURCED: Citizen Matters] |
 | Cases at one national labour helpline | **3,600+ cases**, **₹8 crore** of wage disputes, July 2021 – June 2022; ₹2.1 crore recovered | [SOURCED: Scroll / IndiaSpend, Aug 2022: India Labourline] |
 
-**Why voice now:** low-literacy workers speak naturally. With Wispr Flow they (or a helper) dictate the story in one of nine languages instead of filling a form, and hear the numbers read back before anything is calculated.
+**Why voice now:** low-literacy workers speak naturally. They (or a helper) tap the mic and tell the story in one of nine languages instead of filling a form, and hear the numbers read back before anything is calculated.
 
 ---
 
@@ -52,7 +52,7 @@
 **The core:** speak the wages → Python calculates → WhatsApp message + saved record.
 
 - On stage: "I worked one full week. They pay me ₹5,000 a week. 7 hours of overtime at ₹500. I took ₹3,000 advance." → read-back → **₹5,500 owed** (₹5,000 + 7 × ₹500 − ₹3,000) [MEASURED: rules path, 9 languages].
-- **Assisted mode:** most workers will not have Wispr Flow. An NGO field worker, a union volunteer or a literate family member dictates with Flow on the worker's behalf; the worker hears the read-back in his language and says "haan" or corrects it.
+- **Assisted mode:** an NGO field worker, a union volunteer or a literate family member speaks or types on the worker's behalf; the worker hears the read-back in his language and says "haan" or corrects it.
 - The read-back is mandatory: nothing is calculated until the worker confirms every number.
 
 ---
@@ -104,6 +104,6 @@ Consent first: no names, faces or numbers recorded without a clear yes. Full scr
 
 - **Free for workers.** NGOs, unions and legal-aid helplines pay per case, or per field-staff seat, for a tool that turns a phone call into a calculated, sealed case [TARGET: price set after the pilot].
 - **Cost per case: ₹13.08** for one full conversation: ₹11.29 LLM (`gpt-4.1`) + ₹1.79 Sarvam voice [MEASURED: live, 2026-12-01; $1 = ₹85 assumed]. The rules path runs with no LLM cost at all.
-- **The ask:** introductions to one labour NGO or helpline for a 4-week pilot with their field staff [TARGET], and Wispr Flow access for assisted-mode volunteers.
+- **The ask:** introductions to one labour NGO or helpline for a 4-week pilot with their field staff [TARGET].
 
 *PagarSaathi calculates; it does not enforce. The worker decides what to send.*

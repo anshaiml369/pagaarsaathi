@@ -55,7 +55,7 @@
         <span data-i18n="speaking">bol raha hai</span>
       </span>
     </p>
-    <h1 id="agent-text" data-i18n="idle">Namaste. Shuru karne ke liye neeche ke box mein Wispr Flow se boliye.</h1>
+    <h1 id="agent-text" data-i18n="idle">Namaste. Shuru karne ke liye mic dabaiye aur boliye.</h1>
     <p id="spoken-note" class="hint hidden" aria-live="polite">This reply was spoken</p>
     <p id="q-cites" class="cites hidden" aria-label="Kanoon ka srot / Source of law"></p>
     <!-- one status at a time, under the question, in the session language, and spoken (status_lines.py) -->
@@ -75,23 +75,9 @@
     <p>The app computes what the contractor owes, cites the law, and writes a message you can send.</p>
     <p>The worker never pays.</p>
   </details>
-  <!-- The Wispr Flow board: the first input on the main page. Wispr Flow runs on the device (Mac: double-tap Fn; iPhone:
-       the Wispr Flow keyboard) and types here; Continue sends the text. The microphone button below is the fallback. -->
-  <form id="answer-form" class="answer-form hidden" autocomplete="off">
-    <label for="answer" class="answer-label">
-      <span class="board-title"><span class="wbadge" aria-hidden="true">W</span> <span id="board-label" data-i18n="board_label">Speak here — Wispr Flow</span></span>
-      <span class="text-title" data-i18n="answer_label">Aapka jawab</span>
-      <small data-i18n="answer_src">Wispr Flow / typed</small>
-    </label>
-    <p id="board-sub" class="board-sub" data-i18n="board_sub">Mac: double-tap Fn · iPhone: Wispr Flow keyboard mic. Your speech becomes text here.</p>
-    <p id="answer-caption" class="answer-caption" data-i18n-html="caption"><b>Bolein:</b> Mac par <b>Fn do baar</b> dabayein · iPhone par <b>keyboard ka mic</b>. Aapki awaaz text ban jaati hai.</p>
-    <textarea id="answer" rows="3" placeholder="Jaise: chhe din" data-i18n-ph="placeholder" aria-describedby="answer-caption"></textarea>
-    <p id="assist" class="assist hidden" data-i18n="assist">Madad chahiye? Kisi saathi se poochh kar sirf number boliye.</p>
-    <button id="continue" type="submit" class="btn btn-primary vbtn" data-i18n="continue">Continue</button>
-  </form>
-
-  <!-- Bolo. On the main page it is the microphone: tap, speak, tap again (or stop for 2 seconds).
-       With ?mode=text and ?mode=scripted there is no microphone: it only focuses the answer box. -->
+  <!-- Bolo: the primary input. On the main page it is the microphone: tap, speak, tap again (or stop for 2 seconds);
+       Sarvam turns the audio into text. With ?mode=text and ?mode=scripted there is no microphone: it only focuses
+       the answer box. -->
   <div class="bolo-wrap">
     <button id="bolo" type="button" class="bolo vbtn" aria-label="Bolo" aria-describedby="bolo-caption" data-state="idle">
       <svg class="glyph glyph-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
@@ -100,11 +86,20 @@
     </button>
     <p id="bolo-caption" class="bolo-caption">Shuru karein</p>
     <p id="mic-help" class="mic-help hidden" role="alert"><span id="mic-help-text"></span> <a id="type-link" href="/?mode=text" data-i18n="type_link">Likh kar jawab dein</a></p>
-    <p id="wispr-hint" class="hint">
-      <span class="wbadge" aria-hidden="true">W</span>
-      <span data-i18n-html="hint">Jawab <b>Wispr Flow</b> se boliye: Mac par Fn do baar dabaiye · iPhone par Wispr Flow keyboard</span>
-    </p>
   </div>
+
+  <!-- The text field: the secondary input, under the microphone. Typing here and pressing Continue sends the text. -->
+  <form id="answer-form" class="answer-form hidden" autocomplete="off">
+    <label for="answer" class="answer-label">
+      <span class="board-title"><span id="board-label" data-i18n="board_label">या टाइप करें / Or type</span></span>
+      <span class="text-title" data-i18n="answer_label">Aapka jawab</span>
+      <small data-i18n="answer_src">Typed</small>
+    </label>
+    <p id="answer-caption" class="answer-caption" data-i18n-html="caption">Apna jawab yahan likhiye.</p>
+    <textarea id="answer" rows="3" placeholder="Jaise: chhe din" data-i18n-ph="placeholder" aria-describedby="answer-caption"></textarea>
+    <p id="assist" class="assist hidden" data-i18n="assist">Madad chahiye? Kisi saathi se poochh kar sirf number boliye.</p>
+    <button id="continue" type="submit" class="btn btn-primary vbtn" data-i18n="continue">Continue</button>
+  </form>
 
 
   <div class="facts" aria-label="Ab tak ke number">
@@ -119,7 +114,7 @@
     <ul id="notes" class="notes"></ul>
   </div>
 
-  <!-- the edit panel: the four numbers, editable by typing or by Wispr Flow dictation into a field.
+  <!-- the edit panel: the four numbers, editable by typing into a field.
        Recalculate sends them to /edit; Python (wage_math.py) does the maths and the transcript logs the edit. -->
   <section id="edit-panel" class="card hidden" aria-labelledby="edit-title">
     <h2 id="edit-title" class="card-title" data-i18n="edit_btn">Number badalna hai?</h2>
@@ -249,7 +244,7 @@
 
   <footer class="foot">
     <p class="safety" data-i18n="safety">Yeh app paise nahi bhejti. Sirf hisaab aur message banati hai.</p>
-    <span data-i18n="built">Built with Wispr Flow</span> · <a href="/?mode=scripted" data-i18n="demo">Demo</a> · <a href="/how">How it works</a> · <span id="version">{{ version }}</span> · <a href="{{ whats_new }}" target="_blank" rel="noopener" data-i18n="whats_new">Naya kya hai</a>
+    <span data-i18n="built">Built for the Scaler India Runs on Voice hackathon</span> · <a href="/?mode=scripted" data-i18n="demo">Demo</a> · <a href="/how">How it works</a> · <span id="version">{{ version }}</span> · <a href="{{ whats_new }}" target="_blank" rel="noopener" data-i18n="whats_new">Naya kya hai</a>
   </footer>
 </main>
 

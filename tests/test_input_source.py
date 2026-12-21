@@ -1,5 +1,5 @@
-"""Wispr Flow as the main input: every turn records whether its words came from the Wispr Flow board or the microphone
-button, the sealed case counts each path, /health reports the latest, and the saved case shows it per turn."""
+"""The mic as the main input, the text box under it: every turn records whether its words were typed (internal name
+wispr_flow, kept for sealed cases) or came from the microphone button, the sealed case counts each path, /health reports the latest, and the saved case shows it per turn."""
 import hashlib
 import io
 import json
@@ -57,7 +57,7 @@ def test_a_case_entirely_through_the_wispr_flow_board(cl):
     assert record["input_sources"] == {"wispr_flow": 6, "microphone": 0}
     assert [t.get("input_source") for t in record["transcript"] if t.get("worker")] == ["wispr_flow"] * 6
     page = cl.get(f"/case/{done['reference_id']}").get_data(as_text=True)
-    assert page.count('data-source="wispr_flow">via Wispr Flow</span>') == 6
+    assert page.count('data-source="wispr_flow">via typed</span>') == 6
 
 
 def test_a_mixed_case_counts_both(cl):
@@ -73,7 +73,7 @@ def test_a_mixed_case_counts_both(cl):
     done = cl.post("/actions", json={"session_id": sid, "actions": ["save"]}).get_json()
     page = cl.get(f"/case/{done['reference_id']}").get_data(as_text=True)
     assert len(re.findall(r'data-source="microphone">माइक से<', page)) == 2
-    assert len(re.findall(r'data-source="wispr_flow">Wispr Flow से<', page)) == 4
+    assert len(re.findall(r'data-source="wispr_flow">टाइप करके<', page)) == 4
 
 
 def test_a_turn_without_a_source_is_not_counted(cl):
@@ -82,11 +82,14 @@ def test_a_turn_without_a_source_is_not_counted(cl):
     assert r["input_source"] == "typed" and r["input_sources"] == {"wispr_flow": 0, "microphone": 0}
 
 
-def test_the_main_page_opens_on_the_wispr_flow_board():
+def test_the_main_page_opens_on_the_mic_with_the_text_box_under_it():
     page = A.app.test_client().get("/").get_data(as_text=True)
     assert 'id="flow-in"' not in page and 'id="flow-open"' not in page          # no hidden field, no link to it
     board_at, mic_at = page.index('id="answer-form"'), page.index('id="bolo"')
-    assert board_at < mic_at and 'data-i18n="board_label"' in page and 'data-i18n="board_sub"' in page
+    assert mic_at < board_at and 'data-i18n="board_label"' in page and "या टाइप करें / Or type" in page
+    assert "wispr flow" not in page.lower() and "wispr-hint" not in page
     import flow_words
-    assert flow_words.words("en-mix")["board_label"] == "Speak here — Wispr Flow"
+    assert flow_words.words("en-mix")["board_label"] == "Or type" and flow_words.words("hi")["board_label"] == "या टाइप करें"
+    assert flow_words.words("en-mix")["ptt_alt"] == "Speak" and flow_words.words("hi")["ptt_alt"] == "बोलिए"
+    assert not any("Wispr" in v for w in flow_words.all_words().values() for v in w.values())
     assert all(set(flow_words.W[k]) == set(flow_words.LANGS) for k in flow_words.W) and len(flow_words.LANGS) == 9

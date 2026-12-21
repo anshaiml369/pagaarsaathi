@@ -1,4 +1,4 @@
-"""Which language is the worker speaking? Text only (Wispr Flow output), no audio, no outside call.
+"""Which language is the worker speaking? Text only (mic transcript or typing), no audio, no outside call.
 
 detect(text) -> (code, confidence) with code in {hi, mr, gu, bho, ta, te, bn, en-mix}.
 Low confidence means the caller keeps Hindi. The script decides Gujarati, Tamil, Telugu and Bengali; for

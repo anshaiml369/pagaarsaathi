@@ -2,7 +2,7 @@
 
 python3 scripts/smoke_actions.py <base_url> <out.json> [en-overtime|en] [--rules]
 
-Chooses English, types each worker line (as Wispr Flow would), ticks all three actions, presses
+Chooses English, types each worker line, ticks all three actions, presses
 Do it inside page.expect_popup() and records the popup URL, then opens /cases and /case/<ref> and
 copies the complaint draft. If the browser blocks the popup the result says
 popup_blocked_by_automation=true. Each line is sent once; nothing is retried.

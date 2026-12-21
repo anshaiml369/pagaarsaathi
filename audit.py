@@ -32,7 +32,7 @@ def case_record(session, policy_source):
                         **({"edit": t["edit"]} if t.get("edit") else {}),
                         # a spoken answer: the fingerprint of its recording (the recording itself is not kept)
                         **({"audio_sha256": t["audio_sha256"]} if t.get("audio_sha256") else {}),
-                        # how the words reached the app: Wispr Flow on the device, or the microphone button (Sarvam)
+                        # how the words reached the app: the text box (wispr_flow, an old internal name), or the microphone (Sarvam)
                         **({"input_source": t["input_source"]} if t.get("input_source") else {})}
                        for t in session["turns"]],
         **({"input_sources": input_counts(session)} if any(t.get("input_source") for t in session["turns"]) else {}),

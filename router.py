@@ -265,7 +265,7 @@ _FILLER = set("kya hai hain ka ki ke ko mein me par to bhi aur ya main mera meri
 
 
 # Hindi-script words -> the Roman keywords in legal_corpus_qa.json. The curated questions are searched by their Roman
-# (Hinglish) keywords, and the index's tokenizer splits Devanagari at the vowel signs, so a question Wispr Flow typed
+# (Hinglish) keywords, and the index's tokenizer splits Devanagari at the vowel signs, so a question typed
 # in Devanagari is searched with these words instead. Keys are written without the nukta (it is removed before lookup).
 DEV_WORDS = {
     "मेडिकल": "medical", "लीव": "leave", "छुट्टी": "chhutti", "छुट्टियां": "chhutti", "छुट्टियाँ": "chhutti",

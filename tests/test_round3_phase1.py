@@ -40,7 +40,7 @@ def shown(r, lang):
 
 @pytest.mark.parametrize("lang,question,expect", [
     ("hi", "Who built you?", "छात्रों का बनाया प्रोजेक्ट"),
-    ("en-mix", "Who built you?", "a student project built for the Scaler × Wispr Flow hackathon"),
+    ("en-mix", "Who built you?", "a student project built for the Scaler India Runs on Voice hackathon"),
     ("en-mix", "Are you a government app?", "I am not a government app"),
 ])
 def test_fix4_identity_through_the_agent_is_the_checked_line(lang, question, expect):

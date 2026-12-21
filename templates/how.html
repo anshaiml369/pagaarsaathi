@@ -28,7 +28,7 @@
   <h1>How PagarSaathi works</h1>
   <p class="lede">From a worker's voice to a sealed wage case. The model listens; Python does the numbers.</p>
   <ol class="flow">
-    <li><b>Voice in</b><p>The worker speaks in Hindi, Hinglish, Marathi, Gujarati or English. Wispr Flow on the device, or push-to-talk on the phone. The app receives text.</p></li>
+    <li><b>Voice in</b><p>The worker speaks in Hindi, Hinglish, Marathi, Gujarati or English. The worker taps the mic and speaks; the app receives text. Speech-to-text is Sarvam Saaras v4. Text-to-speech is Sarvam Bulbul v4-flash. No external keyboard is required.</p></li>
     <li><b>Observations</b><p>The model tags what was said: days, rate, advance, payments, dates. It does not calculate.</p></li>
     <li><b>Python derivation</b><p>The calendar module computes exact days between dates or exact weekdays in a month. <code>wage_math.py</code> computes the amount. The model never does arithmetic.</p></li>
     <li><b>Law, retrieved not generated</b><p>{{ sections }} sections of five labour laws, including the Code on Wages 2019 and the OSH Code 2020, indexed locally. Section 17: when wages are due. Section 45: how a claim is filed. Each citation carries the official India Code URL.</p></li>

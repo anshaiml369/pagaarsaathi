@@ -184,27 +184,27 @@ _OTHERS = re.compile(r"thekedar|thekedaar|contractor|malik|maalik|boss|manager|s
 
 SIDE = {
     "en-mix": {"hostile": "I understand you are upset. I am here to help with your wages. Let's get back to your pay.",
-               "identity": "I am PagarSaathi, a student project built for the Scaler × Wispr Flow hackathon. I am not a "
+               "identity": "I am PagarSaathi, a student project built for the Scaler India Runs on Voice hackathon. I am not a "
                            "government app.",
                "empathy": "I am sorry to hear that. I hope they get well soon.",
                "offtopic": "I only help with wages, advances and workers' rights. Let's get back to your pay."},
     "hi-roman": {"hostile": "Samajh sakta hoon, aap pareshan hain. Main aapke paison ka hisaab nikalne ke liye hoon. Chaliye, "
                             "hisaab par lautte hain.",
-                 "identity": "Main PagarSaathi hoon, Scaler × Wispr Flow hackathon ke liye students ka banaya project. "
+                 "identity": "Main PagarSaathi hoon, Scaler India Runs on Voice hackathon ke liye students ka banaya project. "
                              "Main sarkari app nahi hoon.",
                  "empathy": "Sun kar dukh hua. Unka dhyan rakhiye.",
                  "offtopic": "Main sirf mazdoori, advance aur mazdoor ke haq mein madad karta hoon. Chaliye, aapke paison "
                              "par lautte hain."},
     "hi": {"hostile": "समझ सकता हूँ, आप परेशान हैं। मैं आपके पैसों का हिसाब निकालने के लिए हूँ। चलिए, हिसाब पर लौटते हैं।",
-           "identity": "मैं पगार साथी हूँ, स्केलर × Wispr Flow हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ।",
+           "identity": "मैं पगार साथी हूँ, Scaler India Runs on Voice हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ।",
            "empathy": "सुनकर दुख हुआ। उनका ध्यान रखिए।",
            "offtopic": "मैं सिर्फ़ मज़दूरी, एडवांस और मज़दूर के हक़ में मदद करता हूँ। चलिए, आपके पैसों पर लौटते हैं।"},
     "mr": {"hostile": "मी समजू शकतो, तुम्ही त्रस्त आहात. मी तुमच्या पैशांचा हिशोब काढण्यासाठी आहे. चला, हिशोबाकडे परत येऊ.",
-           "identity": "मी पगार साथी, स्केलर × Wispr Flow हॅकाथॉनसाठी विद्यार्थ्यांनी बनवलेला प्रकल्प. मी सरकारी ॲप नाही.",
+           "identity": "मी पगार साथी, Scaler India Runs on Voice हॅकाथॉनसाठी विद्यार्थ्यांनी बनवलेला प्रकल्प. मी सरकारी ॲप नाही.",
            "empathy": "ऐकून वाईट वाटले. त्यांची काळजी घ्या.",
            "offtopic": "मी फक्त मजुरी, ॲडव्हान्स आणि कामगारांच्या हक्कांसाठी मदत करतो. चला, तुमच्या पैशांकडे परत येऊ."},
     "gu": {"hostile": "હું સમજી શકું છું, તમે પરેશાન છો. હું તમારા પૈસાનો હિસાબ કાઢવા માટે છું. ચાલો, હિસાબ પર પાછા આવીએ.",
-           "identity": "હું પગાર સાથી છું, સ્કેલર × Wispr Flow હેકાથોન માટે વિદ્યાર્થીઓએ બનાવેલો પ્રોજેક્ટ. હું સરકારી એપ નથી.",
+           "identity": "હું પગાર સાથી છું, Scaler India Runs on Voice હેકાથોન માટે વિદ્યાર્થીઓએ બનાવેલો પ્રોજેક્ટ. હું સરકારી એપ નથી.",
            "empathy": "સાંભળીને દુઃખ થયું. તેમની કાળજી લો.",
            "offtopic": "હું ફક્ત મજૂરી, એડવાન્સ અને કામદારના હક્કો માટે મદદ કરું છું. ચાલો, તમારા પૈસા પર પાછા આવીએ."},
 }

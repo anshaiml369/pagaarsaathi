@@ -51,11 +51,11 @@ _UNITS.update({
     "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5, "छह": 6, "छः": 6, "छे": 6,
     "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11, "बारह": 12, "पंद्रह": 15, "बीस": 20,
     "तीस": 30, "चालीस": 40, "पचास": 50, "साठ": 60, "सत्तर": 70, "अस्सी": 80, "नब्बे": 90,
-    # Marathi (Devanagari and Roman), as Wispr Flow may write them
+    # Marathi (Devanagari and Roman), as speech-to-text or typing may write them
     "सहा": 6, "पाच": 5, "दहा": 10, "नऊ": 9, "अकरा": 11, "चाळीस": 40, "पन्नास": 50, "साठ": 60,
     "saha": 6, "paach": 5, "pach": 5, "daha": 10, "nau": 9,
 })
-# Gujarati, as Wispr Flow writes it in Gujarati script
+# Gujarati, as it is written in Gujarati script
 _UNITS.update({
     "એક": 1, "બે": 2, "ત્રણ": 3, "ચાર": 4, "પાંચ": 5, "છ": 6, "સાત": 7, "આઠ": 8, "નવ": 9, "દસ": 10,
     "અગિયાર": 11, "બાર": 12, "પંદર": 15, "વીસ": 20, "ત્રીસ": 30, "ચાલીસ": 40, "પચાસ": 50, "સાઠ": 60,

@@ -29,7 +29,7 @@ If his voice isn't heard, he gets a soft cream card in his own language: "I did 
 ## Voice-first flow (15%)
 
 **How much of the task runs on voice?**
-All of it. He speaks the problem, answers each question by voice, hears every reply spoken back in his language, and confirms with "haan". The input is Wispr Flow on the device, or the phone mic for a phone without it. The only tap he has to make is the last WhatsApp send.
+All of it. He speaks the problem, answers each question by voice, hears every reply spoken back in his language, and confirms with "haan". The input is the phone mic in the browser, with a text box under it for typing. The only tap he has to make is the last WhatsApp send.
 
 **Why voice and not a form?**
 Many of these workers don't read forms, and none of them think in fields. He tells a story: dates, an advance, a Saturday part-payment, in Hindi, Marathi or a mix. At the site he already says all of this out loud. The voice is the interface, and the app does the sorting.

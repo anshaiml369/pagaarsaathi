@@ -3,8 +3,8 @@
 START → ASK_DAYS → ASK_RATE → ASK_ADVANCE → ASK_PAYMENTS → CONFIRM → CALCULATE → READ_RESULT
       → ASK_SEND → SHOW_PREVIEW → DONE
 
-Input is TEXT: the worker dictates with Wispr Flow (double-tap Fn on Mac, the Wispr Flow keyboard
-on iPhone) and the words land in the text box. This module has no I/O. Each agent line has
+Input is TEXT: the worker taps the mic and speaks (Sarvam Saaras turns it into text) or types
+in the text box. This module has no I/O. Each agent line has
 `agent_text` (Roman Hinglish, shown on screen) and `speak_text` (Devanagari with digits, which
 browser Hindi voices read naturally).
 """
@@ -1158,7 +1158,7 @@ EDIT_STATES = (CONFIRM, ASK_SEND, SHOW_PREVIEW, DONE, STAGE_ONE_OFFERED, STAGE_T
 
 
 def apply_edit(session, values):
-    """Phase 65: the worker changed numbers in the edit panel (typed, or dictated by Wispr Flow into
+    """Phase 65: the worker changed numbers in the edit panel (typed into
     the field). Each field is read like a spoken number; every change is logged in the transcript as
     {"edit": {"field", "old", "new", "turn"}}; wage_math recalculates. Returns the reply, or an error
     string for a missing or out-of-range number."""
@@ -1757,7 +1757,7 @@ def rules_notes(text):
 
 
 def local_extract(field, question, text):
-    """Rule-based reader for Wispr Flow text. Needs no API key. Handles digits ("700", "₹3,000"),
+    """Rule-based reader for the worker's text. Needs no API key. Handles digits ("700", "₹3,000"),
     Roman Hinglish ("saat sau", "teen hazaar") and Devanagari ("छह दिन"). When an answer holds
     several amounts, the one tagged for this question wins ("6 din, 700 roz" -> days 6)."""
     if field in ("confirm", "send"):

@@ -5,7 +5,7 @@ Note: files in this repo name tags, not commit hashes. The `v2.1-submission` tag
 **Bolo, hisaab pao.** PagarSaathi works out how much a daily-wage worker is still owed, and helps them ask for it.
 
 - **Who it is for:** daily-wage workers (construction, loading, domestic and farm work) whose rate was agreed by word of mouth and never written down.
-- **Voice:** the worker (or a helper) dictates with Wispr Flow into the board on the page, or taps the phone-mic button and speaks, in one of nine languages; the agent answers by voice in the same language.
+- **Voice:** the worker (or a helper) taps the mic and speaks, or types in the box under it, in one of nine languages; the agent answers by voice in the same language.
 - **The rule:** the LLM only tags what the worker said; Python does every sum, so the amount owed is never a guess.
 - **Then:** the case is sealed with a sha256 hash, and the worker picks any of three actions: a WhatsApp payment request, a complaint draft for the labour office, or saving the case.
 
@@ -15,7 +15,7 @@ What PagarSaathi does not claim is in [`LIMITATIONS.md`](LIMITATIONS.md).
 >
 > **Open http://localhost:5050** after `docker compose up`. The port is 5050 (declared in docker-compose.yml), not 3000. It is not 5000 because macOS AirPlay Receiver already listens on port 5000.
 >
-> **Wispr Flow first.** The main page opens on the board "Speak here — Wispr Flow": Wispr Flow on the device (Mac: double-tap Fn; iPhone: the Wispr Flow keyboard) types the worker's words into it, and Continue sends them. Below it, the phone-mic button is the fallback for a phone without Wispr Flow: tap, speak, stop; the recording goes to Sarvam Saaras v4 speech-to-text (`POST /voice`, needs `SARVAM_API_KEY`). Either way the app receives text, and each turn records which path it came by.
+> **Mic first.** The main page opens on the mic button, "बोलिए / Speak": tap, speak, stop; the recording goes to Sarvam Saaras v4 speech-to-text (`POST /voice`, needs `SARVAM_API_KEY`). Under it is a text box, "या टाइप करें / Or type", and Continue sends what is typed. Either way the app receives text, and each turn records which path it came by.
 >
 > <!-- lang-line -->Languages: Hindi, Marathi, Gujarati, English, Bengali, Kannada, Punjabi, Tamil and Telugu. Not offered: Malayalam and Odia — no voice on the TTS model we use (Sarvam Bulbul `v4-flash`). The worker picks the language on the first screen; it is held for the whole session and changes only when the worker asks for another one.<!-- /lang-line -->
 >
@@ -38,7 +38,7 @@ A daily-wage worker who speaks Hinglish or another offered language (see Languag
 ## The solution: one flow
 
 ```
-Worker taps and speaks (or uses Wispr Flow) → text → agent asks: days? rate? advance? paid so far?
+Worker taps the mic and speaks (or types) → text → agent asks: days? rate? advance? paid so far?
 → agent reads all four back: "Sahi hai? Overtime ya katauti thi to woh bhi bataiye." → "Haan"
 → Python calculates and seals the case (sha256) → agent reads every line, then:
   "Message bhejun, escalate karun, ya sirf case save karun?"
@@ -62,32 +62,27 @@ Worker taps and speaks (or uses Wispr Flow) → text → agent asks: days? rate?
 
 ## How the worker's voice gets in
 
-Wispr Flow is the primary demo input path. The product receives text from Wispr Flow on the device — the Mac double-tap Fn, or the iPhone Wispr Flow keyboard. The microphone button is the fallback for a worker whose phone does not have Wispr Flow. Every turn records which path was used, and the case view shows it. This build was made by dictating every prompt through Wispr Flow.
+**The mic button.** Tap and speak; 2 seconds of silence, or a second tap, ends the answer. The audio is turned into text by the language's provider in [`providers.py`](providers.py) (Sarvam Saaras v4 today). The recording is not kept; its sha256 is stored with the turn and sealed in the case record. A recording with no speech in it is never sent.
 
-**The fallback: the phone-mic button.** Tap and speak; 2 seconds of silence, or a second tap, ends the answer. The audio is turned into text by the language's provider in [`providers.py`](providers.py) (Sarvam Saaras v4 today). The recording is not kept; its sha256 is stored with the turn and sealed in the case record. A recording with no speech in it is never sent.
-
-**The main way: Wispr Flow.** It is OS-level dictation on the device; it types into the board on the page:
-- **Mac:** double-tap Fn.
-- **iPhone:** the Wispr Flow keyboard.
-
-The words land in the board and Continue sends them. This path gives the app text, so it needs no Wispr Flow API key and no speech-to-text service.
-
-Setup steps are in [`docs/WISPR_FLOW_SETUP.md`](docs/WISPR_FLOW_SETUP.md).
+**The text box.** Under the mic, "या टाइप करें / Or type". Typing and pressing Continue sends the text as it is. Every turn records which path was used (mic or typed), and the case view shows it.
 
 **How voice works.**
-- **Voice in** is Wispr Flow dictation on the device into the board, or the phone-mic button (Sarvam Saaras v4) as the fallback.
+
+The worker taps the mic and speaks. The app receives text. Speech-to-text is Sarvam Saaras v4. Text-to-speech is Sarvam Bulbul v4-flash. No external keyboard is required.
+
+- **Voice in** is the mic button (Sarvam Saaras v4), with the text box under it for typing.
 - **Voice out** is Sarvam, which speaks the agent's lines.
 - **With no speech-to-text key, or a blocked microphone,** the page says so in the worker's language and links to `/?mode=text`. The button never pretends to listen.
 - **Without `SARVAM_API_KEY`,** only voice out changes: recorded clips play, then the browser's own voice.
 
 | Part | With keys | With no keys |
 |---|---|---|
-| Voice in | The "Bolo" button (Sarvam Saaras v4) or Wispr Flow | Wispr Flow, or typing at `/?mode=text`: the button needs `SARVAM_API_KEY` |
+| Voice in | The mic button (Sarvam Saaras v4), or the text box under it | Typing in the text box, or at `/?mode=text`: the button needs `SARVAM_API_KEY` |
 | Deciding what to say next | A tool-using LLM agent (OpenAI `gpt-4.1`, or OpenRouter) reads the whole conversation and chooses each move: ask, follow up, clarify, respond to what the worker volunteered (hospital, a loan, "3 saal"), answer an off-topic question, rephrase | Built-in Hinglish rules: digits, Roman, Devanagari, "nahi mila", plus answers for hospital, loan, years, "ek hafta" |
 | Maths | `wage_math.py` (Python) | Same |
 | Voice out | Sarvam Bulbul, a natural voice per language | Pre-recorded Sarvam clips for fixed lines, then the browser's own voice |
 
-**Every line shows its source.** A small grey badge under each agent line reads, for example, `Text: LLM · Voice: Sarvam` or `Text: Rules · Voice: Recorded`. Worker lines read `Wispr Flow / typed`. The full pipeline, with the exact model and voice names, is in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+**Every line shows its source.** A small grey badge under each agent line reads, for example, `Text: LLM · Voice: Sarvam` or `Text: Rules · Voice: Recorded`. Worker lines read `via mic` or `via typed`. The full pipeline, with the exact model and voice names, is in [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
 **The LLM decides the conversation, never the money.** Each turn it returns an action, the line to say, the numbers it heard and any new context, as JSON. Python stores a number only if the worker actually said it, adds multiple amounts, blocks any line that states an amount the worker did not say, never lets the same line repeat, moves on after one ask and two rephrases of a number, stops at 12 turns, and always runs the "Sahi hai?" read-back before the maths. If the LLM fails or takes over 8 seconds, that turn uses the built-in rules (this 8-second limit is the agent path's; the tool loop has its own, described above). The full contract and guards are in [`docs/PIPELINE.md`](docs/PIPELINE.md#the-dialogue-policy-llm-path).
 
@@ -262,10 +257,10 @@ Everything in the core flow works:
 
 ## Modes
 
-- `/`: normal use. Tap **Bolo** and speak, or dictate with Wispr Flow. No text field is shown; a wrong number is corrected by saying the right one.
+- `/`: normal use. Tap the mic (**बोलिए / Speak**) and speak, or type in the box under it (**या टाइप करें / Or type**).
 - `/?mode=text`: the same flow with a text box, for typing or for a blocked microphone.
 - `?debug=1` (with any mode): shows the `node_path` (the states this conversation went through), the policy source, the language and the full hash under the card, and logs every audio event in the console.
-- `/?mode=scripted`: the backup demo. It types each demo answer into the box as Wispr Flow would and presses Continue by itself, playing the compound case: one full week at ₹5,000 a week with 7 hours of overtime at ₹500 an hour (one line), then a ₹3,000 advance and nothing else (the answer to the one question asked), then "Yes". It ends at ₹5,500 (₹5,000 + 7 × ₹500 − ₹3,000) in all nine languages. It always uses the built-in rules and the browser's own voice, so it sends nothing to an LLM or voice service and runs the same every time (the page still loads its fonts and Motion from CDNs). The recorded clips in `static/demo` were made for the earlier script; `scripts/make_demo_audio.py` re-records them for these lines when a Sarvam key is set.
+- `/?mode=scripted`: the backup demo. It types each demo answer into the box and presses Continue by itself, playing the compound case: one full week at ₹5,000 a week with 7 hours of overtime at ₹500 an hour (one line), then a ₹3,000 advance and nothing else (the answer to the one question asked), then "Yes". It ends at ₹5,500 (₹5,000 + 7 × ₹500 − ₹3,000) in all nine languages. It always uses the built-in rules and the browser's own voice, so it sends nothing to an LLM or voice service and runs the same every time (the page still loads its fonts and Motion from CDNs). The recorded clips in `static/demo` were made for the earlier script; `scripts/make_demo_audio.py` re-records them for these lines when a Sarvam key is set.
 
 The rules path responds in under 100 ms. The LLM path is a network call and takes 3–8 seconds; the demo uses the rules path for speed.
 
@@ -294,7 +289,7 @@ python3 -m pytest
 
 There are 114 tests. They need no network or keys (the LLM is faked). They cover:
 - the three required wage cases: (6, 700, 500, 3000) → 700; (5, 800, 0, 4000) → 0; (10, 500, 200, 3000) → 1800;
-- the demo conversation and Wispr-style text (digits, ₹, Devanagari);
+- the demo conversation and transcript-style text (digits, ₹, Devanagari);
 - the mandatory confirm step;
 - re-ask, then *needs assistance*;
 - multiple payments added in Python;
@@ -314,7 +309,6 @@ There are 114 tests. They need no network or keys (the LLM is faked). They cover
 ## Built with
 
 - **Flask** (Python 3.11) and **gunicorn**
-- **Wispr Flow**: OS-level dictation, the second way to speak
 - **Browser SpeechSynthesis**: the agent's voice
 - **OpenAI `gpt-4.1`**, with **OpenRouter** as backup: the optional conversational layer; it never calculates
 - **Sarvam Bulbul `bulbul:v4-flash`**: the agent's voice, one speaker per language (live, and the 7 recorded clips made for the earlier scripted demo)
@@ -323,7 +317,7 @@ There are 114 tests. They need no network or keys (the LLM is faked). They cover
 - **SQLite**: finished cases, in the `wage_cases` table, with the sealed JSON and its sha256
 - **The page**: one hand-written `static/style.css` (CSS custom properties, no framework), EB Garamond + Figtree from Google Fonts, and [Motion](https://motion.dev) from jsDelivr for the transitions. Design tokens, contrast table and accessibility checklist: [`ARCHITECTURE.md`, "Visual design spec"](ARCHITECTURE.md#visual-design-spec-merged-from-designmd). UI test matrix and its screenshots: `scripts/ui_matrix.py`, `scripts/contrast.py`, [`screenshots/`](screenshots/)
 - **Docker**
-- Built with **Wispr Flow + Claude Code**
+- Built with **Claude Code**
 
 ### Optional LLM fallback
 
@@ -336,7 +330,6 @@ The **Hugging Face Inference API** is a documented alternative LLM provider: any
 | Unpaid wages are a real, recurring problem. In a survey of 950 rescued bonded labourers, more than half had not been paid. | SOURCED (survey of rescued bonded labourers, not all daily-wage workers) | NCCEBL survey, reported by [The Quint](https://www.thequint.com/jobs/migrant-bonded-labour-abolition-rescued-workers-dalit-adivasi-obc-rehabilitation-survey-data-latest-news) |
 | Much of India's services workforce is informal, with limited social security. | SOURCED | NITI Aayog, [*India's Services Sector: Insights from Employment Trends* (2025)](https://www.niti.gov.in/node/2028) |
 | A government route exists for unpaid-wage claims (Payment of Wages Act, Minimum Wages Act). | SOURCED | [SAMADHAN portal](https://samadhan.labour.gov.in) |
-| Wispr Flow supports Hinglish dictation, including romanised output. | SOURCED | [wisprflow.ai/india](https://wisprflow.ai/india), [Wispr Flow blog](https://wisprflow.ai/post/supporting-languages) |
 | Existing wage apps are built for the employer or contractor, not the worker. PagarBook lists 10M+ downloads. | SOURCED (app listings) | [PagarBook](https://pagarbook.com/), [AppBrain listing](https://appgoblin.info/apps/com.gyantech.pagarbook) |
 | India Labourline (1800-833-9020) is a helpline for informal workers that helps recover unpaid wages. The agent names it after 12 turns. | SOURCED (one web search; check before a pilot) | [The Leaflet](https://theleaflet.in/india-labourline-launched-a-new-national-labour-helpline-to-serve-indias-informal-workers), [The Mooknayak](https://en.themooknayak.com/labourer/india-labour-line-helps-788-laborers-to-claim-outstanding-wages-of-rs-1-crore-34-lakhs) |
 | How many workers are short-paid each week, and by how much | UNVERIFIED | No reliable national figure found |
@@ -344,7 +337,7 @@ The **Hugging Face Inference API** is a documented alternative LLM provider: any
 
 ## Indian voice test kit
 
-`test_kit/` measures where dictation fails in Indian languages, at normal and low volume, using a 100-sentence corpus. It does not train anything and does not change the product. It is the first build cycle of the voice test kit proposed for Wispr Flow in India. Run `measure.py` on a filled CSV to produce the report.
+`test_kit/` measures where dictation fails in Indian languages, at normal and low volume, using a 100-sentence corpus. It does not train anything and does not change the product. Run `measure.py` on a filled CSV to produce the report.
 
 - `schema.csv`: the columns. `sample.csv`: eight made-up rows to test the script, not measurements.
 - `COLLECTION.md`: how to collect the sentences, with the consent line. `FINDINGS_TEMPLATE.md`: the two-page report, placeholders only.
@@ -394,7 +387,6 @@ MIT. See [LICENSE](LICENSE). The field-test recordings and worker data are not i
 | `sarvam_tts.py` | Sarvam voice |
 | `database.py` | SQLite `wage_cases`: `save_case()`, `get_case()`, `mark_sent()`, `add_followup()`, `delete_case()` |
 | `templates/index.html`, `static/app.js` | The one screen |
-| `docs/WISPR_FLOW_SETUP.md` | Mac and iPhone setup |
 | `PITCH_DECK.md`, `docs/DEMO_SCRIPT.md` | Pitch and demo |
 | `docs/TESTING_REPORT.md` | Every test run, with commands to reproduce, raw outputs and live transcripts |
 | `docs/JUDGE_QA.md` | Thirteen likely judge questions, answered |
@@ -403,4 +395,4 @@ MIT. See [LICENSE](LICENSE). The field-test recordings and worker data are not i
 
 The repo history contains an earlier unrelated prototype. The submission is the code on `main`; see ARCHITECTURE.md for the current design.
 
-Built for the Scaler × Wispr Flow 'India Runs on Voice' hackathon, Round 2. Product and code by anshaiml369, with review from two teammates.
+Built for the Scaler India Runs on Voice hackathon, Round 2. Product and code by anshaiml369, with review from two teammates.

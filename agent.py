@@ -70,7 +70,7 @@ GLOSSARY = {
     "outstanding": "What is still owed: total earned minus everything already received (advance and payments).",
     "helpline": "India Labourline, a national helpline for informal workers' wage complaints, run by Working Peoples' "
                 "Charter with Aajeevika Bureau (not a government line): 1800-833-9020 (toll-free).",
-    "identity": "PagarSaathi is a student project built for the Scaler × Wispr Flow hackathon. It is not a government "
+    "identity": "PagarSaathi is a student project built for the Scaler India Runs on Voice hackathon. It is not a government "
                 "app and not run by the employer.",
     "minimum wage": "Minimum wages are fixed by each state and depend on the kind of work and the skill level. Never "
                     "state a rupee figure; India Labourline 1800-833-9020 (toll-free) can tell the worker the rate.",

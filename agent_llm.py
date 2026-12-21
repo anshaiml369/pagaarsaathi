@@ -2,7 +2,7 @@
 
 With OPENAI_API_KEY (or OPENROUTER_API_KEY) set, an LLM decides each next move of the conversation:
 it reads the frame (known numbers, notes the worker volunteered, what is still open, the last
-question), the whole transcript and the latest Wispr Flow message, and returns an action, the line
+question), the whole transcript and the latest worker message, and returns an action, the line
 to say, any numbers the worker stated and any new context. The LLM never calculates and never
 skips the read-back: conversation.step_policy() validates every number against the worker's own
 words, adds multiple amounts, guards the line it says, and Python does the maths (wage_math.py).

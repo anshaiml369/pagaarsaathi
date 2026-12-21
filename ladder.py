@@ -157,7 +157,7 @@ def words(lang):
     return {k: word(k, lang) for k in W}
 
 
-# ---------- the voice triggers (each language; Roman Hindi as Wispr Flow writes it) ----------
+# ---------- the voice triggers (each language; Roman Hindi as it arrives as text) ----------
 _N = lambda s: unicodedata.normalize("NFC", s)  # noqa: E731
 NEXT = re.compile(_N(
     r"\b(?:aa?ge+y?|aage badh\w*|agla (?:kadam|step)|next(?: step)?|what next|contractor (?:is )?(?:not paying|refus\w*|nahi de raha)|"

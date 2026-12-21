@@ -34,8 +34,8 @@ Python does every rupee; no model ever calculates. Days come from a real calenda
 **How is the law cited?**
 It's retrieved, never generated. 200 sections are cut from India Code and indexed on our own server, and a question is matched in memory with no network call. Only the Code on Wages and the OSH Code, the laws in force, are cited, and each citation carries its official India Code link.
 
-**How do you use Wispr Flow?**
-Two ways. I built the product with Wispr Flow, and in the demo it's the input path: Flow on the device types into our board and the app receives text. A Dadar worker doesn't have Flow on his phone, so the runtime speech-to-text is Sarvam. A Wispr API wasn't required; the Wispr team confirmed that by email [FOUNDER].
+**How does voice get in?**
+The worker taps the mic and speaks; the app receives text. Speech-to-text is Sarvam Saaras v4 and text-to-speech is Sarvam Bulbul v4-flash, so a Dadar worker needs no external keyboard. A text box under the mic takes typing as a fallback.
 
 ## Risks and challenges (25%)
 
