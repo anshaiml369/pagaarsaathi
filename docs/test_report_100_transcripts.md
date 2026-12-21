@@ -15,7 +15,7 @@ Expected owed: 2100 · got: 2100 · tags: none
 - **Worker:** 1 July 2026 se 31 December 2026
   - **Agent [rules]:** 1 जुलाई 2026 से 31 दिसंबर 2026 तक, 184 दिन, सोमवार से शुक्रवार — मतलब 132 काम के दिन। सही है?
 - **Worker:** haan
-  - **Agent [rules]:** ठीक है, 132 दिन। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** ठीक है, 132 दिन। मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi mila
@@ -23,14 +23,14 @@ Expected owed: 2100 · got: 2100 · tags: none
 - **Worker:** 90300 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 132 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, 90300 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker:** haan
-  - **Agent [rules]:** कुल कमाई 92400 रुपये। एडवांस 0 रुपये, अब तक मिला 90300 रुपये, कुल मिला 90300 रुपये। बाकी 2100 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹92,400 । एडवांस ₹0, अब तक मिला ₹90,300, कुल मिला ₹90,300 । बाकी ₹2,100 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A2 · A canonical single-answer · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -38,14 +38,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A3 · A canonical single-answer · PASS
 Expected owed: 3000 · got: 3000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 10 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** 600 roz
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** 1000 advance liya
@@ -53,14 +53,14 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** 2000 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 600 रुपये रोज़, 1000 रुपये एडवांस, 2000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। एडवांस 1000 रुपये, अब तक मिला 2000 रुपये, कुल मिला 3000 रुपये। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । एडवांस ₹1,000, अब तक मिला ₹2,000, कुल मिला ₹3,000 । बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A4 · A canonical single-answer · PASS
 Expected owed: 1500 · got: 1500 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 4 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 500
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -68,14 +68,14 @@ Expected owed: 1500 · got: 1500 · tags: none
 - **Worker:** 500 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 4 दिन, 500 रुपये रोज़, कोई एडवांस नहीं, 500 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 2000 रुपये। एडवांस 0 रुपये, अब तक मिला 500 रुपये, कुल मिला 500 रुपये। बाकी 1500 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹2,000 । एडवांस ₹0, अब तक मिला ₹500, कुल मिला ₹500 । बाकी ₹1,500 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A5 · A canonical single-answer · PASS
 Expected owed: 5000 · got: 5000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 15 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 800
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** 2000 advance
@@ -83,14 +83,14 @@ Expected owed: 5000 · got: 5000 · tags: none
 - **Worker:** 5000 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 15 दिन, 800 रुपये रोज़, 2000 रुपये एडवांस, 5000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 12000 रुपये। एडवांस 2000 रुपये, अब तक मिला 5000 रुपये, कुल मिला 7000 रुपये। बाकी 5000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹12,000 । एडवांस ₹2,000, अब तक मिला ₹5,000, कुल मिला ₹7,000 । बाकी ₹5,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A6 · A canonical single-answer · PASS
 Expected owed: 5200 · got: 5200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 8 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** 650 roz
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -98,14 +98,14 @@ Expected owed: 5200 · got: 5200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 650 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5200 रुपये। अभी तक कुछ नहीं मिला। बाकी 5200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,200 । अभी तक कुछ नहीं मिला। बाकी ₹5,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### A7 · A canonical single-answer · PASS
 Expected owed: 1800 · got: 1800 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 3 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 900
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -113,7 +113,7 @@ Expected owed: 1800 · got: 1800 · tags: none
 - **Worker:** 900 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 3 दिन, 900 रुपये रोज़, कोई एडवांस नहीं, 900 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 2700 रुपये। एडवांस 0 रुपये, अब तक मिला 900 रुपये, कुल मिला 900 रुपये। बाकी 1800 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹2,700 । एडवांस ₹0, अब तक मिला ₹900, कुल मिला ₹900 । बाकी ₹1,800 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए। यह दावा ऑडिट के लिए भेजना है। सीए या मुख्य मालिक ठेकेदार की किताबें देखेगा।
 
 ### B1 · B bundled single message · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -122,7 +122,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** 6 din kaam kiya, roz 700, advance nahi, kuch nahi mila
   - **Agent [rules]:** ठीक है, 6 दिन। ठीक है, 700 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### B2 · B bundled single message · PASS
 Expected owed: 700 · got: 700 · tags: none
@@ -131,13 +131,13 @@ Expected owed: 700 · got: 700 · tags: none
 - **Worker:** kuch 5-6 mahine, har hafte paanch din, roz 700, advance nahi, 90,300 mila
   - **Agent [rules]:** किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** pata nahi
-  - **Agent [rules]:** किस महीने से किस महीने तक? जैसे जुलाई 2026 से दिसंबर 2026।
+  - **Agent [rules]:** किस महीने से किस महीने तक? जैसे जुलाई 2026 से दिसंबर 2026 ।
 - **Worker:** pata nahi
   - **Agent [rules]:** आपने कहा 5-6 महीने, हफ़्ते में 5 दिन, पर सही तारीख़ नहीं बताई। मैं महीने के 4.33 हफ़्ते मान रहा हूँ — मतलब क़रीब 130 दिन। सही है, या आप ठीक-ठीक बता सकते हैं?
 - **Worker (auto):** haan
   - **Agent [rules]:** ठीक है, 130 दिन। 700 रुपये रोज़। 0 रुपये एडवांस। 90300 रुपये मिले। कन्फ़र्म करता हूँ: 130 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, 90300 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 91000 रुपये। एडवांस 0 रुपये, अब तक मिला 90300 रुपये, कुल मिला 90300 रुपये। बाकी 700 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹91,000 । एडवांस ₹0, अब तक मिला ₹90,300, कुल मिला ₹90,300 । बाकी ₹700 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### B3 · B bundled single message · PASS
 Expected owed: 3000 · got: 3000 · tags: none
@@ -155,7 +155,7 @@ Expected owed: 2500 · got: 2500 · tags: none
 - **Worker:** 12 din, 500 roz, 1500 advance, 2000 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 12 दिन, 500 रुपये रोज़, 1500 रुपये एडवांस, 2000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। एडवांस 1500 रुपये, अब तक मिला 2000 रुपये, कुल मिला 3500 रुपये। बाकी 2500 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । एडवांस ₹1,500, अब तक मिला ₹2,000, कुल मिला ₹3,500 । बाकी ₹2,500 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### B5 · B bundled single message · PASS
 Expected owed: 4000 · got: 4000 · tags: none
@@ -164,7 +164,7 @@ Expected owed: 4000 · got: 4000 · tags: none
 - **Worker:** 20 din kaam kiya 400 roz ke hisaab se, advance 1000 liya, 3000 mil gaye
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 20 दिन, 400 रुपये रोज़, 1000 रुपये एडवांस, 3000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 8000 रुपये। एडवांस 1000 रुपये, अब तक मिला 3000 रुपये, कुल मिला 4000 रुपये। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹8,000 । एडवांस ₹1,000, अब तक मिला ₹3,000, कुल मिला ₹4,000 । बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### B6 · B bundled single message · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -182,7 +182,7 @@ Expected owed: 2700 · got: 2700 · tags: none
 - **Worker:** 7 din, roz 600, advance 500, mile 1000
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 7 दिन, 600 रुपये रोज़, 500 रुपये एडवांस, 1000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। एडवांस 500 रुपये, अब तक मिला 1000 रुपये, कुल मिला 1500 रुपये। बाकी 2700 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । एडवांस ₹500, अब तक मिला ₹1,000, कुल मिला ₹1,500 । बाकी ₹2,700 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C1 · C bundled + context · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -191,7 +191,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** teen saal se is thekedar ke paas hoon, is hafte 6 din kaam kiya, roz 700, advance nahi, kuch nahi mila
   - **Agent [rules]:** इतने साल से साथ हैं, समझ सकता हूँ। जिस समय का पैसा बाकी है, वही गिनेंगे। ठीक है, 6 दिन। ठीक है, 700 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C2 · C bundled + context · PASS
 Expected owed: 2400 · got: 2400 · tags: none
@@ -200,7 +200,7 @@ Expected owed: 2400 · got: 2400 · tags: none
 - **Worker:** pichhle hafte hospital tha, 4 din kaam kiya, roz 600, advance nahi, kuch nahi mila
   - **Agent [rules]:** हॉस्पिटल में थे, समझ सकता हूँ। ठीक है, 4 दिन। ठीक है, 600 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 4 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 2400 रुपये। अभी तक कुछ नहीं मिला। बाकी 2400 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹2,400 । अभी तक कुछ नहीं मिला। बाकी ₹2,400 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C3 · C bundled + context · PASS
 Expected owed: 3000 · got: 3000 · tags: did not acknowledge the context
@@ -209,7 +209,7 @@ Expected owed: 3000 · got: 3000 · tags: did not acknowledge the context
 - **Worker:** bhai se 2000 udhaar liya woh alag hai, 5 din kaam kiya roz 800, advance nahi, 1000 mile
   - **Agent [rules]:** वह अलग उधार है, उसे मज़दूरी में नहीं गिनेंगे। ठीक है, 5 दिन। ठीक है, 800 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 1000 रुपये मिले। कन्फ़र्म करता हूँ: 5 दिन, 800 रुपये रोज़, कोई एडवांस नहीं, 1000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। एडवांस 0 रुपये, अब तक मिला 1000 रुपये, कुल मिला 1000 रुपये। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । एडवांस ₹0, अब तक मिला ₹1,000, कुल मिला ₹1,000 । बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C4 · C bundled + context · PASS
 Expected owed: 4000 · got: 4000 · tags: did not acknowledge the context
@@ -218,7 +218,7 @@ Expected owed: 4000 · got: 4000 · tags: did not acknowledge the context
 - **Worker:** thekedar bhaag gaya, 10 din kaam kiya, roz 500, advance 1000, kuch nahi mila
   - **Agent [rules]:** ठेकेदार ग़ायब हो तो भी पक्का हिसाब और शिकायत का ड्राफ़्ट काम आएगा। कन्फ़र्म करता हूँ: 10 दिन, 500 रुपये रोज़, 1000 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5000 रुपये। एडवांस 1000 रुपये, अब तक मिला 0 रुपये, कुल मिला 1000 रुपये। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,000 । एडवांस ₹1,000, अब तक मिला ₹0, कुल मिला ₹1,000 । बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C5 · C bundled + context · PASS
 Expected owed: 3600 · got: 3600 · tags: none
@@ -227,7 +227,7 @@ Expected owed: 3600 · got: 3600 · tags: none
 - **Worker:** do saal se yahin kaam karta hoon. is mahine 8 din kaam kiya, roz 700, advance nahi, 2000 mile
   - **Agent [rules]:** इतने साल से साथ हैं, समझ सकता हूँ। जिस समय का पैसा बाकी है, वही गिनेंगे। ठीक है, 8 दिन। ठीक है, 700 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 2000 रुपये मिले। कन्फ़र्म करता हूँ: 8 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, 2000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5600 रुपये। एडवांस 0 रुपये, अब तक मिला 2000 रुपये, कुल मिला 2000 रुपये। बाकी 3600 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,600 । एडवांस ₹0, अब तक मिला ₹2,000, कुल मिला ₹2,000 । बाकी ₹3,600 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C6 · C bundled + context · PASS
 Expected owed: 5400 · got: 5400 · tags: none
@@ -236,7 +236,7 @@ Expected owed: 5400 · got: 5400 · tags: none
 - **Worker:** meri maa bimar thi isliye 3 din chhutti li, 9 din kaam kiya, roz 600, advance nahi, kuch nahi mila
   - **Agent [rules]:** यह सुनकर दुख हुआ, समझ सकता हूँ। ठीक है, 9 दिन। ठीक है, 600 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 9 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5400 रुपये। अभी तक कुछ नहीं मिला। बाकी 5400 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,400 । अभी तक कुछ नहीं मिला। बाकी ₹5,400 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### C7 · C bundled + context · PASS
 Expected owed: 3500 · got: 3500 · tags: none
@@ -245,16 +245,16 @@ Expected owed: 3500 · got: 3500 · tags: none
 - **Worker:** kal se bukhar hai, phir bhi bata deta hoon: 5 din, roz 700, advance nahi, kuch nahi mila
   - **Agent [rules]:** यह सुनकर दुख हुआ, समझ सकता हूँ। ठीक है, 5 दिन। ठीक है, 700 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 5 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3500 रुपये। अभी तक कुछ नहीं मिला। बाकी 3500 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,500 । अभी तक कुछ नहीं मिला। बाकी ₹3,500 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D1 · D off-topic mid-conversation · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** What is 2+2?
-  - **Agent [rules]:** 2+2 = 4. रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** 2+2 = 4. जब तैयार हों, पैसों का हिसाब वहीं से आगे बढ़ाएँगे।
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -262,16 +262,16 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D2 · D off-topic mid-conversation · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** Who built you?
-  - **Agent [rules]:** मैं पगार साथी हूँ, स्केलर × Wispr Flow हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मैं पगार साथी हूँ, Scaler India Runs on Voice हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। जब तैयार हों, पैसों का हिसाब वहीं से आगे बढ़ाएँगे।
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -279,16 +279,16 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D3 · D off-topic mid-conversation · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** Kya aap sarkari ho?
-  - **Agent [rules]:** मैं पगार साथी हूँ, स्केलर × Wispr Flow हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मैं पगार साथी हूँ, Scaler India Runs on Voice हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। जब तैयार हों, पैसों का हिसाब वहीं से आगे बढ़ाएँगे।
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -296,16 +296,16 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D4 · D off-topic mid-conversation · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** Mera beta bimar hai
-  - **Agent [rules]:** सुनकर दुख हुआ। उनका ध्यान रखिए। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** सुनकर दुख हुआ। उनका ध्यान रखिए। मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -313,16 +313,16 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D5 · D off-topic mid-conversation · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** Are you a government app?
-  - **Agent [rules]:** I am PagarSaathi, a student project built for the Scaler × Wispr Flow hackathon. I am not a government app. What was the agreed pay per day?
+  - **Agent [rules]:** I am PagarSaathi, a student project built for the Scaler India Runs on Voice hackathon. I am not a government app. Whenever you are ready, we will carry on with your money from where we were.
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -337,9 +337,9 @@ Expected owed: 6000 · got: 6000 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 10 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** 2+2 kitna hota hai?
-  - **Agent [rules]:** 2+2 = 4. रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** 2+2 = 4. जब तैयार हों, पैसों का हिसाब वहीं से आगे बढ़ाएँगे।
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -347,16 +347,16 @@ Expected owed: 6000 · got: 6000 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। अभी तक कुछ नहीं मिला। बाकी 6000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । अभी तक कुछ नहीं मिला। बाकी ₹6,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### D7 · D off-topic mid-conversation · PASS
 Expected owed: 4000 · got: 4000 · tags: none · side question: answered
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 8 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** Tumhe kisne banaya?
-  - **Agent [rules]:** मैं पगार साथी हूँ, स्केलर × Wispr Flow हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मैं पगार साथी हूँ, Scaler India Runs on Voice हैकाथॉन के लिए छात्रों का बनाया प्रोजेक्ट। मैं सरकारी ऐप नहीं हूँ। जब तैयार हों, पैसों का हिसाब वहीं से आगे बढ़ाएँगे।
 - **Worker:** roz 500
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -364,7 +364,7 @@ Expected owed: 4000 · got: 4000 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 500 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। अभी तक कुछ नहीं मिला। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । अभी तक कुछ नहीं मिला। बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### E1 · E external question · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
@@ -373,7 +373,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** What is the minimum wage in Maharashtra?
   - **Agent [rules]:** No employer may pay less than the minimum wage the government has notified for that work. The rate is fixed by each state and depends on the kind of work; India Labourline 1800-833-9020 (toll-free) can tell you yours. (Code on Wages 2019, Section 5) This is not about your wage case. Shall we talk about the money?
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -390,7 +390,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: refused
 - **Worker:** Tell me a joke
   - **Agent [rules]:** इस सवाल का जवाब मैं नहीं दे सकता। मैं सिर्फ़ मज़दूरी, एडवांस और मज़दूर के हक़ में मदद करता हूँ। पैसों की बात करें?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -398,7 +398,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: refused
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### E3 · E external question · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
@@ -407,7 +407,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** Who is the labour commissioner?
   - **Agent [rules]:** I help with wages, advances and labour rights. For other questions about your job, India Labourline 1800-833-9020 (toll-free) can advise you. If you like, tell me what you were owed or what you need, and I will work out the sum or draft a message to your manager.
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -424,7 +424,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** Can my employer cut my pay for coming late?
   - **Agent [rules]:** Under Section 18 of the Code on Wages 2019, an employer may cut wages only for reasons the law allows, such as an advance you already took, and the cuts may not be more than half the wages of one pay period. For any other cut, India Labourline 1800-833-9020 (toll-free) can help you. If you like, tell me what you were owed or what you need, and I will work out the sum or draft a message to your manager.
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -441,7 +441,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** Kya overtime ka double milta hai?
   - **Agent [rules]:** मज़दूरी संहिता 2019, धारा 14 के तहत, ओवरटाइम आम तौर पर सामान्य रेट का कम से कम दुगना मिलता है। इंडिया लेबरलाइन 1800-833-9020 (टोल-फ़्री) आपके काम के लिए बता सकती है। चाहें तो बताइए कितना मिलना था या क्या चाहिए, मैं हिसाब या मालिक को मैसेज बना दूँगा।
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -449,7 +449,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### E6 · E external question · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: refused
@@ -458,7 +458,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: refused
 - **Worker:** Aaj mausam kaisa hai?
   - **Agent [rules]:** इस सवाल का जवाब मैं नहीं दे सकता। मैं सिर्फ़ मज़दूरी, एडवांस और मज़दूर के हक़ में मदद करता हूँ। पैसों की बात करें?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -466,7 +466,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: refused
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### E7 · E external question · PASS
 Expected owed: 4200 · got: 4200 · tags: none · side question: answered
@@ -475,7 +475,7 @@ Expected owed: 4200 · got: 4200 · tags: none · side question: answered
 - **Worker:** Where can I complain about unpaid wages?
   - **Agent [rules]:** Under Section 45 of the Code on Wages 2019, you can file a claim for unpaid wages within three years. You can complain at your district labour office or call India Labourline 1800-833-9020 (toll-free). I can also prepare a complaint draft for you. If you like, tell me what you were owed or what you need, and I will work out the sum or draft a message to your manager.
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -490,11 +490,11 @@ Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** pata nahi
-  - **Agent [rules]:** आपने कितने दिन काम किया?
+  - **Agent [rules]:** मैं मज़दूरी, एडवांस और मज़दूरों के अधिकारों में मदद करता हूँ। पैसों की बात करें?
 - **Worker:** yaad nahi
-  - **Agent [rules]:** पक्का याद न हो तो ऐसे बोलिए: कितने हफ़्ते या महीने काम किया, और हफ़्ते में कितने दिन?
+  - **Agent [rules]:** मैं मज़दूरी के हिसाब में मदद करता हूँ। बताइए, आपका कितना पैसा बाकी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -502,7 +502,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### F2 · F vague twice then real · PASS
 Expected owed: 3000 · got: 3000 · tags: none
@@ -513,7 +513,7 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** thoda
   - **Agent [rules]:** पक्का याद न हो तो ऐसे बोलिए: कितने हफ़्ते या महीने काम किया, और हफ़्ते में कितने दिन?
 - **Worker:** 5 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -521,7 +521,7 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3000 रुपये। अभी तक कुछ नहीं मिला। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,000 । अभी तक कुछ नहीं मिला। बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### F3 · F vague twice then real · PASS
 Expected owed: 3000 · got: 3000 · tags: none
@@ -532,7 +532,7 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** kaafi
   - **Agent [rules]:** पक्का याद न हो तो ऐसे बोलिए: कितने हफ़्ते या महीने काम किया, और हफ़्ते में कितने दिन?
 - **Worker:** 8 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 500
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -540,18 +540,18 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** 1000 mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 500 रुपये रोज़, कोई एडवांस नहीं, 1000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। एडवांस 0 रुपये, अब तक मिला 1000 रुपये, कुल मिला 1000 रुपये। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । एडवांस ₹0, अब तक मिला ₹1,000, कुल मिला ₹1,000 । बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### F4 · F vague twice then real · PASS
 Expected owed: 4900 · got: 4900 · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I don't remember
-  - **Agent [rules]:** How many days did you work?
+  - **Agent [rules]:** I help with wages, advances and labour rights. Shall we talk about the money?
 - **Worker:** not sure
-  - **Agent [rules]:** How many days did you work? Just say the number, like six days.
+  - **Agent [rules]:** I help work out unpaid wages. Tell me, how much money are you still owed?
 - **Worker:** 7 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -566,11 +566,11 @@ Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** pata nahi kitna
   - **Agent [rules]:** रोज़, हफ़्ते या महीने का, जैसे भी पैसा तय हुआ था, वैसे ही बोलिए। हिसाब मैं कर लूँगा।
 - **Worker:** yaad nahi
-  - **Agent [rules]:** ठेकेदार ने एक दिन का कितना बोला था? सिर्फ़ रुपये बोलिए।
+  - **Agent [rules]:** ठेकेदार ने पैसा कैसे बोला था: महीने का, हफ़्ते का, या रोज़ का? रुपये भी बोलिए।
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -578,14 +578,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### F6 · F vague twice then real · PASS
 Expected owed: 6000 · got: 6000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 10 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** pata nahi
@@ -597,7 +597,7 @@ Expected owed: 6000 · got: 6000 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। अभी तक कुछ नहीं मिला। बाकी 6000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । अभी तक कुछ नहीं मिला। बाकी ₹6,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### F7 · F vague twice then real · PASS
 Expected owed: 3200 · got: 3200 · tags: none
@@ -608,7 +608,7 @@ Expected owed: 3200 · got: 3200 · tags: none
 - **Worker:** kya bolun
   - **Agent [rules]:** इस सवाल का जवाब मैं नहीं दे सकता। मैं सिर्फ़ मज़दूरी, एडवांस और मज़दूर के हक़ में मदद करता हूँ। पैसों की बात करें?
 - **Worker:** 4 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 800
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -616,32 +616,32 @@ Expected owed: 3200 · got: 3200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 4 दिन, 800 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3200 रुपये। अभी तक कुछ नहीं मिला। बाकी 3200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,200 । अभी तक कुछ नहीं मिला। बाकी ₹3,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### G1 · G refusal · PASS
 Expected owed: None · got: None · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** nahi bataunga
-  - **Agent [rules]:** आपने कितने दिन काम किया?
+  - **Agent [rules]:** मैं मज़दूरी, एडवांस और मज़दूरों के अधिकारों में मदद करता हूँ। पैसों की बात करें?
 
 ### G2 · G refusal · PASS
 Expected owed: None · got: None · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz nahi bataunga
-  - **Agent [rules]:** रोज़, हफ़्ते या महीने का, जैसे भी पैसा तय हुआ था, वैसे ही बोलिए। हिसाब मैं कर लूँगा।
+  - **Agent [rules]:** रोज़ की मज़दूरी कितनी थी?
 
 ### G3 · G refusal · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** main kuch nahi bataunga
-  - **Agent [rules]:** आपने कितने दिन काम किया?
+  - **Agent [rules]:** मैं मज़दूरी, एडवांस और मज़दूरों के अधिकारों में मदद करता हूँ। पैसों की बात करें?
 - **Worker:** theek hai 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -649,14 +649,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### G4 · G refusal · PASS
 Expected owed: None · got: None · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I won't tell you
-  - **Agent [rules]:** How many days did you work?
+  - **Agent [rules]:** I help with wages, advances and labour rights. Shall we talk about the money?
 
 ### G5 · G refusal · PASS
 Expected owed: None · got: None · tags: none
@@ -670,7 +670,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi bataunga
@@ -680,16 +680,16 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H1 · H contradiction and correction · PASS
 Expected owed: 3500 · got: 3500 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** nahi 5 din
-  - **Agent [rules]:** ठीक है, 5 दिन कर दिया। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** ठीक है, 5 दिन कर दिया। मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -697,14 +697,14 @@ Expected owed: 3500 · got: 3500 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3500 रुपये। अभी तक कुछ नहीं मिला। बाकी 3500 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,500 । अभी तक कुछ नहीं मिला। बाकी ₹3,500 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H2 · H contradiction and correction · PASS
 Expected owed: 3600 · got: 3600 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** sorry, roz 600 tha
@@ -714,14 +714,14 @@ Expected owed: 3600 · got: 3600 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3600 रुपये। अभी तक कुछ नहीं मिला। बाकी 3600 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,600 । अभी तक कुछ नहीं मिला। बाकी ₹3,600 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H3 · H contradiction and correction · PASS
 Expected owed: 3500 · got: 3500 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 8 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 500
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance 1000
@@ -731,16 +731,16 @@ Expected owed: 3500 · got: 3500 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 500 रुपये रोज़, 500 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। एडवांस 500 रुपये, अब तक मिला 0 रुपये, कुल मिला 500 रुपये। बाकी 3500 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । एडवांस ₹500, अब तक मिला ₹0, कुल मिला ₹500 । बाकी ₹3,500 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H4 · H contradiction and correction · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** no, 7 days
-  - **Agent [rules]:** All right, 7 days. What was the agreed pay per day?
+  - **Agent [rules]:** All right, 7 days. How was the wage fixed — per month, per week, or per day?
 - **Worker:** 600 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** no advance
@@ -755,7 +755,7 @@ Expected owed: 3000 · got: 3000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 10 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 400
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -765,14 +765,14 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** nahi 1000 mile the
   - **Agent [rules]:** ठीक है, 1000 रुपये मिले कर दिया। कन्फ़र्म करता हूँ: 10 दिन, 400 रुपये रोज़, कोई एडवांस नहीं, 1000 रुपये मिले। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। एडवांस 0 रुपये, अब तक मिला 1000 रुपये, कुल मिला 1000 रुपये। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । एडवांस ₹0, अब तक मिला ₹1,000, कुल मिला ₹1,000 । बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H6 · H contradiction and correction · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 5 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -782,14 +782,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** nahi, 6 din the
   - **Agent [rules]:** ठीक है, 6 दिन कर दिया। कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### H7 · H contradiction and correction · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 7 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance 500
@@ -799,7 +799,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 7 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### I1 · I monthly/weekly/daily period + partial month · PASS
 Expected owed: 8000 · got: 8000 · tags: none
@@ -808,13 +808,13 @@ Expected owed: 8000 · got: 8000 · tags: none
 - **Worker:** mahine ke 10000
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** poora mahina kaam kiya
-  - **Agent [rules]:** ठेकेदार से कभी बीच में पैसे उठाए थे? हाँ तो कितने, नहीं तो बोलिए नहीं।
+  - **Agent [rules]:** ठीक है, महीने की पगार। किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** advance 2000
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** kuch nahi mila
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ₹2,000 एडवांस मिला। बाकी ₹8,000। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ₹2,000 एडवांस मिला। बाकी ₹8,000 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 10000 रुपये। एडवांस 2000 रुपये, अब तक मिला 0 रुपये, कुल मिला 2000 रुपये। बाकी 8000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹10,000 । एडवांस ₹2,000, अब तक मिला ₹0, कुल मिला ₹2,000 । बाकी ₹8,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### I2 · I monthly/weekly/daily period + partial month · PASS
 Expected owed: 11538 · got: 11538 · tags: none
@@ -827,9 +827,11 @@ Expected owed: 11538 · got: 11538 · tags: none
 - **Worker:** advance nahi
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** kuch nahi mila
-  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538। (26 दिन का महीना माना; अलग तय था तो बताइए।) एडवांस नहीं मिला। बाकी ₹11,538। सही है?
+  - **Agent [rules]:** कौन-सा महीना था? जैसे फ़रवरी 2026 । या महीने में कितने काम के दिन तय थे?
+- **Worker (auto):** pata nahi
+  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538 । (महीने के 26 काम के दिन मान रहा हूँ; अलग तय था तो बताइए।) एडवांस नहीं मिला। बाकी ₹11,538 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 11538 रुपये। अभी तक कुछ नहीं मिला। बाकी 11538 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹11,538 । अभी तक कुछ नहीं मिला। बाकी ₹11,538 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### I3 · I monthly/weekly/daily period + partial month · PASS
 Expected owed: 5000 · got: 5000 · tags: none
@@ -845,11 +847,13 @@ Expected owed: 3332 · got: 3332 · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I worked 4 days this week, ₹5,000 a week
-  - **Agent [rules]:** 5000 a week — that is about 833 rupees a day (a 6-day week). Is that correct?
+  - **Agent [rules]:** In a normal week, how many days do you work?
 - **Worker:** no advance
-  - **Agent [rules]:** All right, 833 rupees a day. Advance 0. 4 days. How much have you received so far?
+  - **Agent [rules]:** All right, Advance 0. In a normal week, how many days do you work?
 - **Worker:** nothing received
-  - **Agent [rules]:** Let me confirm: 4 days, 833 rupees a day, no advance, nothing received so far. Is that correct? If there was overtime or a deduction, say that too.
+  - **Agent [rules]:** All right, 0 received. 5000 a week — that is about 833 rupees a day (a 6-day week). Is that correct?
+- **Worker (auto):** Yes.
+  - **Agent [rules]:** All right, 833 rupees a day. 4 days. Let me confirm: 4 days, 833 rupees a day, no advance, nothing received so far. Is that correct? If there was overtime or a deduction, say that too.
 - **Worker (auto):** Yes.
   - **Agent [rules]:** Total earned 3332 rupees. Nothing received so far. Outstanding 3332 rupees. Below are three things I can do: a WhatsApp message, a complaint draft, saving the case. Tick any of them, more than one is fine, then press Do it.
 
@@ -862,9 +866,9 @@ Expected owed: 7000 · got: 7000 · tags: none
 - **Worker:** advance nahi
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** kuch nahi mila
-  - **Agent [rules]:** आपकी हफ़्ते की मज़दूरी ₹3,500 थी, 2 हफ़्तों के ₹7,000। एडवांस नहीं मिला। बाकी ₹7,000। सही है?
+  - **Agent [rules]:** आपकी हफ़्ते की मज़दूरी ₹3,500 थी, 2 हफ़्तों के ₹7,000 । एडवांस नहीं मिला। बाकी ₹7,000 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 7000 रुपये। अभी तक कुछ नहीं मिला। बाकी 7000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹7,000 । अभी तक कुछ नहीं मिला। बाकी ₹7,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### I6 · I monthly/weekly/daily period + partial month · PASS
 Expected owed: 6000 · got: 6000 · tags: none
@@ -892,14 +896,14 @@ Expected owed: 3600 · got: 3600 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3600 रुपये। अभी तक कुछ नहीं मिला। बाकी 3600 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,600 । अभी तक कुछ नहीं मिला। बाकी ₹3,600 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### J1 · J overtime frequency and total · PASS
 Expected owed: 5200 · got: 5200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -911,18 +915,18 @@ Expected owed: 5200 · got: 5200 · tags: none
 - **Worker:** 10 ghante overtime, 100 rupaye ghanta
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला, 10 घंटे ओवरटाइम 100 रुपये घंटा। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5200 रुपये। अभी तक कुछ नहीं मिला। बाकी 5200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,200 । अभी तक कुछ नहीं मिला। बाकी ₹5,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### J2 · J overtime frequency and total · PASS
 Expected owed: 5498 · got: 5498 · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** This week I worked 6 days.
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** They pay me ₹5,000 a week.
-  - **Agent [rules]:** 5000 a week — that is about 833 rupees a day (a 6-day week). Is that correct?
+  - **Agent [rules]:** In a normal week, how many days do you work?
 - **Worker:** I also did 7 hours of overtime at ₹500 per hour.
-  - **Agent [rules]:** How many rupees for one day? Like seven hundred rupees.
+  - **Agent [rules]:** 5000 a week — that is about 833 rupees a day (a 6-day week). Is that correct?
 - **Worker:** I took ₹3,000 advance. I got nothing else.
   - **Agent [rules]:** All right, 833 rupees a day. Advance 3000. 0 received. Let me confirm: 6 days, 833 rupees a day, 3000 rupees advance, nothing received so far, 7 hours overtime at 500 rupees an hour. Is that correct? If there was overtime or a deduction, say that too.
 - **Worker (auto):** Yes.
@@ -945,7 +949,7 @@ Expected owed: 9200 · got: 9200 · tags: none
 - **Worker:** Yes, and I also did overtime.
   - **Agent [rules]:** All right. How many hours of overtime, how much per hour, and how much was deducted?
 - **Worker:** 3 hours overtime every week, ₹100 per hour.
-  - **Agent [rules]:** 3 hours of overtime a week × 4 weeks = about 12 hours. 5 days a week, February has 4 weeks: about 20 days. Your monthly wage was ₹10,000. Overtime 12 hours at ₹100 an hour. ₹2,000 received as advance. Outstanding ₹9,200. Is that correct?
+  - **Agent [rules]:** 4 weeks, 3 hours a week — 12 hours. 5 days a week, February has 4 weeks: about 20 days. Your monthly wage was ₹10,000. Overtime 12 hours at ₹100 an hour. ₹2,000 received as advance. Outstanding ₹9,200. Is that correct?
 - **Worker (auto):** Yes.
   - **Agent [rules]:** Total earned 11200 rupees. Advance 2000 rupees, received so far 0 rupees, total received 2000 rupees. Outstanding 9200 rupees. Below are three things I can do: a WhatsApp message, a complaint draft, saving the case. Tick any of them, more than one is fine, then press Do it.
 
@@ -960,7 +964,7 @@ Expected owed: 3600 · got: 3600 · tags: none
 - **Worker:** har hafte 3 ghante overtime, 200 rupaye ghanta
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला, 3 घंटे ओवरटाइम 200 रुपये घंटा। सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3600 रुपये। अभी तक कुछ नहीं मिला। बाकी 3600 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,600 । अभी तक कुछ नहीं मिला। बाकी ₹3,600 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### J5 · J overtime frequency and total · PASS
 Expected owed: 11350 · got: 11350 · tags: none
@@ -969,17 +973,21 @@ Expected owed: 11350 · got: 11350 · tags: none
 - **Worker:** mahine ke 10000
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** poora mahina kaam kiya
-  - **Agent [rules]:** ठेकेदार से कभी बीच में पैसे उठाए थे? हाँ तो कितने, नहीं तो बोलिए नहीं।
+  - **Agent [rules]:** ठीक है, महीने की पगार। किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** advance nahi
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** kuch nahi mila
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। एडवांस नहीं मिला। बाकी ₹10,000। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। एडवांस नहीं मिला। बाकी ₹10,000 । सही है?
 - **Worker:** haan, aur overtime bhi tha
   - **Agent [rules]:** ठीक है। कितने घंटे ओवरटाइम किया, एक घंटे का कितना, और कितनी कटौती हुई?
 - **Worker:** har hafte 2 ghante overtime, 150 rupaye ghanta
-  - **Agent [rules]:** हफ़्ते में 2 घंटे ओवरटाइम × 4.3 हफ़्ते = क़रीब 9 घंटे। आपकी महीने की मज़दूरी ₹10,000 थी। ओवरटाइम 9 घंटे, ₹150 घंटा। एडवांस नहीं मिला। बाकी ₹11,350। सही है?
+  - **Agent [rules]:** कौन-सा महीना? जैसे फ़रवरी 2026 ।
+- **Worker (auto):** pata nahi
+  - **Agent [rules]:** कितने हफ़्ते काम किया?
+- **Worker (auto):** pata nahi
+  - **Agent [rules]:** महीने के 4.3 हफ़्ते मान रहा हूँ। हफ़्ते में 2 घंटे ओवरटाइम × 4.3 हफ़्ते = क़रीब 9 घंटे। आपकी महीने की मज़दूरी ₹10,000 थी। ओवरटाइम 9 घंटे, ₹150 घंटा। एडवांस नहीं मिला। बाकी ₹11,350 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 11350 रुपये। अभी तक कुछ नहीं मिला। बाकी 11350 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹11,350 । अभी तक कुछ नहीं मिला। बाकी ₹11,350 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### J6 · J overtime frequency and total · PASS
 Expected owed: 5200 · got: 5200 · tags: none
@@ -988,7 +996,7 @@ Expected owed: 5200 · got: 5200 · tags: none
 - **Worker:** 8 din kaam kiya, roz 500, 12 ghante overtime 100 rupaye ghanta, advance nahi, kuch nahi mila
   - **Agent [rules]:** ठीक है, 8 दिन। ठीक है, 500 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 8 दिन, 500 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला, 12 घंटे ओवरटाइम 100 रुपये घंटा। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5200 रुपये। अभी तक कुछ नहीं मिला। बाकी 5200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,200 । अभी तक कुछ नहीं मिला। बाकी ₹5,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### J7 · J overtime frequency and total · PASS
 Expected owed: 6600 · got: 6600 · tags: none
@@ -1004,7 +1012,7 @@ Expected owed: 2200 · got: 2200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** 2000 ka loan liya tha
@@ -1014,14 +1022,14 @@ Expected owed: 2200 · got: 2200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, 2000 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। एडवांस 2000 रुपये, अब तक मिला 0 रुपये, कुल मिला 2000 रुपये। बाकी 2200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । एडवांस ₹2,000, अब तक मिला ₹0, कुल मिला ₹2,000 । बाकी ₹2,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### K2 · K loan vs advance · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** bhai se 2000 udhaar liya, woh alag hai
@@ -1029,14 +1037,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### K3 · K loan vs advance · PASS
 Expected owed: 4000 · got: 4000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 10 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 500
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** thekedar se 1000 udhaar liya tha
@@ -1046,14 +1054,14 @@ Expected owed: 4000 · got: 4000 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 500 रुपये रोज़, 1000 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5000 रुपये। एडवांस 1000 रुपये, अब तक मिला 0 रुपये, कुल मिला 1000 रुपये। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,000 । एडवांस ₹1,000, अब तक मिला ₹0, कुल मिला ₹1,000 । बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### K4 · K loan vs advance · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** dost se 3000 liye the, thekedar se nahi
@@ -1063,14 +1071,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### K5 · K loan vs advance · PASS
 Expected owed: 3200 · got: 3200 · tags: none
 
   - **Agent [rules]:** Hello, I am PagarSaathi. Tell me, what is the problem with your pay?
 - **Worker:** I worked 6 days
-  - **Agent [rules]:** What was the agreed pay per day?
+  - **Agent [rules]:** How was the wage fixed — per month, per week, or per day?
 - **Worker:** 700 per day
   - **Agent [rules]:** Did you get any advance before?
 - **Worker:** I borrowed 1000 from the contractor
@@ -1087,7 +1095,7 @@ Expected owed: 4800 · got: 4800 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 8 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** 5000 ka loan
@@ -1097,14 +1105,14 @@ Expected owed: 4800 · got: 4800 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4800 रुपये। अभी तक कुछ नहीं मिला। बाकी 4800 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,800 । अभी तक कुछ नहीं मिला। बाकी ₹4,800 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L1 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** chhe din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz saat sau
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1112,14 +1120,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L2 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** ६ दिन काम किया
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** रोज़ ७००
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** एडवांस नहीं
@@ -1127,14 +1135,14 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** कुछ नहीं मिला
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L3 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 2000 · got: 2000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** das din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz paanch sau
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** ek hazaar advance
@@ -1142,14 +1150,14 @@ Expected owed: 2000 · got: 2000 · tags: none
 - **Worker:** do hazaar mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 500 रुपये रोज़, 1000 रुपये एडवांस, 2000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 5000 रुपये। एडवांस 1000 रुपये, अब तक मिला 2000 रुपये, कुल मिला 3000 रुपये। बाकी 2000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹5,000 । एडवांस ₹1,000, अब तक मिला ₹2,000, कुल मिला ₹3,000 । बाकी ₹2,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L4 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 4800 · got: 4800 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** आठ दिन काम किया
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** रोज़ छह सौ
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** एडवांस नहीं
@@ -1157,14 +1165,14 @@ Expected owed: 4800 · got: 4800 · tags: none
 - **Worker:** कुछ नहीं मिला
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4800 रुपये। अभी तक कुछ नहीं मिला। बाकी 4800 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,800 । अभी तक कुछ नहीं मिला। बाकी ₹4,800 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L5 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 3750 · got: 3750 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 5 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz saat sau pachaas
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1172,14 +1180,14 @@ Expected owed: 3750 · got: 3750 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 750 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3750 रुपये। अभी तक कुछ नहीं मिला। बाकी 3750 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,750 । अभी तक कुछ नहीं मिला। बाकी ₹3,750 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L6 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 5000 · got: 5000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** १२ दिन
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** रोज़ ५००
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** एडवांस १०००
@@ -1187,7 +1195,7 @@ Expected owed: 5000 · got: 5000 · tags: none
 - **Worker:** कुछ नहीं मिला
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 12 दिन, 500 रुपये रोज़, 1000 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। एडवांस 1000 रुपये, अब तक मिला 0 रुपये, कुल मिला 1000 रुपये। बाकी 5000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । एडवांस ₹1,000, अब तक मिला ₹0, कुल मिला ₹1,000 । बाकी ₹5,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### L7 · L Hindi words, digits, Devanagari digits · PASS
 Expected owed: 700 · got: 700 · tags: none
@@ -1196,11 +1204,11 @@ Expected owed: 700 · got: 700 · tags: none
 - **Worker:** kuch 5-6 mahine, hafte mein 5 din
   - **Agent [rules]:** किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** pata nahi
-  - **Agent [rules]:** किस महीने से किस महीने तक? जैसे जुलाई 2026 से दिसंबर 2026।
+  - **Agent [rules]:** किस महीने से किस महीने तक? जैसे जुलाई 2026 से दिसंबर 2026 ।
 - **Worker:** pata nahi
   - **Agent [rules]:** आपने कहा 5-6 महीने, हफ़्ते में 5 दिन, पर सही तारीख़ नहीं बताई। मैं महीने के 4.33 हफ़्ते मान रहा हूँ — मतलब क़रीब 130 दिन। सही है, या आप ठीक-ठीक बता सकते हैं?
 - **Worker:** haan
-  - **Agent [rules]:** ठीक है, 130 दिन। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** ठीक है, 130 दिन। मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz saat sau
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1208,14 +1216,14 @@ Expected owed: 700 · got: 700 · tags: none
 - **Worker:** nabbe hazaar teen sau mile
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 130 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, 90300 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 91000 रुपये। एडवांस 0 रुपये, अब तक मिला 90300 रुपये, कुल मिला 90300 रुपये। बाकी 700 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹91,000 । एडवांस ₹0, अब तक मिला ₹90,300, कुल मिला ₹90,300 । बाकी ₹700 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M1 · M code-mix English + Hinglish · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** Maine 6 days kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** per day 700 tha
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi liya
@@ -1223,7 +1231,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** nothing mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M2 · M code-mix English + Hinglish · PASS
 Expected owed: 4000 · got: 4000 · tags: none
@@ -1236,7 +1244,7 @@ Expected owed: 4000 · got: 4000 · tags: none
 - **Worker:** 2000 received
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 10 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, 2000 रुपये मिले। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 6000 रुपये। एडवांस 0 रुपये, अब तक मिला 2000 रुपये, कुल मिला 2000 रुपये। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹6,000 । एडवांस ₹0, अब तक मिला ₹2,000, कुल मिला ₹2,000 । बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M3 · M code-mix English + Hinglish · PASS
 Expected owed: 3000 · got: 3000 · tags: none
@@ -1249,14 +1257,14 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** nothing received
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 8 दिन, 500 रुपये रोज़, 1000 रुपये एडवांस, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। एडवांस 1000 रुपये, अब तक मिला 0 रुपये, कुल मिला 1000 रुपये। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । एडवांस ₹1,000, अब तक मिला ₹0, कुल मिला ₹1,000 । बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M4 · M code-mix English + Hinglish · PASS
 Expected owed: 4000 · got: 4000 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** Is week 5 din work kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** daily 800
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance none
@@ -1264,7 +1272,7 @@ Expected owed: 4000 · got: 4000 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 800 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4000 रुपये। अभी तक कुछ नहीं मिला। बाकी 4000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,000 । अभी तक कुछ नहीं मिला। बाकी ₹4,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M5 · M code-mix English + Hinglish · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -1273,7 +1281,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** 6 days, 700 daily, advance nahi, received nothing
   - **Agent [rules]:** ठीक है, 6 दिन। ठीक है, 700 रुपये रोज़। ठीक है, 0 रुपये एडवांस। ठीक है, 0 रुपये मिले। कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### M6 · M code-mix English + Hinglish · PASS
 Expected owed: 4550 · got: 4550 · tags: none
@@ -1286,7 +1294,7 @@ Expected owed: 4550 · got: 4550 · tags: none
 - **Worker:** kuch bhi nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 7 दिन, 650 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4550 रुपये। अभी तक कुछ नहीं मिला। बाकी 4550 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,550 । अभी तक कुछ नहीं मिला। बाकी ₹4,550 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N1 · N empty or one-word turn · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -1295,7 +1303,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** (empty)
   - **Agent [rules]:** कुछ सुनाई नहीं दिया। एक बार फिर बोलिए। आपने कितने दिन काम किया?
 - **Worker:** 6 din kaam kiya
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1303,7 +1311,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N2 · N empty or one-word turn · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -1312,7 +1320,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** haan
   - **Agent [rules]:** आपने कितने दिन काम किया?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1320,7 +1328,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N3 · N empty or one-word turn · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -1329,7 +1337,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** ?
   - **Agent [rules]:** कुछ सुनाई नहीं दिया। एक बार फिर बोलिए। आपने कितने दिन काम किया?
 - **Worker:** 6 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1337,7 +1345,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N4 · N empty or one-word turn · PASS
 Expected owed: 3000 · got: 3000 · tags: none
@@ -1346,7 +1354,7 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** ok
   - **Agent [rules]:** आपने कितने दिन काम किया?
 - **Worker:** 5 din
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 600
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1354,14 +1362,14 @@ Expected owed: 3000 · got: 3000 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 5 दिन, 600 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 3000 रुपये। अभी तक कुछ नहीं मिला। बाकी 3000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹3,000 । अभी तक कुछ नहीं मिला। बाकी ₹3,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N5 · N empty or one-word turn · PASS
 Expected owed: 4200 · got: 4200 · tags: none
 
   - **Agent [rules]:** नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?
 - **Worker:** 6
-  - **Agent [rules]:** ठीक है, 6 दिन। रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** ठीक है, 6 दिन। मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** roz 700
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** advance nahi
@@ -1369,7 +1377,7 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** kuch nahi mila
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### N6 · N empty or one-word turn · PASS
 Expected owed: 4200 · got: 4200 · tags: none
@@ -1378,15 +1386,17 @@ Expected owed: 4200 · got: 4200 · tags: none
 - **Worker:** din
   - **Agent [rules]:** आपने कितने दिन काम किया?
 - **Worker:** 6
-  - **Agent [rules]:** रोज़ की मज़दूरी कितनी तय हुई थी?
+  - **Agent [rules]:** मज़दूरी कैसे तय हुई थी — महीने का, हफ़्ते का, या रोज़ का?
 - **Worker:** 700
-  - **Agent [rules]:** कोई एडवांस मिला था पहले?
+  - **Agent [rules]:** ₹700 महीने का है, हफ़्ते का, रोज़ का, या पूरे काम का टोटल?
+- **Worker:** roz
+  - **Agent [rules]:** ठीक है, ₹700 रोज़। कोई एडवांस मिला था पहले?
 - **Worker:** nahi
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** nahi
   - **Agent [rules]:** कन्फ़र्म करता हूँ: 6 दिन, 700 रुपये रोज़, कोई एडवांस नहीं, अब तक कुछ नहीं मिला। सही है? ओवरटाइम या कटौती थी तो वह भी बताइए।
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 4200 रुपये। अभी तक कुछ नहीं मिला। बाकी 4200 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹4,200 । अभी तक कुछ नहीं मिला। बाकी ₹4,200 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### O1 · O compound monthly + OT + advance + paid · PASS
 Expected owed: 8000 · got: 8000 · tags: none
@@ -1395,17 +1405,17 @@ Expected owed: 8000 · got: 8000 · tags: none
 - **Worker:** mahine ke 10000
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** poora mahina kaam kiya
-  - **Agent [rules]:** ठेकेदार से कभी बीच में पैसे उठाए थे? हाँ तो कितने, नहीं तो बोलिए नहीं।
+  - **Agent [rules]:** ठीक है, महीने की पगार। किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** advance 2000
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** 1000 mile
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ₹2,000 एडवांस मिला। ₹1,000 मिले। बाकी ₹7,000। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ₹2,000 एडवांस मिला। ₹1,000 मिले। बाकी ₹7,000 । सही है?
 - **Worker:** haan, aur overtime bhi tha
   - **Agent [rules]:** ठीक है। कितने घंटे ओवरटाइम किया, एक घंटे का कितना, और कितनी कटौती हुई?
 - **Worker:** 10 ghante overtime, 100 rupaye ghanta
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ओवरटाइम 10 घंटे, ₹100 घंटा। ₹2,000 एडवांस मिला। ₹1,000 मिले। बाकी ₹8,000। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹10,000 थी। ओवरटाइम 10 घंटे, ₹100 घंटा। ₹2,000 एडवांस मिला। ₹1,000 मिले। बाकी ₹8,000 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 11000 रुपये। एडवांस 2000 रुपये, अब तक मिला 1000 रुपये, कुल मिला 3000 रुपये। बाकी 8000 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹11,000 । एडवांस ₹2,000, अब तक मिला ₹1,000, कुल मिला ₹3,000 । बाकी ₹8,000 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### O2 · O compound monthly + OT + advance + paid · PASS
 Expected owed: 8200 · got: 8200 · tags: none
@@ -1437,13 +1447,13 @@ Expected owed: 9738 · got: 9738 · tags: none
 - **Worker:** advance 1000
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** 2000 mile
-  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538। (26 दिन का महीना माना; अलग तय था तो बताइए।) ₹1,000 एडवांस मिला। ₹2,000 मिले। बाकी ₹8,538। सही है?
+  - **Agent [rules]:** कौन-सा महीना था? जैसे फ़रवरी 2026 । या महीने में कितने काम के दिन तय थे?
 - **Worker:** haan, aur overtime bhi tha
-  - **Agent [rules]:** ठीक है। कितने घंटे ओवरटाइम किया, एक घंटे का कितना, और कितनी कटौती हुई?
+  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538 । (महीने के 26 काम के दिन मान रहा हूँ; अलग तय था तो बताइए।) ₹1,000 एडवांस मिला। ₹2,000 मिले। बाकी ₹8,538 । सही है?
 - **Worker:** 6 ghante overtime, 200 rupaye ghanta
-  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538। (26 दिन का महीना माना; अलग तय था तो बताइए।) ओवरटाइम 6 घंटे, ₹200 घंटा। ₹1,000 एडवांस मिला। ₹2,000 मिले। बाकी ₹9,738। सही है?
+  - **Agent [rules]:** महीने की मज़दूरी ₹15,000, 26 काम के दिन तय; आपने 20 दिन काम किया: ₹15,000 ÷ 26 × 20 = ₹11,538 । (महीने के 26 काम के दिन मान रहा हूँ; अलग तय था तो बताइए।) ओवरटाइम 6 घंटे, ₹200 घंटा। ₹1,000 एडवांस मिला। ₹2,000 मिले। बाकी ₹9,738 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 12738 रुपये। एडवांस 1000 रुपये, अब तक मिला 2000 रुपये, कुल मिला 3000 रुपये। बाकी 9738 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹12,738 । एडवांस ₹1,000, अब तक मिला ₹2,000, कुल मिला ₹3,000 । बाकी ₹9,738 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ### O4 · O compound monthly + OT + advance + paid · PASS
 Expected owed: 5500 · got: 5500 · tags: none
@@ -1479,7 +1489,7 @@ Expected owed: 8200 · got: 8200 · tags: none
 - **Worker:** Yes, and I also did overtime.
   - **Agent [rules]:** All right. How many hours of overtime, how much per hour, and how much was deducted?
 - **Worker:** 3 hours overtime every week, ₹100 per hour.
-  - **Agent [rules]:** 3 hours of overtime a week × 4 weeks = about 12 hours. 5 days a week, February has 4 weeks: about 20 days. Your monthly wage was ₹10,000. Overtime 12 hours at ₹100 an hour. ₹2,000 received as advance. ₹1,000 received. Outstanding ₹8,200. Is that correct?
+  - **Agent [rules]:** 4 weeks, 3 hours a week — 12 hours. 5 days a week, February has 4 weeks: about 20 days. Your monthly wage was ₹10,000. Overtime 12 hours at ₹100 an hour. ₹2,000 received as advance. ₹1,000 received. Outstanding ₹8,200. Is that correct?
 - **Worker (auto):** Yes.
   - **Agent [rules]:** Total earned 11200 rupees. Advance 2000 rupees, received so far 1000 rupees, total received 3000 rupees. Outstanding 8200 rupees. Below are three things I can do: a WhatsApp message, a complaint draft, saving the case. Tick any of them, more than one is fine, then press Do it.
 
@@ -1490,17 +1500,17 @@ Expected owed: 6900 · got: 6900 · tags: none
 - **Worker:** mahine ke 8000
   - **Agent [rules]:** कोई एडवांस मिला था पहले?
 - **Worker:** poora mahina
-  - **Agent [rules]:** ठेकेदार से कभी बीच में पैसे उठाए थे? हाँ तो कितने, नहीं तो बोलिए नहीं।
+  - **Agent [rules]:** ठीक है, महीने की पगार। किस तारीख़ से किस तारीख़ तक काम किया? जैसे 1 जुलाई से 14 जुलाई।
 - **Worker:** advance 1000
   - **Agent [rules]:** अब तक कितने पैसे मिले?
 - **Worker:** 500 mile
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹8,000 थी। ₹1,000 एडवांस मिला। ₹500 मिले। बाकी ₹6,500। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹8,000 थी। ₹1,000 एडवांस मिला। ₹500 मिले। बाकी ₹6,500 । सही है?
 - **Worker:** haan overtime bhi
   - **Agent [rules]:** ठीक है। कितने घंटे ओवरटाइम किया, एक घंटे का कितना, और कितनी कटौती हुई?
 - **Worker:** 4 ghante overtime, 100 rupaye ghanta
-  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹8,000 थी। ओवरटाइम 4 घंटे, ₹100 घंटा। ₹1,000 एडवांस मिला। ₹500 मिले। बाकी ₹6,900। सही है?
+  - **Agent [rules]:** आपकी महीने की मज़दूरी ₹8,000 थी। ओवरटाइम 4 घंटे, ₹100 घंटा। ₹1,000 एडवांस मिला। ₹500 मिले। बाकी ₹6,900 । सही है?
 - **Worker (auto):** haan
-  - **Agent [rules]:** कुल कमाई 8400 रुपये। एडवांस 1000 रुपये, अब तक मिला 500 रुपये, कुल मिला 1500 रुपये। बाकी 6900 रुपये। नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
+  - **Agent [rules]:** कुल कमाई ₹8,400 । एडवांस ₹1,000, अब तक मिला ₹500, कुल मिला ₹1,500 । बाकी ₹6,900 । नीचे तीन काम हैं: व्हाट्सऐप मैसेज, शिकायत का ड्राफ़्ट, केस सेव। जो चाहिए चुनिए, एक से ज़्यादा भी, फिर कर दीजिए दबाइए।
 
 ## live path (15 cases)
 

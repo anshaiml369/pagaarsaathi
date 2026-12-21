@@ -478,7 +478,7 @@ This file covers one evaluation run: all 115 scripted corpus cases, played again
 
 ### 1. What the product does
 
-A worker dictates text (Wispr Flow on the device). The agent collects four numbers: days worked, daily rate, advance, and payments received. It reads them back, and on "haan" Python computes:
+A worker taps the mic and speaks (or types); the app receives text. The agent collects four numbers: days worked, daily rate, advance, and payments received. It reads them back, and on "haan" Python computes:
 
 **outstanding = days × rate − advance − payments**
 

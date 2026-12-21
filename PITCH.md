@@ -4,7 +4,7 @@ Daily-wage workers are paid by word of mouth. The rate is agreed out loud, the d
 
 PagarSaathi lets the worker say what happened, has Python work out what the contractor still owes, reads every number back until the worker says it is right, and gives them four things: a WhatsApp message to the contractor, a complaint draft, the labour office and an NGO for their district, and the case sealed with a hash so any later change shows.
 
-On the thirteenth, one of us plays the worker and says so. Wispr Flow types their words into our page: Six days this week, five thousand rupees a week, seven hours of overtime at five hundred an hour, three thousand taken as an advance, nothing else received. The app reads it all back and calculates nothing until the worker says yes. Then the screen shows five thousand four hundred and ninety-eight rupees still owed.
+On the thirteenth, one of us plays the worker and says so. They tap the mic on our page and speak: Six days this week, five thousand rupees a week, seven hours of overtime at five hundred an hour, three thousand taken as an advance, nothing else received. The app reads it all back and calculates nothing until the worker says yes. Then the screen shows five thousand four hundred and ninety-eight rupees still owed.
 
 Here is that sum once, out loud. Five thousand a week over six days is eight hundred and thirty-three a day, so four thousand nine hundred and ninety-eight. Seven hours at five hundred is three thousand five hundred. That makes eight thousand four hundred and ninety-eight earned, less the three thousand advance. Python did that arithmetic. The AI listens and marks which words are numbers; it never adds anything up.
 

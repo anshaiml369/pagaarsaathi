@@ -36,7 +36,6 @@ Files marked *(local only)* are on the founder's machine in this folder and are 
 - `PITCH_DECK.pdf`
 - `docs/DEMO_SCRIPT.md`
 - `docs/JUDGE_QA.md`
-- `docs/WISPR_FLOW_SETUP.md`
 - `docs/CHANGELOG.md`
 - `LICENSE`
 - `docs/TRAINING_PLAN.md`

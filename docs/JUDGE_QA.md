@@ -29,9 +29,9 @@ That's exactly where the conversation ends: the Send button opens WhatsApp with 
 - If the worker adds "hafte mein 5 din", Python re-derives the fallback 6 × 4.33 × 5 ≈ 130 and asks again. This also works if the worker had already said "haan" to 156; that was fixed tonight in a commit between `v1.0-submission` and `v1.1-submission`.
 - Nothing is stored until the worker confirms. All of this passes in the scripted corpus and in live runs **[SOURCED: EVALUATION.md]**.
 
-**7. Is this Wispr Flow or Sarvam?**
-Both, in different places:
-- **Voice in:** one button on the page (Sarvam Saaras v4 speech-to-text), so a worker needs nothing installed. Wispr Flow dictation works on the same page for anyone who has it.
+**7. How does voice get in and out?**
+Through Sarvam, both ways:
+- **Voice in:** the worker taps the mic and speaks; Sarvam Saaras v4 turns it into text, so a worker needs nothing installed and no external keyboard. A text box under the mic takes typing.
 - **Sarvam Bulbul is the agent's voice out.**
 
 **8. What did you not build?**

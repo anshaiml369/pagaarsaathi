@@ -24,7 +24,7 @@ Read this to each speaker and record their answer in `notes` as `consent: yes`. 
 | `intended_text` | What the speaker meant, **exactly as they say it**, in the script they would write it in. Ask them if unsure. Don't tidy, translate or paraphrase. Numbers as digits if they say digits, as words if they say words. |
 | `mode` | `normal` or `low` |
 | `actual_text` | Exactly what the dictation typed, copied, mistakes included. Leave empty if nothing came out. |
-| `notes` | `consent: yes`, the device and app (e.g. "Android, Wispr Flow"), the place type (home, street, bus), anything odd |
+| `notes` | `consent: yes`, the device and app (e.g. "Android, Chrome mic"), the place type (home, street, bus), anything odd |
 
 No names, phone numbers, or audio in the file.
 

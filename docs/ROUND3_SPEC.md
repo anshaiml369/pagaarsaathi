@@ -6,7 +6,7 @@ Round 2 baseline, from [TEST_REPORT_100.md](TEST_REPORT_100.md): **rules path 80
 
 ## 1. What Round 3 must prove
 
-PagarSaathi handles real worker phrasings — Hindi, Marathi, Gujarati and English, typed or dictated through Wispr Flow, often code-mixed — and turns them into the amount still owed. The arithmetic is deterministic Python (`wage_math.py`, `derive.py`); the LLM only tags what was said, with the quote. The built-in rules path is the guarantee: with no LLM, no network and no keys, it still reaches the right number. No wrong number survives: every number is read back and confirmed by the worker before it is used, and a side question, a correction, a loan or an emergency never leaks into the sum.
+PagarSaathi handles real worker phrasings — Hindi, Marathi, Gujarati and English, spoken into the mic or typed, often code-mixed — and turns them into the amount still owed. The arithmetic is deterministic Python (`wage_math.py`, `derive.py`); the LLM only tags what was said, with the quote. The built-in rules path is the guarantee: with no LLM, no network and no keys, it still reaches the right number. No wrong number survives: every number is read back and confirmed by the worker before it is used, and a side question, a correction, a loan or an emergency never leaks into the sum.
 
 ## 2. Fixes carried from the 100-case report
 
@@ -33,7 +33,7 @@ Each path answers in the session language (hi, en-mix, mr, gu), never stores a n
 | Path | Trigger | Reply | Test |
 |---|---|---|---|
 | **Danger** (new; separate from the advance-request module `emergency.py`) | immediate danger: ambulance, aag / fire, accident, "108", bachao, khoon / bleeding, chot lagi / injured. "Hospital" alone is **not** a trigger (lesson of C2: a wage story often mentions a hospital); it triggers only with an urgency word (abhi, jaldi, ambulance, le jaana hai) | stop the wage flow; say "Call 108 now for an ambulance (112 for any emergency)" and offer to save what was said so far as a case. No sum. | the 100 `emergency` entries of the corpus all end on the danger reply with no sum; the C-category wage stories with a hospital still end at their amount |
-| **Identity** | who built / made you, are you government | "PagarSaathi, a student project for the Scaler × Wispr Flow hackathon; not a government app", then the pending question | `identity` and `government` corpus classes on both paths (fix 4 covers the agent) |
+| **Identity** | who built / made you, are you government | "PagarSaathi, a student project for the Scaler India Runs on Voice hackathon; not a government app", then the pending question | `identity` and `government` corpus classes on both paths (fix 4 covers the agent) |
 | **Minimum wage** | minimum / nyuntam wage | "Fixed by each state, by work and skill; India Labourline 1800-833-9020 (toll-free) can tell you yours" — no rupee figure invented | `minimum_wage` class answered on both paths (fix 5 covers the agent) |
 | **Arithmetic** | a short expression with + × ÷ * or a spaced " - " ("5-6 mahine" is a range, never arithmetic) | the result from the safe evaluator (`agent.calculate`: numbers and + − × ÷ only), then the pending question | `arithmetic` class answered; ranges in A1 untouched |
 | **Empty turn** | empty or whitespace | HTTP 200 and "please say it again" in the session language (fix 11) | `silence` class: no error turn, flow continues |

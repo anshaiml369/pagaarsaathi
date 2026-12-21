@@ -79,7 +79,7 @@ def test_a_language_without_written_answers_gets_the_section_and_the_helpline(cl
     assert [c["section"] for c in r["citations"] if c["cited"]] == ["5"]
 
 
-# ---------- a question Wispr Flow typed in Hindi script finds the same section as the Roman one ----------
+# ---------- a question typed in Hindi script finds the same section as the Roman one ----------
 
 @pytest.mark.parametrize("q,section", [
     ("मेडिकल लीव पर नौकरी जा सकती है?", "32"),

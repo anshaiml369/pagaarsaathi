@@ -9,7 +9,7 @@ The design we build (an LLM policy plus a frame) already is the recurrent archit
 | RNN idea | PagarSaathi |
 |---|---|
 | Hidden state | **The frame**: the four numbers (`days`, `rate`, `advance`, `payments`), `context_notes`, `unresolved`, `last_question`, `turn_count` |
-| Input at step *t* | The worker's latest Wispr Flow message |
+| Input at step *t* | The worker's latest message (the mic transcript, or typed text) |
 | Cell function | **The LLM policy** (`prompts/policy.txt`): reads the frame, the whole transcript and the input |
 | Output and new state | A JSON action (`ask_slot`, `clarify`, `acknowledge_context`, ...), the line to say, and the facts it heard. Python validates those facts and writes the next frame. |
 
@@ -123,9 +123,7 @@ For a range like "5-6 mahine", the first proposal uses the upper end, and the co
 
 # Visual design spec (merged from DESIGN.md)
 
-The page should feel like part of the Wispr Flow world (warm cream, ink, lavender, a serif voice) while staying usable for a worker who reads little, under stress, on a 390 px phone. Accessibility rules win over looks every time.
-
-This is a palette and type direction inspired by Wispr Flow's public site. It does not use Wispr Flow's logo, name as our brand, or copy any of its pages.
+The page should feel warm and calm (cream, ink, lavender, a serif voice) while staying usable for a worker who reads little, under stress, on a 390 px phone. Accessibility rules win over looks every time.
 
 ### Tokens
 
@@ -162,12 +160,12 @@ Note: line-height 0.9 is kept for the number, which is one line of digits. For t
 
 ### Components
 
-On the main page the "Bolo" button (2) is the microphone: 180 px tall, the full width of a phone, with a red ring while it records (`providers.py`, `POST /voice`). Wispr Flow dictates into a field that is never shown. With `?mode=text` and `?mode=scripted` it is the older 160 px round button that only focuses the answer box; there, "Listening" means text is arriving.
+On the main page the "Bolo" button (2) is the microphone: 180 px tall, the full width of a phone, with a red ring while it records (`providers.py`, `POST /voice`). Under it is the text box ("या टाइप करें / Or type") with Continue. With `?mode=text` and `?mode=scripted` it is the older 160 px round button that only focuses the answer box; there, "Listening" means text is arriving.
 
 | # | Component | Default | Hover | Active | Disabled | Error |
 |---|---|---|---|---|---|---|
 | 1 | Agent question block (`h1`) | Garamond line on cream, "PagarSaathi" label above in Figtree 14 px muted | — | Speaking: a small teal "bol raha hai…" tag | — | Replaced by the Hinglish error line, never JSON |
-| 2 | Bolo button (160 px) | Lavender circle, ink 2 px border, "Bolo" label + Wispr Flow hint below; soft pulse | Lavender-hover fill | Pressed: scale 0.97 for 120 ms; listening: teal ring + stronger pulse while text arrives; processing: rotating teal ring | Flat, 50% opacity, no pulse | Shakes; "Sun nahi paya, phir se boliye" below in `--ember-ink` with an ember bar |
+| 2 | Bolo button (160 px) | Lavender circle, ink 2 px border, "बोलिए / Speak" label + "Tap the mic and speak" below; soft pulse | Lavender-hover fill | Pressed: scale 0.97 for 120 ms; listening: teal ring + stronger pulse while text arrives; processing: rotating teal ring | Flat, 50% opacity, no pulse | Shakes; "Sun nahi paya, phir se boliye" below in `--ember-ink` with an ember bar |
 | 3 | Turn-log bubble | Agent: left, cream with ink border; worker: right, lavender fill; Figtree 16 px | — | Newest bubble fades in | — | A failed turn shows the Hinglish error as an agent bubble |
 | 4 | Calculation card (`section` + `dl`) | Cream, 2 px ink border, 40 px radius; four lines (calendar Kaam, wallet Advance, wallet Ab tak mila, check Baaki), each icon + 16 px label + amount; total ₹ in Garamond 72 px with ember underline | — | Springs in once | — | Not shown until Python has calculated |
 | 5 | Message preview | Cream, 2 px ink border, 12 px radius, Figtree 16 px, pre-wrapped | — | — | — | — |

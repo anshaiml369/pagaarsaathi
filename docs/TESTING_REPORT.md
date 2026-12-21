@@ -17,7 +17,7 @@ This report is for independent checking. It covers every test run on PagarSaathi
 
 ## 0. What the product does, so the tests make sense
 
-A daily-wage worker speaks with Wispr Flow (speech-to-text on the device); the app receives text. The agent asks for four numbers: days worked, daily rate, advance taken, and payments received. It then reads them back, and on "haan" Python calculates:
+A daily-wage worker taps the mic and speaks (Sarvam Saaras v4 speech-to-text) or types; the app receives text. The agent asks for four numbers: days worked, daily rate, advance taken, and payments received. It then reads them back, and on "haan" Python calculates:
 
 **outstanding = days × rate − advance − payments**
 
@@ -204,7 +204,7 @@ These were sent over HTTP to https://pagarsaathi.up.railway.app/turn.
 - The worker "haan" turns are scripted.
 - Timings in brackets are seconds per turn, from the client.
 
-**Mic behaviour on live:** no mic is shown. The app has no microphone or recording code, and `stt` is `false` by design. The input is a text box captioned "Wispr Flow se bolein (Mac: Fn do baar · iPhone: keyboard mein mic)". Verified on 2026-11-29 (`screenshots/phase27_live_input_390.jpg`).
+**Mic behaviour on live (2026-11-29, superseded):** that build had no mic; the input was a text box (`screenshots/phase27_live_input_390.jpg`). Since 21 December 2026 the main page opens on the mic button (Sarvam Saaras v4) with the text box under it; see README, "How voice works".
 
 **Health at the time of testing:**
 
@@ -517,7 +517,7 @@ Live: https://pagarsaathi.up.railway.app · code under test: a commit between `v
 | 31 Live click sweep, artifacts | **PASS**: 3 dead controls found and fixed | below |
 | 32 Commit, tag, report | **PASS** | this file |
 
-- **27: no mic is shown.** `stt` is false by design: the app has no mic code, and Wispr Flow types into the box. The answer box is captioned "Wispr Flow se bolein (Mac: Fn do baar · iPhone: keyboard mein mic)". Nothing on the page is a mic or a record button. The brief's README wording ("if SARVAM_API_KEY is absent, the mic is disabled") was not used, because it is false: Sarvam is voice output only.
+- **27 (superseded on 21 December 2026): no mic was shown.** That build had no mic code; the input was the answer box. The main page now opens on the mic button, with the text box under it. The brief's README wording ("if SARVAM_API_KEY is absent, the mic is disabled") was not used, because it is false: Sarvam is voice output only.
 - **28: 96/115 passed on the LLM path**, over the live app, run once. Of the 101 cases that completed, 100 had the right amount. The 19 failures:
   - 10 client timeouts, at 10 s;
   - 1 session reset by our own redeploy;
@@ -538,7 +538,7 @@ Live: https://pagarsaathi.up.railway.app · code under test: a commit between `v
   3. In `?mode=scripted`, Delete and any typed answer were ignored after the script ended. Now they work.
 
   All three were checked on live. No 404s or missing images. Samadhan link: 200.
-- **31b: all eight artifacts are present and linked from the README:** README, TESTING_REPORT, EVALUATION, DESIGN, DEMO_SCRIPT, PITCH_DECK, WISPR_FLOW_SETUP, JUDGE_QA.
+- **31b: all eight artifacts are present and linked from the README:** README, TESTING_REPORT, EVALUATION, DESIGN, DEMO_SCRIPT, PITCH_DECK, JUDGE_QA (and, at the time, a dictation setup guide, removed on 21 December 2026).
 - **31c: cold load.** `/`, CSS, JS and Motion took 1.73 s in total, fetched one after another.
 - **Health:** `{"key_set":true,"llm":true,"llm_provider":"openai","missing":[],"mode":"live","status":"ok","stt":false,"voice":true}`
 - **Tests:** 166 passed.

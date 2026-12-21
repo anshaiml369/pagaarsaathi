@@ -2,7 +2,7 @@
 
 The demo shows only four things: **the amount owed, the WhatsApp message, the saved case, the 24-hour follow-up.** Advance requests, general questions and the extra languages stay in the code; they are not pitched.
 
-Open https://pagarsaathi.up.railway.app in a clean Chrome window (bookmarks bar hidden, 1080p). Dictate each worker line with Wispr Flow (Mac: double-tap Fn), then press Next. Say each line once.
+Open https://pagarsaathi.up.railway.app in a clean Chrome window (bookmarks bar hidden, 1080p). Tap the mic ("Speak") and say each worker line; or type it in the box under the mic and press Continue. Say each line once.
 
 | Time | Who | What |
 |---|---|---|
@@ -15,6 +15,6 @@ Open https://pagarsaathi.up.railway.app in a clean Chrome window (bookmarks bar 
 | 2:05–2:25 | Screen (the loop) | Click **Simulate 24h Follow-Up (Demo)**, click the same language. "24 hours have passed — what did the contractor say?" Worker: **"He refused to pay."** The complaint draft appears with the case hash and India Labourline 1800-833-9020. |
 | 2:25–2:35 | You | "Every case is a tamper-evident record. The LLM tags what the worker said, Python does the arithmetic, and the rules path is the guarantee." |
 
-**Assisted mode, if a judge asks "does a worker have Wispr Flow?":** an NGO field worker, a union volunteer or a family member dictates with Flow on the worker's behalf; the worker hears the read-back in his language and says "haan" or corrects it.
+**Assisted mode, if a judge asks "what if the worker cannot use the phone?":** an NGO field worker, a union volunteer or a family member speaks or types on the worker's behalf; the worker hears the read-back in his language and says "haan" or corrects it.
 
 **If something stalls:** open `/?mode=scripted` (built-in rules, no LLM, browser voice) and click हिन्दी or English; it plays the compound case to ₹5,500. Say: "This is the same app on the built-in rules, no LLM." If Sarvam has no credits, the browser voice speaks instead; nothing else changes.

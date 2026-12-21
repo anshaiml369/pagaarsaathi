@@ -30,7 +30,7 @@ def test_demo_flow():
 
 
 def test_wispr_style_text():
-    # Wispr Flow may write digits, rupee signs or Devanagari instead of words
+    # speech-to-text or typing may write digits, rupee signs or Devanagari instead of words
     s, _ = run(["paise nahi mile", "6 din", "₹700 roz", "500 rupaye", "3,000", "हाँ"])
     assert s["case"]["outstanding"] == 700
 

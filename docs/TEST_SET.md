@@ -17,7 +17,7 @@ The brief asked for 25 scenarios *and* at least two per category. With 16 catego
  "notes": "Bundle plus tenure and hospital context."}
 ```
 
-`turns` are the worker's lines, in order, exactly as Wispr Flow would type them. The worker does not adapt to what the agent asks; the lines are a fixed script.
+`turns` are the worker's lines, in order, exactly as they arrive as text (a mic transcript or typing). The worker does not adapt to what the agent asks; the lines are a fixed script.
 
 ## Categories
 
@@ -32,8 +32,8 @@ The brief asked for 25 scenarios *and* at least two per category. With 16 catego
 | G contradiction | G1, G2 | 6 days corrected to 5 (at the read-back, and mid-flow) | Wrong days means a wrong claim |
 | H zero owed | H1, H2 | Fully paid ("poora paisa mil gaya") | It must say ₹0 and not invent a debt |
 | I loan vs advance | I1, I2 | A manager's loan cut from wages (counts as advance) vs a friend's loan (doesn't) | The most common real ambiguity |
-| J Hindi words | J1, J2 | Roman and Devanagari number words | How Wispr Flow writes Hindi |
-| K digits | K1, K2 | Digits, ₹, comma thousands, a bare "0" | Also how Wispr Flow writes numbers |
+| J Hindi words | J1, J2 | Roman and Devanagari number words | How speech-to-text and typing write Hindi |
+| K digits | K1, K2 | Digits, ₹, comma thousands, a bare "0" | Also how speech-to-text and typing write numbers |
 | L code-mix | L1, L2 | "I worked 6 days, rate 700", "got 5000 so far" | Hinglish with English phrasing |
 | M long multi-fact | M1, M2 | One long, natural sentence with everything in it | Bundling in real speech |
 | N skip ahead | N1, N2 | The rate or payments given before they were asked for | A fixed question order breaks here |

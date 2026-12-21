@@ -2,17 +2,17 @@
 
 ## 1. What it is, and what it is not
 
-**PagarSaathi is a voice conversation, built on Wispr Flow, that helps a daily-wage worker rebuild from memory what they are still owed, and turns it into a sealed case and a message to send.**
+**PagarSaathi is a voice conversation that helps a daily-wage worker rebuild from memory what they are still owed, and turns it into a sealed case and a message to send.**
 
 What it is not:
 - a payments app (it never moves money);
 - a contractor or payroll app;
 - a legal service;
-- a speech-to-text engine (Wispr Flow does that on the device).
+- a speech-to-text engine (Sarvam Saaras v4 does that).
 
 ## 2. The one demo path
 
-This is the live A1 run from [EVALUATION.md](../EVALUATION.md), on the LLM path. The worker speaks each line with Wispr Flow.
+This is the live A1 run from [EVALUATION.md](../EVALUATION.md), on the LLM path. The worker speaks each line into the mic.
 
 | Worker | Agent |
 |---|---|

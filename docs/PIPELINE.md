@@ -6,10 +6,10 @@ This page is written from the code (`app.py`, `agent_llm.py`, `conversation.py`,
 
 | Mode | Source |
 |---|---|
-| All modes | **Wispr Flow**, OS-level dictation on the worker's device (Mac: double-tap Fn; iPhone: the Wispr Flow keyboard). The words land in the answer box as text. |
+| `/` | **The mic button** ("बोलिए / Speak"): Sarvam Saaras v4 turns the recording into text. Under it, the text box ("या टाइप करें / Or type") takes typing. |
 | `?mode=scripted` | `static/app.js` types each line of `SCRIPT` into the box and presses Continue. |
 
-**Two ways in.** The "Bolo" button records in the page and sends the audio to `POST /voice`, where Sarvam Saaras v4 (`providers.py`) turns it into text; the worker badge reads `Spoken · Sarvam Saaras`. Wispr Flow dictation and typing send text to `POST /turn`; the page cannot tell them apart, so that badge reads `Wispr Flow / typed`.
+**Two ways in.** The "Bolo" button records in the page and sends the audio to `POST /voice`, where Sarvam Saaras v4 (`providers.py`) turns it into text; the worker badge reads `via mic`. Typing sends text to `POST /turn`, and that badge reads `via typed`.
 
 ## The agent's text
 
