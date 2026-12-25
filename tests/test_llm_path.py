@@ -134,7 +134,7 @@ def test_off_topic_answer_then_back_to_hisaab():
     s = started()
     s["state"] = c.ASK_RATE
     s["facts"] = {"days": 6}
-    r = c.step_policy(s, "aap kaun ho?", decided("handle_off_topic", "Main PagarSaathi hoon, aapka hisaab nikalta hoon.",
+    r = c.step_policy(s, "aap kaun ho?", decided("handle_off_topic", "Main PagaarSaathi hoon, aapka hisaab nikalta hoon.",
                                                  target="rate"))
     assert r["agent_text"].endswith(c.STATES[c.ASK_RATE]["question_hi"][0]) and r["state"] == c.ASK_RATE
 

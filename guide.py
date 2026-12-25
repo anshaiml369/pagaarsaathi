@@ -6,13 +6,13 @@ import verify
 
 WORDS = {
     "hi": {"said": "छह दिन काम किया, रोज़ 700", "sealed": "रिकॉर्ड पक्का", "scan": "स्कैन करके देखो",
-           "tap": "माइक दबाइए और बोलिए", "skip": "छोड़ें", "start": "शुरू करें", "label": "PagarSaathi कैसे काम करता है"},
+           "tap": "माइक दबाइए और बोलिए", "skip": "छोड़ें", "start": "शुरू करें", "label": "PagaarSaathi कैसे काम करता है"},
     "en": {"said": "Worked six days, 700 a day", "sealed": "Record sealed", "scan": "Scan to check",
-           "tap": "Tap the mic and speak", "skip": "Skip", "start": "Start", "label": "How PagarSaathi works"},
+           "tap": "Tap the mic and speak", "skip": "Skip", "start": "Start", "label": "How PagaarSaathi works"},
     "mr": {"said": "सहा दिवस काम केलं, रोज 700", "sealed": "रेकॉर्ड पक्का", "scan": "स्कॅन करून बघा",
-           "tap": "माइक दाबा आणि बोला", "skip": "वगळा", "start": "सुरू करा", "label": "PagarSaathi कसं काम करतं"},
+           "tap": "माइक दाबा आणि बोला", "skip": "वगळा", "start": "सुरू करा", "label": "PagaarSaathi कसं काम करतं"},
     "gu": {"said": "છ દિવસ કામ કર્યું, રોજ 700", "sealed": "રેકોર્ડ પાક્કો", "scan": "સ્કેન કરીને જુઓ",
-           "tap": "માઇક દબાવો અને બોલો", "skip": "છોડો", "start": "શરૂ કરો", "label": "PagarSaathi કેવી રીતે કામ કરે છે"},
+           "tap": "માઇક દબાવો અને બોલો", "skip": "છોડો", "start": "શરૂ કરો", "label": "PagaarSaathi કેવી રીતે કામ કરે છે"},
 }
 CITE = "Code on Wages 2019 §14"
 

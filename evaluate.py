@@ -1,4 +1,4 @@
-"""Evaluate PagarSaathi's conversation logic on the held-out test set (test_cases.json).
+"""Evaluate PagaarSaathi's conversation logic on the held-out test set (test_cases.json).
 
     python3 evaluate.py v1 v2 v3-fallback v3        # v3 needs OPENAI_API_KEY or OPENROUTER_API_KEY
     python3 evaluate.py all

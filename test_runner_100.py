@@ -373,7 +373,7 @@ def analyse(fixes):
     # 4 external questions
     out += ["## 4. Side questions (D and E)", "",
             "Each reply to the side question is classed as **answered** (it carries an answer), **refused** (it says what "
-            "PagarSaathi is for and returns to the task) or **blended** (it ignores the question and carries on, or reads it "
+            "PagaarSaathi is for and returns to the task) or **blended** (it ignores the question and carries on, or reads it "
             "as wage data).", "", "| Case | Question | Should | Rules path | LLM sample |", "|---|---|---|---|---|"]
     lmap = {r["id"]: r for r in live}
     for r in rules:

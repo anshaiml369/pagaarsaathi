@@ -1,4 +1,4 @@
-"""The CA / union view (/compliance): a demo of the checking side of PagarSaathi.
+"""The CA / union view (/compliance): a demo of the checking side of PagaarSaathi.
 
 The sign-in is for the demo only: its password is in the README. So the page must never show a worker's case to whoever
 signs in. It lists two kinds of case: samples made here, and cases saved in this same browser (the owner cookie), as

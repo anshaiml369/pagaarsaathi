@@ -144,7 +144,7 @@ def test_the_pdf_has_a_font_for_each_script(code, font):
     import html as H
     shown = H.unescape(re.sub(r"<[^>]+>", "", html)).replace("\u2009", "")      # a thin space where a word changes font
     assert f'name="{font}"' in html and 'name="NotoSansPlain"' in html and shown == line.replace("\u200c", "").replace("\u200d", "")
-    assert "PagarSaathi" in html and "5,498" in html
+    assert "PagaarSaathi" in html and "5,498" in html
 
 
 def test_the_picker_offers_nine_with_native_names(cl):

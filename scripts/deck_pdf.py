@@ -17,7 +17,7 @@ section{position:relative;width:338.7mm;height:190.5mm;padding:16mm 20mm 18mm 26
   background:linear-gradient(180deg,#fbf8f1 0,#fff 55%)}
 section:last-child{page-break-after:auto}
 section:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9mm;background:#1f7a4d}
-section:after{content:"PagarSaathi · Bolo, hisaab pao";position:absolute;right:20mm;bottom:8mm;font-size:14px;color:#7a837f;letter-spacing:.04em}
+section:after{content:"PagaarSaathi · Bolo, hisaab pao";position:absolute;right:20mm;bottom:8mm;font-size:14px;color:#7a837f;letter-spacing:.04em}
 section:first-child{background:#123d2a;color:#f4efe2}
 section:first-child:before{background:#e9a23b}
 section:first-child h2{color:#e9a23b;border:none}
@@ -93,7 +93,7 @@ def main():
     parts = [p.strip() for p in src.split("\n---\n")]
     parts = [re.sub(r"^# .*\n", "", p, count=1).strip() if p.startswith("# ") else p for p in parts]
     body = "".join(f"<section>{block(p)}</section>" for p in parts if p)
-    page = (f'<!doctype html><html><head><meta charset="utf-8"><title>PagarSaathi pitch deck</title>'
+    page = (f'<!doctype html><html><head><meta charset="utf-8"><title>PagaarSaathi pitch deck</title>'
             f"<style>{CSS}</style></head><body>{body}</body></html>")
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(page)

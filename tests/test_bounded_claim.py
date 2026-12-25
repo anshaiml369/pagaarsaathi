@@ -48,5 +48,5 @@ def test_a_rate_no_wage_can_have_is_refused_not_calculated():
 
 def test_the_band_is_labelled_unverified_and_the_pack_line_is_verbatim():
     assert bound.band()["status"] == "UNVERIFIED" and bound.band()["source_url"] is None
-    assert bound.PACK_LINE == ("PagarSaathi bounds and routes. It does not decide whether the worker is telling the truth. "
+    assert bound.PACK_LINE == ("PagaarSaathi bounds and routes. It does not decide whether the worker is telling the truth. "
                                "The reviewer decides.")

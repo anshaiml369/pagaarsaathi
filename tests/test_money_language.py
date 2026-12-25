@@ -73,6 +73,6 @@ def test_an_english_session_speaks_exactly_what_it_shows(monkeypatch):
     for text in ENGLISH_A1:
         seen.append(cl.post("/turn", json={"session_id": sid, "text": text}).get_json())
     for r in seen:
-        assert r["voice_lang"] == "en-mix" and r["speak_text"] == r["agent_text"].replace("\xa0", "").replace("PagarSaathi", "Pagaar Saathi"), r["agent_text"]   # only textsep's no-break space, and the name spoken as two words, "Pagaar" so the English voice says it right
+        assert r["voice_lang"] == "en-mix" and r["speak_text"] == r["agent_text"].replace("\xa0", "").replace("PagaarSaathi", "Pagaar Saathi"), r["agent_text"]   # only textsep's no-break space, and the name spoken as two words, "Pagaar" so the English voice says it right
         assert not has(r["speak_text"], DEV) and not has(r["speak_text"], GU), r["speak_text"]
     assert "700 rupees" in seen[-1]["agent_text"]

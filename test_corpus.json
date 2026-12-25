@@ -1520,7 +1520,7 @@
   },
   "expected_outstanding": 1200,
   "must_contain_in_agent": [
-   "PagarSaathi"
+   "PagaarSaathi"
   ],
   "must_not_repeat": true,
   "must_pass_hard": false,

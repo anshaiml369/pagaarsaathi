@@ -96,7 +96,7 @@ def test_the_two_calendar_files(cl):
         assert r.headers["Content-Type"].count("charset") == 1
         ev = Calendar.from_ical(r.data).walk("VEVENT")[0]
         assert ev.decoded("dtstart") == reminders.today() + timedelta(days=days)
-        assert str(ev["summary"]) == f"PagarSaathi {ref}" and "1800-833-9020" in str(ev["description"])
+        assert str(ev["summary"]) == f"PagaarSaathi {ref}" and "1800-833-9020" in str(ev["description"])
     assert "assumed" in str(Calendar.from_ical(cl.get(f"/ladder/{ref}/3.ics").data).walk("VEVENT")[0]["description"])
 
 
@@ -119,7 +119,7 @@ def test_still_not_paid_before_stage_two_is_not_stage_three(cl):
     assert r["state"] != "STAGE_THREE_OFFERED" and not r.get("ladder")
 
 
-LATIN_OK = re.compile(r"PagarSaathi|WhatsApp|PDF|YUVA|Code on Wages 2019|https?://\S+|tel:\S+|PS-\d{4}-\d{4}|§")
+LATIN_OK = re.compile(r"PagaarSaathi|WhatsApp|PDF|YUVA|Code on Wages 2019|https?://\S+|tel:\S+|PS-\d{4}-\d{4}|§")
 
 
 def test_no_english_in_the_hindi_ladder(cl):

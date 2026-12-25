@@ -1,4 +1,4 @@
-"""Optional LLM dialogue policy for PagarSaathi.
+"""Optional LLM dialogue policy for PagaarSaathi.
 
 With OPENAI_API_KEY (or OPENROUTER_API_KEY) set, an LLM decides each next move of the conversation:
 it reads the frame (known numbers, notes the worker volunteered, what is still open, the last

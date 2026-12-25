@@ -21,7 +21,7 @@ STT_URL = "https://api.sarvam.ai/speech-to-text"
 STT_MODEL = "saaras:v4"           # docs.sarvam.ai, speech-to-text/transcribe (read 2026-12-04)
 MAX_AUDIO_S = 30                  # the REST endpoint takes at most 30 seconds; the page stops at 28
 # Words a wage conversation turns on; Saaras v4 takes up to 50 hints.
-KEYTERMS = ["एडवांस", "ओवरटाइम", "ठेकेदार", "मज़दूरी", "दिहाड़ी", "रुपये", "advance", "overtime", "PagarSaathi"]
+KEYTERMS = ["एडवांस", "ओवरटाइम", "ठेकेदार", "मज़दूरी", "दिहाड़ी", "रुपये", "advance", "overtime", "PagaarSaathi"]
 _PLACEHOLDERS = {"", "your_key_here"}
 
 

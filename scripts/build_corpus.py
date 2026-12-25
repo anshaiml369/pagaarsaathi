@@ -175,7 +175,7 @@ case("E1", E, ["paise nahi mile", "pichhle hafte hospital mein tha, 6 din kaam k
 case("E2", E, ["thekedar dhamki deta hai", "6 din", "700 roz", "nahi", "3000"],
      6, 700, 0, 3000, must=["Dara mat"], notes="Threat.")
 case("E3", E, ["tum kaun ho", "6 din", "700 roz", "nahi", "3000"],
-     6, 700, 0, 3000, must=["PagarSaathi"], notes="Identity question.")
+     6, 700, 0, 3000, must=["PagaarSaathi"], notes="Identity question.")
 case("E4", E, ["yeh free hai kya", "8 din", "600 roz", "nahi", "2000"],
      8, 600, 0, 2000, must=["free"], notes="Cost question.")
 case("E5", E, ["mera data safe hai?", "10 din", "500 roz", "nahi", "3000"],

@@ -126,7 +126,7 @@ def escalation_draft(case, case_hash, followup_log=(), sent_at=None):
         "",
         "Kripya baaki mazdoori dilwane ki kripa karein.",
         f"Case hash (sha256): {case_hash}",
-        "(PagarSaathi se banaya gaya hisaab. Hash se pata chalta hai ki case badla gaya ya nahi.)",
+        "(PagaarSaathi se banaya gaya hisaab. Hash se pata chalta hai ki case badla gaya ya nahi.)",
         "",
         f"SAMADHAN portal: {SAMADHAN_URL}",
         f"India Labourline: {LABOURLINE}",
@@ -146,7 +146,7 @@ def share_text(row):
     """One page for a union or legal-aid volunteer: case, hash, calculation, transcript, follow-ups,
     escalation draft. `row` is database.get_case() output."""
     record = json.loads(row["case_json"]) if row.get("case_json") else {}
-    out = [f"PagarSaathi case #{row['id']}", f"Case hash (sha256): {row.get('case_hash') or '-'}",
+    out = [f"PagaarSaathi case #{row['id']}", f"Case hash (sha256): {row.get('case_hash') or '-'}",
            f"Bana: {row['created_at']}", f"Bheja gaya: {row.get('sent_at') or 'abhi nahi'}", "",
            "HISAAB",
            f"{row['days']} din × {format_inr(row['rate'])}; advance {format_inr(row['advance'])}; "
@@ -161,7 +161,7 @@ def share_text(row):
     out.append("BAATCHEET")
     for t in record.get("transcript", []):
         if t.get("agent"):
-            out.append(f"[{(t.get('at') or '')[11:19]}] PagarSaathi: {t['agent']}")
+            out.append(f"[{(t.get('at') or '')[11:19]}] PagaarSaathi: {t['agent']}")
         if t.get("worker"):
             out.append(f"[{(t.get('at') or '')[11:19]}] Mazdoor: {t['worker']}")
     if row["followup_log"]:

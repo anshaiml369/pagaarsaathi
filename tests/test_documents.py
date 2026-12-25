@@ -105,7 +105,7 @@ def test_manager_ne_kal_dega_gives_a_calendar_file_for_tomorrow(cl):
     lines = unfold(f.data)
     assert f.headers["Content-Type"] == "text/calendar; charset=utf-8" and lines[0] == "BEGIN:VCALENDAR" and lines[-2] == "END:VCALENDAR"
     assert f"DTSTART;VALUE=DATE:{tomorrow:%Y%m%d}" in lines and f"DTEND;VALUE=DATE:{tomorrow + timedelta(days=1):%Y%m%d}" in lines
-    assert f"SUMMARY:PagarSaathi {ref}" in lines and any(x.startswith("UID:") for x in lines) and any(x.startswith("DTSTAMP:") for x in lines)
+    assert f"SUMMARY:PagaarSaathi {ref}" in lines and any(x.startswith("UID:") for x in lines) and any(x.startswith("DTSTAMP:") for x in lines)
     assert database.get_case(sid)["commitment_date"] == tomorrow.isoformat()
     assert 'id="calendar"' in cl.get(f"/case/{ref}").get_data(as_text=True)
 
@@ -141,7 +141,7 @@ def test_portfolio_is_a_pdf_for_the_browser_that_saved_the_case(cl, monkeypatch)
     assert r.status_code == 200 and r.data.startswith(b"%PDF-") and ref in r.headers["Content-Disposition"]
     title, parts, _ = seen[0]
     text = json.dumps(parts, ensure_ascii=False)
-    assert title == "PagarSaathi case record" and parts[0] == ("qr", f"https://pagarsaathi.up.railway.app/verify/{ref}?k={row['case_hash'][:12]}") \
+    assert title == "PagaarSaathi case record" and parts[0] == ("qr", f"https://pagarsaathi.up.railway.app/verify/{ref}?k={row['case_hash'][:12]}") \
         and parts[1][1] == f"Case ID: {ref}" and parts[2][1] == f"Case hash (SHA-256): {row['case_hash']}"
     for want in ("₹1,200", "roz 700", "Code on Wages 2019, Section 17", "Case saved", "WhatsApp message prepared", "1800-833-9020"):
         assert want in text, want

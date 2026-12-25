@@ -1,4 +1,4 @@
-"""BUG 1: WhatsApp returns to its chat list after Send, so PagarSaathi (a) copies the message before opening
+"""BUG 1: WhatsApp returns to its chat list after Send, so PagaarSaathi (a) copies the message before opening
 WhatsApp, (b) asks "did you send it?" when the worker comes back to the tab, in the session language, and
 (c) "Yes, sent" calls /mark-sent, which returns the time and the case reference shown on the card.
 The browser half (clipboard, tab return, rendered bar) is checked by scripts/check_wa_confirm.py."""

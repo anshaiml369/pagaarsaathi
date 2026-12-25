@@ -1,4 +1,4 @@
-// PagarSaathi front end.
+// PagaarSaathi front end.
 // Voice IN: one big button. Tap, speak, then tap again or stay quiet for 2 seconds; the recording goes to
 // POST /voice, which turns it into text and answers. Under the button is a text box for typing.
 // Typing also lives at /?mode=text, and /?mode=scripted is the demo that types for itself.
@@ -12,7 +12,7 @@
   const voiceMode = !scripted && !textMode;
   document.body.classList.toggle('voice', voiceMode);
   const debug = params.get('debug') === '1';
-  const dlog = (...a) => { if (debug) console.log('[PagarSaathi]', new Date().toISOString().slice(11, 23), ...a); };
+  const dlog = (...a) => { if (debug) console.log('[PagaarSaathi]', new Date().toISOString().slice(11, 23), ...a); };
 
   // The demo conversation: what the worker says at each turn.
   // Keep in sync with scripts/make_demo_audio.py. The compound case: one full week at a weekly wage, overtime,

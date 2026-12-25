@@ -185,12 +185,12 @@ def page_lines(case, lang):
 
 MESSAGE = {
     "en-mix": ("Hello{n},", "I need an advance of {a} for {r}. Please help as soon as you can.",
-               "(Request made with PagarSaathi)", "Case ID (sha256): {h}"),
-    "hi": ("नमस्ते{n},", "मुझे {r} के लिए {a} एडवांस चाहिए। कृपया जल्दी मदद कीजिए।", "(PagarSaathi से अनुरोध)",
+               "(Request made with PagaarSaathi)", "Case ID (sha256): {h}"),
+    "hi": ("नमस्ते{n},", "मुझे {r} के लिए {a} एडवांस चाहिए। कृपया जल्दी मदद कीजिए।", "(PagaarSaathi से अनुरोध)",
            "केस आईडी: {h}"),
-    "mr": ("नमस्कार{n},", "मला {r} साठी {a} ॲडव्हान्स हवा आहे. कृपया लवकर मदत करा.", "(PagarSaathi ने केलेली विनंती)",
+    "mr": ("नमस्कार{n},", "मला {r} साठी {a} ॲडव्हान्स हवा आहे. कृपया लवकर मदत करा.", "(PagaarSaathi ने केलेली विनंती)",
            "केस आयडी: {h}"),
-    "gu": ("નમસ્તે{n},", "મારે {r} માટે {a} એડવાન્સ જોઈએ છે. કૃપા કરી જલદી મદદ કરો.", "(PagarSaathi થી વિનંતી)",
+    "gu": ("નમસ્તે{n},", "મારે {r} માટે {a} એડવાન્સ જોઈએ છે. કૃપા કરી જલદી મદદ કરો.", "(PagaarSaathi થી વિનંતી)",
            "કેસ આઈડી: {h}"),
 }
 

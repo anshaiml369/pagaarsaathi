@@ -1,4 +1,4 @@
-"""Round 3, Phase 3: evaluation requests (X-PagarSaathi-Eval: <EVAL_TOKEN>) never call Sarvam, so a regression
+"""Round 3, Phase 3: evaluation requests (X-PagaarSaathi-Eval: <EVAL_TOKEN>) never call Sarvam, so a regression
 run spends no voice credits. A wrong or missing token changes nothing."""
 import pytest
 
@@ -28,12 +28,12 @@ def turns(cl, headers):
 
 
 def test_with_the_eval_header_no_voice_is_made(cl):
-    out = turns(cl, {"X-PagarSaathi-Eval": "test-eval-token"})
+    out = turns(cl, {"X-PagaarSaathi-Eval": "test-eval-token"})
     assert all(r.get("agent_audio_url") is None for r in out) and cl.calls == []
     assert out[-1]["cost_estimate"]["tts_chars"] == 0
 
 
-@pytest.mark.parametrize("headers", [{}, {"X-PagarSaathi-Eval": "wrong"}])
+@pytest.mark.parametrize("headers", [{}, {"X-PagaarSaathi-Eval": "wrong"}])
 def test_without_the_right_token_the_voice_is_made(cl, headers):
     out = turns(cl, headers)
     assert any(r.get("agent_audio_url") for r in out) and cl.calls

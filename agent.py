@@ -1,4 +1,4 @@
-"""PagarSaathi's tool-using agent (Phase 67).
+"""PagaarSaathi's tool-using agent (Phase 67).
 
 Each worker message runs a bounded loop: the LLM reads the conversation and its working memory,
 decides what the worker meant and what to do, and acts only through registered tools. It chooses
@@ -70,7 +70,7 @@ GLOSSARY = {
     "outstanding": "What is still owed: total earned minus everything already received (advance and payments).",
     "helpline": "India Labourline, a national helpline for informal workers' wage complaints, run by Working Peoples' "
                 "Charter with Aajeevika Bureau (not a government line): 1800-833-9020 (toll-free).",
-    "identity": "PagarSaathi is a student project built for the Scaler India Runs on Voice hackathon. It is not a government "
+    "identity": "PagaarSaathi is a student project built for the Scaler India Runs on Voice hackathon. It is not a government "
                 "app and not run by the employer.",
     "minimum wage": "Minimum wages are fixed by each state and depend on the kind of work and the skill level. Never "
                     "state a rupee figure; India Labourline 1800-833-9020 (toll-free) can tell the worker the rate.",
@@ -427,7 +427,7 @@ REGISTRY = {
                                 "Python then says the emergency line. Never for a past injury in a wage story."},
                      "fixed_answer": {"type": "string", "enum": ["none", *FIXED], "description":
                                       "Python says the checked line and the pending question, so your reply is not used. "
-                                      "identity: ONLY about this app itself (who built or owns PagarSaathi, is it government). "
+                                      "identity: ONLY about this app itself (who built or owns PagaarSaathi, is it government). "
                                       "minimum_wage: the legal minimum pay. labour_question: any other question about labour "
                                       "law, rights, officials (labour commissioner), cuts, overtime law or where to complain. "
                                       "upset: an insult or dismissal aimed at you. family_ill: someone in the family is ill. "
@@ -754,7 +754,7 @@ def _check_reply(session, text, args, last=False):
             name = {"hi": "Hindi, in Devanagari script", "mr": "Marathi", "gu": "Gujarati",
                     "en-mix": "English"}[held]
             return {"ok": False, "lock": True,
-                    "error": f"reply only in {name}; only PagarSaathi, WhatsApp and numbers may stay in Latin "
+                    "error": f"reply only in {name}; only PagaarSaathi, WhatsApp and numbers may stay in Latin "
                              "letters. Your facts are recorded: call respond again now with the same content "
                              f"in {name}, no other tool"}
     d_now = derive.derive_ledger(session.get("ledger"))

@@ -1,15 +1,15 @@
-# PagarSaathi
+# PagaarSaathi
 
 Note: files in this repo name tags, not commit hashes. The `v2.1-submission` tag points at the code submission; main may be one documentation commit ahead, and the code is identical.
 
-**Bolo, hisaab pao.** PagarSaathi works out how much a daily-wage worker is still owed, and helps them ask for it.
+**Bolo, hisaab pao.** PagaarSaathi works out how much a daily-wage worker is still owed, and helps them ask for it.
 
 - **Who it is for:** daily-wage workers (construction, loading, domestic and farm work) whose rate was agreed by word of mouth and never written down.
 - **Voice:** the worker (or a helper) taps the mic and speaks, or types in the box under it, in one of nine languages; the agent answers by voice in the same language.
 - **The rule:** the LLM only tags what the worker said; Python does every sum, so the amount owed is never a guess.
 - **Then:** the case is sealed with a sha256 hash, and the worker picks any of three actions: a WhatsApp payment request, a complaint draft for the labour office, or saving the case.
 
-What PagarSaathi does not claim is in [`LIMITATIONS.md`](LIMITATIONS.md).
+What PagaarSaathi does not claim is in [`LIMITATIONS.md`](LIMITATIONS.md).
 
 > **Live link (optional bonus):** https://pagarsaathi.up.railway.app — deployed from `main`. If it is ever unreachable, `docker compose up` reproduces the same app locally.
 >
@@ -89,7 +89,7 @@ The worker taps the mic and speaks. The app receives text. Speech-to-text is Sar
 ### A real conversation (LLM path)
 
 ```
-Agent:  Namaste, main PagarSaathi hoon. Bataiye, paise ko lekar kya pareshani hai?
+Agent:  Namaste, main PagaarSaathi hoon. Bataiye, paise ko lekar kya pareshani hai?
 Worker: Bhai thekedar ne poore paise nahi diye, kya karun?
 Agent:  Chinta mat kijiye, main aapki madad karunga. Kitne din kaam kiya tha aapne?
 Worker: Monday se Saturday tak kaam kiya
@@ -123,7 +123,7 @@ There is no fixed question order. Each turn the LLM gets the **frame** (the four
 | `follow_up` | "pichhle mahine ka baaki hai" | "Samajh gaya, pichhle mahine ka paisa baaki hai. Us mahine mein kitne din kaam kiya tha?" |
 | `clarify` | "manager se 2000 ka loan liya tha" | "Samajh gaya. Kya woh 2000 rupaye aapki mazdoori mein se kaate gaye hain?" |
 | `acknowledge_context` | "maine wahan 3 saal kaam kiya" | "Teen saal ka saath hai. Jis time ka paisa baaki hai, jaise pichhla hafta ya mahina, usme kitne din kaam kiya?" |
-| `handle_off_topic` | "aap kaun ho waise?" | "Main PagarSaathi hoon, aapki madad ke liye. Ab bataye, aapko ab tak kitna payment mila hai?" |
+| `handle_off_topic` | "aap kaun ho waise?" | "Main PagaarSaathi hoon, aapki madad ke liye. Ab bataye, aapko ab tak kitna payment mila hai?" |
 | `rephrase` | "samjha nahi" | "Main aapki madad karna chahta hoon. Aapne kitne din kaam kiya tha? Sirf din ka number batayein, jaise 6 din." |
 | `conclude` | "teen hazaar" (the last number) | "Aapko ab tak 3000 rupaye aur mile hain." + Python's read-back: "Confirm karta hoon: chhe din, saat sau roz, paanch sau advance, teen hazaar paid. Sahi hai?" |
 
@@ -179,7 +179,7 @@ A finished case is a **tamper-evident record** that a union volunteer or a labou
 - **Share with a union or legal aid.** `GET /case/<id>/share` is one printable page (Print → PDF) with the case, the hash, the calculation, the transcript, follow-ups and the draft, plus a copy button.
 
 ## Field test
-Eight testers across three sites — Kabutar Khana, Dadar West (4); Shivaji Park, Kalyan (2); near Universal University village, Karjat (2) — tested PagarSaathi in December 2026. The testers were contract workers under contractors and domestic staff from the college, not students. Every conversation was recorded on video with verbal consent. The videos and photos are on the founder's device and are not in this repository. The field log, docs/FIELD_TEST_LOG.md, indexes each recording by site and file name. Names and exact times were not recorded; the videos are the primary evidence.
+Eight testers across three sites — Kabutar Khana, Dadar West (4); Shivaji Park, Kalyan (2); near Universal University village, Karjat (2) — tested PagaarSaathi in December 2026. The testers were contract workers under contractors and domestic staff from the college, not students. Every conversation was recorded on video with verbal consent. The videos and photos are on the founder's device and are not in this repository. The field log, docs/FIELD_TEST_LOG.md, indexes each recording by site and file name. Names and exact times were not recorded; the videos are the primary evidence.
 
 - No result from the videos is claimed until it is written into the log.
 - What is in this repo: the code, the tests, the written corpora, the field log. What is not in this repo: the recordings, the worker names, the phone numbers, any face or voice of a worker.
@@ -189,7 +189,7 @@ Eight testers across three sites — Kabutar Khana, Dadar West (4); Shivaji Park
 
 - **Unfinished conversations:** the numbers heard so far (no transcript, no hash) are kept as a draft for 7 days, shown only in the same browser, and removed when the case is confirmed or deleted.
 - **Local SQLite only.** Finished cases are in one SQLite file on the server (`pagarsaathi.db`). There are no accounts, no analytics, no tracking scripts and no third-party logging of cases.
-- **Outside calls, only with keys:** the worker's recording goes to Sarvam to be turned into text (PagarSaathi does not keep it, only its hash), the text goes to the LLM provider (OpenAI or OpenRouter) to decide the next line, and the agent's line goes to Sarvam to be spoken. The scripted demo sends no case data anywhere. The page itself loads two fonts from Google Fonts and the Motion animation library from jsDelivr; if either fails, it falls back to system fonts and no animation and still works.
+- **Outside calls, only with keys:** the worker's recording goes to Sarvam to be turned into text (PagaarSaathi does not keep it, only its hash), the text goes to the LLM provider (OpenAI or OpenRouter) to decide the next line, and the agent's line goes to Sarvam to be spoken. The scripted demo sends no case data anywhere. The page itself loads two fonts from Google Fonts and the Motion animation library from jsDelivr; if either fails, it falls back to system fonts and no animation and still works.
 - **The worker can delete the case.** Say "mera case delete karo" (or tap "Case delete"). The agent asks "Pakka case delete karun? Yeh wapas nahi aayega." and deletes only after a spoken "haan". The row is removed from SQLite (a hard `DELETE`, not a flag).
 - On Railway the SQLite file lives on the service's disk. A redeploy without a volume starts a new file.
 
@@ -346,7 +346,7 @@ The **Hugging Face Inference API** is a documented alternative LLM provider: any
 ## Known limits
 
 - **WhatsApp popup verification is by human click in production; the automated test records popup_blocked_by_automation when the browser blocks it.**
-- **WhatsApp does not return to the conversation after send; it returns to the chat list.** PagarSaathi confirms the send with a one-tap prompt when the worker returns to the tab, and copies the message to the clipboard so it can be pasted if the deep link is blocked.
+- **WhatsApp does not return to the conversation after send; it returns to the chat list.** PagaarSaathi confirms the send with a one-tap prompt when the worker returns to the tab, and copies the message to the clipboard so it can be pasted if the deep link is blocked.
 - **Numbers are formatted in the session language** (`i18n.format_money`) and read by that language's voice. Mixed-language number strings are a bug.
 - **Monthly wage mode.** A full month is the monthly pay itself (no rounding drift). A stated day count in a month is `round(monthly pay ÷ agreed working days × days worked)` (`wage_math.calculate_monthly`); the agreed working days default to 26 only when the worker does not say them, and the read-back says so.
 - **It calculates; it does not enforce.** The message is sent by the worker, if they choose to.
@@ -369,7 +369,7 @@ MIT. See [LICENSE](LICENSE). The field-test recordings and worker data are not i
 | `audit.py` | Canonical case JSON, sha256 seal and verify, follow-up dates, escalation draft, share text |
 | `language.py`, `i18n.py` | Language detection; the translated fixed lines |
 | `languages.py`, `verify_languages.py`, `generate_lang_line.py`, `language_status.json` | The 11 Sarvam languages and their speakers; the live voice check; the generated language sentence |
-| `LIMITATIONS.md` | What PagarSaathi does not claim |
+| `LIMITATIONS.md` | What PagaarSaathi does not claim |
 | `conversation.py` | The frame and states, the built-in Hinglish reader, and the guarded LLM policy turn (`step_policy`) |
 | `agent_llm.py`, `prompts/policy.txt` | The optional LLM dialogue policy: chooses the next move and writes the line |
 | `docs/PIPELINE.md` | Exactly where each line's text and voice come from, in each mode |

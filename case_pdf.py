@@ -18,7 +18,7 @@ _SCRIPT_FONTS = (("MuktaVaani", "\u0A80", "\u0AFF"), ("Mukta", "\u0900", "\u097F
                  ("NotoSansGurmukhi", "\u0A00", "\u0A7F"), ("NotoSansTamil", "\u0B80", "\u0BFF"), ("NotoSansTelugu", "\u0C00", "\u0C7F"),
                  ("NotoSansKannada", "\u0C80", "\u0CFF"))
 # Noto Sans Bengali, Gurmukhi, Tamil, Telugu and Kannada hold only their own script (no Latin letters; Bengali no digits):
-# a line in one of them is set in runs, the script's letters in its font and the rest ("PagarSaathi", "₹5,500") in Noto Sans.
+# a line in one of them is set in runs, the script's letters in its font and the rest ("PagaarSaathi", "₹5,500") in Noto Sans.
 _RUN_FONTS = ("NotoSansBengali", "NotoSansGurmukhi", "NotoSansTamil", "NotoSansTelugu", "NotoSansKannada")
 _SWAP = {"−": "-", "→": "->", "✓": "", "…": "...", "ﬀ": "ff", "\u00a0": " "}       # for a sign a font does not have
 _ready = {}
@@ -63,7 +63,7 @@ def markup(text, bold=False):
 
 def _runs(text, font, bold):
     """A line of Bengali, Gurmukhi, Tamil, Telugu or Kannada with some Latin or digits in it. reportlab shapes each word
-    with one font, so every word gets one font that holds all of it: the script font, or Noto Sans for "PagarSaathi" and
+    with one font, so every word gets one font that holds all of it: the script font, or Noto Sans for "PagaarSaathi" and
     "₹5,000". A word no single font holds ("নমস্কার," — the Bengali font has no comma) is split, with a thin space at
     the join, so no word is ever shaped with two fonts."""
     fonts = _fonts()
@@ -179,7 +179,7 @@ def _build(title, parts, footer):
         canvas.restoreState()
     out = io.BytesIO()
     SimpleDocTemplate(out, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=20 * mm,
-                      title=title, author="PagarSaathi").build(flow, onFirstPage=foot, onLaterPages=foot)
+                      title=title, author="PagaarSaathi").build(flow, onFirstPage=foot, onLaterPages=foot)
     return out.getvalue()
 
 
@@ -230,7 +230,7 @@ def case_record(row, audit_copy=False, audit_pack=False):
     parts.append(("h", "Conversation"))
     for t in v["transcript"]:
         if t.get("agent"):
-            parts.append(("p", f"PagarSaathi: {t['agent']}"))
+            parts.append(("p", f"PagaarSaathi: {t['agent']}"))
         if t.get("worker"):
             parts.append(("b", f"Worker: {t['worker']}"))
             if t.get("audio_sha256"):
@@ -240,7 +240,7 @@ def case_record(row, audit_copy=False, audit_pack=False):
         parts += [("h", "Integrity check"),
                   ("p", ("The stored record matches its hash." if v["verified"] else "WARNING: the stored record does NOT match its hash.") +
                    " It was checked when this file was made. The hash is computed over the sealed record, not over this PDF.")]
-    title = "PagarSaathi audit pack" if audit_pack else "PagarSaathi audit copy" if audit_copy else "PagarSaathi case record"
+    title = "PagaarSaathi audit pack" if audit_pack else "PagaarSaathi audit copy" if audit_copy else "PagaarSaathi case record"
     return _build(title, parts, f"{ref}  ·  {v['hash'][:16]}")
 
 

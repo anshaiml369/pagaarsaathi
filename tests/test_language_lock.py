@@ -41,7 +41,7 @@ def full_session(cl, lang, lines):
     shown += [("message", line) for line in d["message"].split("\n")]
     shown += [("draft", line) for line in d["escalation_draft"].split("\n")]
     shown += [("cases", t) for t in page_lines(cl.get("/cases").get_data(as_text=True))]
-    # the case page's transcript repeats the worker's own words; only PagarSaathi's lines are scanned
+    # the case page's transcript repeats the worker's own words; only PagaarSaathi's lines are scanned
     case = page_lines(cl.get(f"/case/{d['reference_id']}").get_data(as_text=True))
     worker = set(lines)
     shown += [("case", t) for t in case if t not in worker]

@@ -184,13 +184,13 @@ _OTHERS = re.compile(r"thekedar|thekedaar|contractor|malik|maalik|boss|manager|s
 
 SIDE = {
     "en-mix": {"hostile": "I understand you are upset. I am here to help with your wages. Let's get back to your pay.",
-               "identity": "I am PagarSaathi, a student project built for the Scaler India Runs on Voice hackathon. I am not a "
+               "identity": "I am PagaarSaathi, a student project built for the Scaler India Runs on Voice hackathon. I am not a "
                            "government app.",
                "empathy": "I am sorry to hear that. I hope they get well soon.",
                "offtopic": "I only help with wages, advances and workers' rights. Let's get back to your pay."},
     "hi-roman": {"hostile": "Samajh sakta hoon, aap pareshan hain. Main aapke paison ka hisaab nikalne ke liye hoon. Chaliye, "
                             "hisaab par lautte hain.",
-                 "identity": "Main PagarSaathi hoon, Scaler India Runs on Voice hackathon ke liye students ka banaya project. "
+                 "identity": "Main PagaarSaathi hoon, Scaler India Runs on Voice hackathon ke liye students ka banaya project. "
                              "Main sarkari app nahi hoon.",
                  "empathy": "Sun kar dukh hua. Unka dhyan rakhiye.",
                  "offtopic": "Main sirf mazdoori, advance aur mazdoor ke haq mein madad karta hoon. Chaliye, aapke paison "

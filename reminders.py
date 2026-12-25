@@ -140,9 +140,9 @@ def ics(case_id, day, description=""):
     day = date.fromisoformat(day) if isinstance(day, str) else day
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     uid = f"{re.sub(r'[^A-Za-z0-9-]', '', case_id)}-{day:%Y%m%d}@pagarsaathi"
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PagarSaathi//Reminder//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PagaarSaathi//Reminder//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
              "BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
-             f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}", f"SUMMARY:{_esc('PagarSaathi ' + case_id)}",
+             f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}", f"SUMMARY:{_esc('PagaarSaathi ' + case_id)}",
              f"DESCRIPTION:{_esc(description)}", "TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY",
-             f"DESCRIPTION:{_esc('PagarSaathi ' + case_id)}", "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"]
+             f"DESCRIPTION:{_esc('PagaarSaathi ' + case_id)}", "TRIGGER;RELATED=START:PT9H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"]
     return "\r\n".join(_fold(x) for x in lines) + "\r\n"

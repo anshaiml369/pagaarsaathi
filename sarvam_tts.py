@@ -22,7 +22,7 @@ _pool = ThreadPoolExecutor(max_workers=4)
 # Spoken-only spellings for words Bulbul misreads in Roman script (checked by sending the
 # audio back through Saaras). The on-screen text is unchanged.
 PRONOUNCE = {
-    "PagarSaathi": "पगार साथी",
+    "PagaarSaathi": "पगार साथी",
     "WhatsApp": "व्हाट्सऐप",
     "bhejun": "भेजूँ",
     "Thekedar": "ठेकेदार",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PagarSaathi case #{{ row.id }}</title>
+<title>PagaarSaathi case #{{ row.id }}</title>
 <style>
   :root { color-scheme: light; }
   body { font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #111; margin: 0; padding: 16px; }
@@ -21,7 +21,7 @@
 </head>
 <body>
 <main>
-  <h1>PagarSaathi case #{{ row.id }}</h1>
+  <h1>PagaarSaathi case #{{ row.id }}</h1>
   <p class="hash">sha256: {{ row.case_hash or '-' }}</p>
   <p>Hash se pata chalta hai ki case baad mein badla gaya ya nahi. Yeh case ko badalne se rokta nahi.</p>
   <p class="big">Baaki ₹{{ "{:,}".format(row.outstanding) }}</p>

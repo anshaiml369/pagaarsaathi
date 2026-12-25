@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Compliance view · PagarSaathi</title>
+<title>Compliance view · PagaarSaathi</title>
 <meta name="robots" content="noindex">
 {% include "_case_head.html" %}
 <style>
@@ -18,7 +18,7 @@
 </head>
 <body>
 <main class="page wide">
-  <nav class="crumbs"><a href="/">← PagarSaathi</a>{% if view %}<a href="/compliance">All cases</a>{% endif %}</nav>
+  <nav class="crumbs"><a href="/">← PagaarSaathi</a>{% if view %}<a href="/compliance">All cases</a>{% endif %}</nav>
   <h1>{% if view %}{{ view.row.reference_id }}{% else %}Compliance view{% endif %}</h1>
   {% if not signed_in %}
   <p class="meta">For a Chartered Accountant or a union organiser. This is a demo: it shows sample cases and the cases saved in this browser, never another worker's.</p>
@@ -58,7 +58,7 @@
   <section class="case-row" id="escalation"><h2>Escalation (stage {{ stage }})</h2>
     {% for at, what in history %}<p><span class="meta">{{ at }}</span> {{ what }}</p>{% else %}<p>Not escalated.</p>{% endfor %}</section>
   <section class="case-row transcript"><h2>Transcript</h2>
-    {% for t in view.transcript %}{% if t.agent %}<p><b>PagarSaathi:</b> {{ t.agent }}</p>{% endif %}{% if t.worker %}<p><b>Worker:</b> {{ t.worker }}{% if t.input_source %} <span class="meta" data-source="{{ t.input_source }}">({{ src_label(t.input_source, "en-mix") }})</span>{% endif %}</p>{% endif %}{% endfor %}</section>
+    {% for t in view.transcript %}{% if t.agent %}<p><b>PagaarSaathi:</b> {{ t.agent }}</p>{% endif %}{% if t.worker %}<p><b>Worker:</b> {{ t.worker }}{% if t.input_source %} <span class="meta" data-source="{{ t.input_source }}">({{ src_label(t.input_source, "en-mix") }})</span>{% endif %}</p>{% endif %}{% endfor %}</section>
   {% endif %}
 </main>
 </body>

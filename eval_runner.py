@@ -5,7 +5,7 @@ the amount owed AND on how the side question was handled. A regression suite, no
     python3 eval_runner.py --path live --sample 100                               # 10 per side class, live app
 
 rules: the app in-process with every key removed (the same POST /turn). live: the deployed app over HTTP, 5 s
-between turns, 15 s timeout, no resends; it sends `X-PagarSaathi-Eval: $EVAL_TOKEN`, so the app skips the voice
+between turns, 15 s timeout, no resends; it sends `X-PagaarSaathi-Eval: $EVAL_TOKEN`, so the app skips the voice
 (no Sarvam credits are spent). Results: evaluation/results_<path>.json (every transcript) and
 evaluation/pass_rates.json (per wage shape and per side class, merged by path).
 """
@@ -104,7 +104,7 @@ class LiveEval(T.Live):
         if not token:
             raise SystemExit("set EVAL_TOKEN (the Railway variable) so the live run spends no voice credits")
         req = self.u.Request(self.base + "/turn", data=json.dumps(body).encode(),
-                             headers={"Content-Type": "application/json", "X-PagarSaathi-Eval": token})
+                             headers={"Content-Type": "application/json", "X-PagaarSaathi-Eval": token})
         try:
             with self.u.urlopen(req, timeout=15) as resp:
                 return resp.status, json.load(resp)

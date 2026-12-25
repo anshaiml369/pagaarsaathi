@@ -1,4 +1,4 @@
-"""PagarSaathi: a Hinglish wage-reconciliation agent, spoken both ways.
+"""PagaarSaathi: a Hinglish wage-reconciliation agent, spoken both ways.
 
 The worker taps one button and talks: POST /voice turns the audio into text (providers.py) and runs the same
 turn as POST /turn, which takes text from typing (the mic goes through POST /voice). Both need no key for the core flow
@@ -117,7 +117,7 @@ def is_eval_request():
     unset means no request is ever treated as an evaluation)."""
     import hmac
     token = os.getenv("EVAL_TOKEN") or ""
-    sent = request.headers.get("X-PagarSaathi-Eval", "") if request else ""
+    sent = request.headers.get("X-PagaarSaathi-Eval", "") if request else ""
     return bool(token) and hmac.compare_digest(sent, token)
 
 
@@ -438,7 +438,7 @@ def respond(session, reply, scripted, heard=None, text_source="rules"):
     never_verbatim(session, reply)
     reply["speak_text"] = spoken_name(reply.get("speak_text") or "", lang)
     citations = cite(session, reply, confirmed)
-    # evaluation runs carry X-PagarSaathi-Eval: <EVAL_TOKEN>: no voice, so a regression run spends no Sarvam credits
+    # evaluation runs carry X-PagaarSaathi-Eval: <EVAL_TOKEN>: no voice, so a regression run spends no Sarvam credits
     audio_url, audio_source = agent_audio(reply["agent_text"], reply["speak_text"], scripted or is_eval_request(), lang,
                                           session)
     keep_draft(session)
@@ -539,9 +539,9 @@ def error_page(e):
     if request.path.startswith(("/turn", "/voice", "/health", "/state", "/mark-sent", "/escalate", "/language", "/actions")) or request.is_json:
         return jsonify({"error": message}), code
     html = (f'<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>PagarSaathi</title><body style="font:18px system-ui;background:#1e1b4b;color:#f1f5f9;display:grid;place-items:center;'
+            f'<title>PagaarSaathi</title><body style="font:18px system-ui;background:#1e1b4b;color:#f1f5f9;display:grid;place-items:center;'
             f'min-height:100vh;margin:0;text-align:center;padding:16px"><div><p style="font-size:24px;font-weight:700">{message}</p>'
-            f'<p><a style="color:#a5b4fc" href="/">PagarSaathi par wapas jaiye</a></p></div></body></html>')
+            f'<p><a style="color:#a5b4fc" href="/">PagaarSaathi par wapas jaiye</a></p></div></body></html>')
     return html, code
 
 
@@ -1329,14 +1329,14 @@ ONCE_MORE = {"hi": [("Ek baar phir:", "एक बार फिर:"), ("Jaisa ma
 DAYS_NOTED = {"hi": "ठीक है, {n} दिन।", "en-mix": "Got it, {n} days.", "mr": "ठीक आहे, {n} दिवस.", "gu": "બરાબર, {n} દિવસ."}
 
 
-# The name on screen is "PagarSaathi"; spoken, it is two words in the session's script, so no voice reads it as one
+# The name on screen is "PagaarSaathi"; spoken, it is two words in the session's script, so no voice reads it as one
 # run-on word ("Pagar Pagar", "Agar"). Only the spoken text changes.
 SPOKEN_NAME = {"hi": "पगार साथी", "mr": "पगार साथी", "en-mix": "Pagaar Saathi", "en": "Pagaar Saathi", "gu": "પગાર સાથી",
                "bn": "পগার সাথী", "kn": "ಪಗಾರ್ ಸಾಥಿ", "pa": "ਪਗਾਰ ਸਾਥੀ", "ta": "பகார் சாத்தி", "te": "పగార్ సాథీ"}
 
 
 def spoken_name(text, lang):
-    return re.sub(r"Pagar\s?Saathi", SPOKEN_NAME.get(lang, "पगार साथी"), text, flags=re.I) if text else text
+    return re.sub(r"Paga{1,2}r\s?Saathi", SPOKEN_NAME.get(lang, "पगार साथी"), text, flags=re.I) if text else text
 
 
 def never_verbatim(session, reply):
@@ -1619,7 +1619,7 @@ def reminder_ics(session_id):
         return _not_found()
     case_id = (row or {}).get("reference_id") or ((session or {}).get("seal") or ("", ""))[1][:12] or "case"
     owed = (row or (session or {}).get("case") or {}).get("outstanding")
-    note = f"PagarSaathi case {case_id}. Outstanding {drafts.format_inr(owed or 0)}. India Labourline (toll-free): {audit.LABOURLINE}"
+    note = f"PagaarSaathi case {case_id}. Outstanding {drafts.format_inr(owed or 0)}. India Labourline (toll-free): {audit.LABOURLINE}"
     return _file(reminders.ics(case_id, day, note), "text/calendar", f"pagarsaathi-{case_id}.ics")
 
 

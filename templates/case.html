@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="{{ 'en' if lang in ('en', 'en-mix') else lang }}">
 <head>
-<title>{{ row.reference_id }} · PagarSaathi</title>
+<title>{{ row.reference_id }} · PagaarSaathi</title>
 {% include "_case_head.html" %}
 </head>
 <body>
 <main class="page">
-  <nav class="crumbs"><a href="/">← PagarSaathi</a><a href="/cases">{{ w.my_cases }}</a></nav>
+  <nav class="crumbs"><a href="/">← PagaarSaathi</a><a href="/cases">{{ w.my_cases }}</a></nav>
   {% if verify_url %}<p class="verify-row"><a class="btn" id="verify-link" href="{{ verify_url }}" target="_blank" rel="noopener">{{ verify_label }}</a>
     <img id="verify-qr" src="{{ verify_qr }}" alt="{{ verify_url }}" width="120" height="120"></p>{% endif %}
   <h1>{{ row.reference_id }}</h1>
@@ -51,7 +51,7 @@
   <section class="case-row transcript">
     <h2>{{ w.talk }}</h2>
     {% for t in transcript %}
-      {% if t.agent %}<p><b>PagarSaathi:</b> {{ t.agent | sep }}</p>{% endif %}
+      {% if t.agent %}<p><b>PagaarSaathi:</b> {{ t.agent | sep }}</p>{% endif %}
       {% if t.worker %}<p><b>{{ w.you }}:</b> {{ t.worker }}{% if t.input_source %} <span class="src-badge" data-source="{{ t.input_source }}">{{ src_label(t.input_source, lang) }}</span>{% endif %}</p>{% endif %}
     {% endfor %}
   </section>

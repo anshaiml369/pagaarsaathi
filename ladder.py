@@ -323,7 +323,7 @@ def complaint_two(row, law, dept):
     lines += ["", f"Case ID: {row.get('reference_id')}", f"Case hash (SHA-256): {row.get('case_hash')}",
               "I request that my unpaid wages be recovered.", "", "Name, address and signature of the worker: ____________________",
               "Name and address of the employer or contractor: ____________________",
-              f"Prepared with PagarSaathi. India Labourline (toll-free): {HELPLINE}."]
+              f"Prepared with PagaarSaathi. India Labourline (toll-free): {HELPLINE}."]
     return "\n".join(lines)
 
 
@@ -343,7 +343,7 @@ def court_draft(row, law, authority):
         if t.get("worker"):
             lines.append(f"[{at}] Worker: {t['worker']}")
         if t.get("agent"):
-            lines.append(f"[{at}] PagarSaathi: {t['agent']}")
+            lines.append(f"[{at}] PagaarSaathi: {t['agent']}")
     lines += ["", "Name, address and signature of the applicant: ____________________",
               "Name and address of the employer or contractor: ____________________", "", DRAFT_HEADER]
     return "\n".join(lines)
@@ -355,7 +355,7 @@ def calendar_file(row, stage):
     day = reminders.today() + timedelta(days=days)
     what = ("Follow up on the complaint to the labour office" if stage == 2 else
             "Filing reminder (assumed: 30 days; no deadline was found in the sources)")
-    note = f"{what}. PagarSaathi case {row.get('reference_id')}. Outstanding {_money(row.get('outstanding'))}. India Labourline (toll-free): {HELPLINE}"
+    note = f"{what}. PagaarSaathi case {row.get('reference_id')}. Outstanding {_money(row.get('outstanding'))}. India Labourline (toll-free): {HELPLINE}"
     return day, reminders.ics(row.get("reference_id") or "case", day, note)
 
 

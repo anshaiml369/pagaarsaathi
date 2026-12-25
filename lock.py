@@ -1,4 +1,4 @@
-"""The language lock: every line PagarSaathi shows is in the session language's script.
+"""The language lock: every line PagaarSaathi shows is in the session language's script.
 
 Allowed in any language: the product names below, digits, ₹ amounts, the case hash (hex) and the
 case reference (PS-2026-0001). Everything else must be in the session language's own script.
@@ -6,7 +6,7 @@ case reference (PS-2026-0001). Everything else must be in the session language's
 import re
 
 LIMIT = 0.05                      # more than 5% of a line's letters in another script = a violation
-PRODUCT_NAMES = ("PagarSaathi", "Scaler India Runs on Voice", "WhatsApp", "iPhone", "Mac", "Fn")
+PRODUCT_NAMES = ("PagaarSaathi", "Scaler India Runs on Voice", "WhatsApp", "iPhone", "Mac", "Fn")
 HOME = {"hi": ("ऀ", "ॿ"), "mr": ("ऀ", "ॿ"), "gu": ("઀", "૿"),
         "en-mix": ("a", "z"), "en": ("a", "z")}
 import lang5  # noqa: E402

@@ -32,8 +32,8 @@ def test_two_plus_two(cl):
 
 def test_who_built_you(cl):
     r = first(cl, "en-mix", "who built you")
-    assert r["agent_text"] == "I am PagarSaathi, a student project. Not a government app. Shall we talk about your money?"
-    assert first(cl, "hi", "who built you")["agent_text"].startswith("मैं PagarSaathi हूँ, एक स्टूडेंट प्रोजेक्ट। सरकारी ऐप नहीं।")
+    assert r["agent_text"] == "I am PagaarSaathi, a student project. Not a government app. Shall we talk about your money?"
+    assert first(cl, "hi", "who built you")["agent_text"].startswith("मैं PagaarSaathi हूँ, एक स्टूडेंट प्रोजेक्ट। सरकारी ऐप नहीं।")
 
 
 def test_the_weather_is_refused(cl):

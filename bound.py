@@ -3,7 +3,7 @@
 A claim that is plausible but outside the band, a daily rate above 2.5 × the minimum-wage floor or an outstanding
 amount above ₹50,000, is still calculated and saved, but it is routed to a CA audit: no WhatsApp message to the
 contractor. The status is worked out from the saved row's own numbers every time it is shown; nothing new is
-stored, so the database schema and the sealed record are unchanged. PagarSaathi bounds and routes; it decides
+stored, so the database schema and the sealed record are unchanged. PagaarSaathi bounds and routes; it decides
 nothing about who is telling the truth."""
 import json
 import os
@@ -13,7 +13,7 @@ with open(os.path.join(_HERE, "minimum_wage.json"), encoding="utf-8") as fh:
     ENTRIES = json.load(fh)["entries"]
 BAND_FACTOR = 2.5
 CLAIM_CAP = 50000
-PACK_LINE = ("PagarSaathi bounds and routes. It does not decide whether the worker is telling the truth. "
+PACK_LINE = ("PagaarSaathi bounds and routes. It does not decide whether the worker is telling the truth. "
              "The reviewer decides.")
 NO_FINDING = "This case requires review against the contractor's records. The app makes no finding."
 

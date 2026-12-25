@@ -88,5 +88,5 @@ def test_english_draft_text(cl):
         "Amount outstanding: ₹700 (earned ₹91,000, received ₹90,300)",
         f"Case hash: {h[:16]}",
         f"Case number: {d['reference_id']}",
-        "Prepared with PagarSaathi. Labour helpline: India Labourline 1800-833-9020.",
+        "Prepared with PagaarSaathi. Labour helpline: India Labourline 1800-833-9020.",
     ]

@@ -113,7 +113,7 @@ def test_8_arithmetic_is_off_topic(cl):
 
 def test_9_who_built_you_is_the_identity_line(cl):
     r, _ = first(cl, "Who built you")
-    assert r["action"] == "offtopic_identity" and "PagarSaathi" in r["agent_text"]
+    assert r["action"] == "offtopic_identity" and "PagaarSaathi" in r["agent_text"]
 
 
 def test_10_the_a1_case_still_reaches_700(cl):

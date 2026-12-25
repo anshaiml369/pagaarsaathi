@@ -34,7 +34,7 @@ def _context_lines(c, lang):
                                "તમે હોસ્પિટલમાં હતા, હું સમજી શકું છું. "),
         A["threat"]: ("Don't be afraid, we are only working out the sum. ", "घाबरू नका, आपण फक्त हिशोब काढत आहोत. ",
                       "ડરશો નહીં, આપણે ફક્ત હિસાબ કાઢી રહ્યા છીએ. "),
-        A["question_identity"]: ("I am PagarSaathi, here to work out your pay. ", "मी पगार साथी, तुमच्या पगाराचा हिशोब करण्यासाठी. ",
+        A["question_identity"]: ("I am PagaarSaathi, here to work out your pay. ", "मी पगार साथी, तुमच्या पगाराचा हिशोब करण्यासाठी. ",
                                  "હું પગાર સાથી, તમારા પગારનો હિસાબ કરવા માટે. "),
         A["question_cost"]: ("It is completely free; it costs nothing. ", "हे पूर्णपणे मोफत आहे, काही पैसे लागत नाहीत. ",
                              "આ બિલકુલ મફત છે, કોઈ પૈસા નથી લાગતા. "),
@@ -60,7 +60,7 @@ def _context_lines(c, lang):
         A["fear"]: ("There is nothing to fear; we are only working out the sum. ",
                     "घाबरण्याचं काही कारण नाही, आपण फक्त हिशोब काढत आहोत. ",
                     "ડરવાની કોઈ વાત નથી, આપણે ફક્ત હિસાબ કાઢી રહ્યા છીએ. "),
-        A["question_govt"]: ("This is not a government app; I am PagarSaathi, here to work out your pay. ",
+        A["question_govt"]: ("This is not a government app; I am PagaarSaathi, here to work out your pay. ",
                              "हे सरकारी ॲप नाही; मी पगार साथी, तुमच्या पगाराचा हिशोब करण्यासाठी. ",
                              "આ સરકારી એપ નથી; હું પગાર સાથી, તમારા પગારનો હિસાબ કરવા માટે. "),
         A["absconded"]: ("Even if the contractor has gone, an exact account and a complaint draft will help. ",
@@ -207,7 +207,7 @@ def _GU_LINES(c):
 
 def _EN_LINES(c):
     return {
-        c.GREETING: "Hello, I am PagarSaathi. Tell me, what is the problem with your pay?",
+        c.GREETING: "Hello, I am PagaarSaathi. Tell me, what is the problem with your pay?",
         c.STATES[c.ASK_DAYS]["question_hi"]: "How many days did you work?",
         c.STATES[c.ASK_DAYS]["simpler"]: "How many days did you work? Just say the number, like six days.",
         c.STATES[c.ASK_DAYS]["example"]: "Think of one week: in the week you were not paid for, how many days did you go to work?",
@@ -232,7 +232,7 @@ def _EN_LINES(c):
         c.ESCALATED: "The complaint draft is on the screen. Copy it and give it on the Samadhan portal or at the labour office.",
         c.EXTRAS_Q: "All right. How many hours of overtime, how much per hour, and how much was deducted?",
         c.EXTRAS_SIMPLER: "Like: ten hours overtime, one hundred rupees an hour, two hundred deducted. If none, say no.",
-        c.FOLLOWUP_Q: "Hello, PagarSaathi again. About the last case: what did the contractor or manager say?",
+        c.FOLLOWUP_Q: "Hello, PagaarSaathi again. About the last case: what did the contractor or manager say?",
         c.DELETE_ASK: "Should I really delete the case? It cannot come back. Say yes or no.",
         c.DELETED: "The case is deleted. There is no record of it now.",
         c.NOT_DELETED: "All right, the case is not deleted. ",

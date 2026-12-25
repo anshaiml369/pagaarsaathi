@@ -1,4 +1,4 @@
-"""PagarSaathi conversation: one question per turn, mandatory read-back, Python does the maths.
+"""PagaarSaathi conversation: one question per turn, mandatory read-back, Python does the maths.
 
 START → ASK_DAYS → ASK_RATE → ASK_ADVANCE → ASK_PAYMENTS → CONFIRM → CALCULATE → READ_RESULT
       → ASK_SEND → SHOW_PREVIEW → DONE
@@ -34,7 +34,7 @@ STAGE_ONE_OFFERED, STAGE_TWO_OFFERED, STAGE_THREE_OFFERED = "STAGE_ONE_OFFERED",
 ASK_EXTRAS, FOLLOWUP, CONFIRM_DELETE = "ASK_EXTRAS", "FOLLOWUP", "CONFIRM_DELETE"
 
 # (shown, spoken)
-GREETING = ("Namaste, main PagarSaathi hoon. Bataiye, paise ko lekar kya pareshani hai?",
+GREETING = ("Namaste, main PagaarSaathi hoon. Bataiye, paise ko lekar kya pareshani hai?",
             "नमस्ते, मैं पगार साथी हूँ। बताइए, पैसों को लेकर क्या परेशानी है?")
 
 # state -> extract_field, question_hi (shown, spoken), simpler re-ask (shown, spoken)
@@ -118,7 +118,7 @@ EXTRAS_Q = ("Theek hai. Kitne ghante overtime kiya, ek ghante ka kitna, aur kitn
             "ठीक है। कितने घंटे ओवरटाइम किया, एक घंटे का कितना, और कितनी कटौती हुई?")
 EXTRAS_SIMPLER = ("Jaise: das ghante overtime, sau rupaye ghanta, do sau katauti. Kuch nahi tha to boliye nahi.",
                   "जैसे: दस घंटे ओवरटाइम, सौ रुपये घंटा, दो सौ कटौती। कुछ नहीं था तो बोलिए नहीं।")
-FOLLOWUP_Q = ("Namaste, PagarSaathi phir se. Pichhle case ke baare mein: thekedar ya manager ne kya kaha?",
+FOLLOWUP_Q = ("Namaste, PagaarSaathi phir se. Pichhle case ke baare mein: thekedar ya manager ne kya kaha?",
               "नमस्ते, पगार साथी फिर से। पिछले केस के बारे में: ठेकेदार या मैनेजर ने क्या कहा?")
 DELETE_ASK = ("Pakka case delete karun? Yeh wapas nahi aayega. Haan ya nahi boliye.",
               "पक्का केस डिलीट करूँ? यह वापस नहीं आएगा। हाँ या नहीं बोलिए।")
@@ -1808,7 +1808,7 @@ ACKS = {
     "health": ("Yeh sunkar dukh hua, samajh sakta hoon. ", "यह सुनकर दुख हुआ, समझ सकता हूँ। "),
     "health_hospital": ("Hospital mein the, samajh sakta hoon. ", "हॉस्पिटल में थे, समझ सकता हूँ। "),
     "threat": ("Dara mat, hum sirf hisaab nikal rahe hain. ", "डरिए मत, हम सिर्फ़ हिसाब निकाल रहे हैं। "),
-    "question_identity": ("Main PagarSaathi, aapki pagar ka hisaab karne ke liye. ",
+    "question_identity": ("Main PagaarSaathi, aapki pagar ka hisaab karne ke liye. ",
                           "मैं पगार साथी, आपकी पगार का हिसाब करने के लिए। "),
     "question_cost": ("Yeh bilkul free hai, koi paisa nahi lagta. ", "यह बिल्कुल फ़्री है, कोई पैसा नहीं लगता। "),
     "question_privacy": ("Aapka hisaab sirf aapke case mein rehta hai; 'mera case delete karo' bolkar mita sakte hain. ",
@@ -1826,7 +1826,7 @@ ACKS = {
                    "पगार बढ़वाने से पहले, जो बाकी है उसका हिसाब पक्का करते हैं। "),
     "fear": ("Darne ki koi baat nahi, hum sirf hisaab nikal rahe hain. ",
              "डरने की कोई बात नहीं, हम सिर्फ़ हिसाब निकाल रहे हैं। "),
-    "question_govt": ("Yeh sarkari app nahi hai; main PagarSaathi, aapki pagar ka hisaab karne ke liye. ",
+    "question_govt": ("Yeh sarkari app nahi hai; main PagaarSaathi, aapki pagar ka hisaab karne ke liye. ",
                       "यह सरकारी ऐप नहीं है; मैं पगार साथी, आपकी पगार का हिसाब करने के लिए। "),
     "absconded": ("Thekedar gayab ho to bhi pakka hisaab aur shikayat ka draft kaam aayega. ",
                   "ठेकेदार ग़ायब हो तो भी पक्का हिसाब और शिकायत का ड्राफ़्ट काम आएगा। "),

@@ -86,7 +86,7 @@ def test_context_gets_one_acknowledgement_line():
     s = started()
     s["state"] = c.ASK_DAYS
     r = c.step(s, "tum kaun ho", c.local_extract)
-    assert r["agent_text"].startswith("Main PagarSaathi, aapki pagar ka hisaab karne ke liye.")
+    assert r["agent_text"].startswith("Main PagaarSaathi, aapki pagar ka hisaab karne ke liye.")
     r = c.step(s, "thekedar dhamki deta hai", c.local_extract)
     assert r["agent_text"].startswith("Dara mat")
 
@@ -175,10 +175,10 @@ def test_llm_acknowledgement_is_not_doubled():                          # live A
 
 def test_llm_reply_with_its_own_marker_is_left_alone():
     s = started()
-    r = c.step_policy(s, "tum kaun ho", decided("Main PagarSaathi, aapki pagar ka hisaab karne ke liye. Kitne din?",
+    r = c.step_policy(s, "tum kaun ho", decided("Main PagaarSaathi, aapki pagar ka hisaab karne ke liye. Kitne din?",
                                                 [{"type": "context", "text": "tum kaun", "category": "question_identity"}],
                                                 "acknowledge_context"))
-    assert r["agent_text"].count("PagarSaathi") == 1
+    assert r["agent_text"].count("PagaarSaathi") == 1
 
 
 def test_llm_misread_amount_falls_back_to_python_reading():             # live A1, "nabbe hazaar teen sau mile"

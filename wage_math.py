@@ -135,5 +135,5 @@ def payment_request(result):
               f"• Kul mila: {format_inr(result['received'])}",
               f"Baaki: {format_inr(result['outstanding'])}", "",
               f"Kripya baaki {format_inr(result['outstanding'])} jaldi de dijiye. Dhanyavaad.",
-              "(PagarSaathi se hisaab)"]
+              "(PagaarSaathi se hisaab)"]
     return "\n".join(lines)

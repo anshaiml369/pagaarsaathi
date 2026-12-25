@@ -42,7 +42,7 @@ def test_from_the_post_result_menu(cl, text):
     r = cl.post("/turn", json={"session_id": sid, "text": text}).get_json()
     stage_two(r)
     if "government app" in text:
-        assert r["agent_text"].startswith("I am PagarSaathi") and "not a government app" in r["agent_text"]
+        assert r["agent_text"].startswith("I am PagaarSaathi") and "not a government app" in r["agent_text"]
 
 
 @pytest.mark.parametrize("text", ["I want to contact the NGO", "sarkari madad chahiye", "Are you a government app?"])
